@@ -2,7 +2,6 @@
 
 <table align="right">
 <tr><td>
-  <img src="https://github.com/enGits/engrid.wiki/images/GenericLauncherMesh_01.png" width="300"/>
   [[images/GenericLauncherMesh_01.png|width=300px]]
 </td></tr>
 <tr><td><div align="center"><i>
@@ -11,7 +10,7 @@
 
 <tr><td>
   <br/>
-  <img src="images/GenericLauncherPressYPlus.png" width="300"/>
+  [[images/GenericLauncherPressYPlus.png|width=300px]]
 </td></tr>
 <tr><td><i>
   y+ and pressure computed on the example mesh
