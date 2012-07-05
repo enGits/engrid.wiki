@@ -18,7 +18,7 @@
 </table>
 
 # Introduction
-enGrid is an open-source mesh generation software with CFD applications in mind. enGrid uses the Netgen [http://sourceforge.net/projects/netgen-mesher/] library for tetrahedral grid generation and an in-house development for prismatic boundary layer grids.
+enGrid is an open-source mesh generation software with CFD applications in mind. enGrid uses the [Netgen](http://sourceforge.net/projects/netgen-mesher/) library for tetrahedral grid generation and an in-house development for prismatic boundary layer grids.
 Internally, enGrid uses the [VTK](http://www.vtk.org) data structures as well as the <tt>*.vtu</tt> ﬁle format. 
 
 Currently enGrid has interfaces to [Blender](http://www.blender.org), Gmsh, and STL files. [Gmsh](http://geuz.org/gmsh/) can be used to import STEP and IGES ﬁles and it can also be used for simple geometry modelling.
