@@ -1,0 +1,411 @@
+This article is an adapted transcript of this document: [http://engits.eu/files/BlenderEngridLong.pdf]
+
+Original Authors: Paul Bomke & Albert Baars
+
+Author Contact: paul.bomke [at] hs-bremen.de
+
+Original location: 
+: Faculty 5: Nature and engineering - Biomimetics
+: University of Applied Sciences Bremen
+: Neustadtswall 30
+: 28199 Bremen
+: July 2010
+
+<br>
+= Summary =
+This guide gives an introduction to a new open-source grid generation toolchain for unstructured grids used with the open-source CFD toolbox OpenFOAM®. The heart of this toolchain, the newly developed software enGrid by Oliver Gloth features a surface mesher, prism layer extrusion of individual surfaces, boundary and solver setup and export of ready-to-run case directories for OpenFOAM®. A complete walk-through from creating a geometry to exporting the grid and solver parameters is presented in the following sections. Please note that, although version 1.2.0 is a stable release, enGrid is still under development. If you encounter any problems or think you have found a bug, feel free to visit the [http://engits.eu/vanilla/ enGrid user forum] found on the [http://engits.eu enGits] website. For reporting bugs, you can go directly to [http://sourceforge.net/apps/mantisbt/engrid/my_view_page.php enGrid's Bug Tracker].
+
+; Keywords: enGrid, OpenFOAM®, Blender, unstructured grid generation, prismatic boundary layer, computational fluid dynamics.
+
+<br>
+= Unstructured Meshing with Blender and enGrid =
+For the generation of unstructered meshes two open source software tools are suggested. The first of these two, [http://www.blender.org Blender], is actually a tool for movie animation but contains a powerful mesh manipulation engine. We use it for modelling the geometry of our mesh. The version used for this tutorial is <tt>2.49b</tt>, also known as <tt>249.2</tt>.
+
+The model is then imported into [http://www.engits.eu enGrid] which is used for refining the surface mesh of the model, extruding a prism layer around it to ensure an adequate resolution and minimum skew of the boundary layer cells and for volume meshing with tetrahedral cells. Blender can be obtained in the following ways:
+<ul><li>In Ubuntu/Debian can be installed with the following terminal command:
+<pre>
+paul@bionik:~$ sudo apt-get install blender
+</pre>
+and can be started by typing:
+<pre>paul@bionik:~$ blender</pre></li>
+<li>In Windows, can be downloaded from here: [http://download.blender.org/release/Blender2.49b/ Browse Blender 2.49b release folder].
+<ul><li>Download either the file <tt>blender-2.49b-windows.zip</tt> or the file <tt>blender-2.49b-win64-python26.zip</tt>, depending on your Windows architecture.</li>
+<li>Unpack the zip file somewhere where you won't forget about it.</li>
+<li>Then run <tt>blender.exe</tt>.</li></ul>
+</li>
+</ul>
+
+In Linux, enGrid has to be compiled from source to make sure the release 1.2.0 is used. Fortunately an [[Installation|install script]] is provided by enGits. Follow the instructions on the website and make sure you have all the dependencies relevant for your distribution installed. Edit the configuration file <code>engrid_installer_updater.cfg</code> according to your needs:
+* It is important to download the source code via the git repository to obtain the newest version. Ensure that line <tt>25</tt> and <tt>38</tt> are set accordingly.
+* Set the number of processors you want to use for compiling in line <tt>89</tt>.
+* Set your desired install location (default: <code>/opt/engits</code>).
+After installation enGrid can be started by:
+<pre>paul@bionik:~$ . /opt/engits/bin/start_engrid</pre>
+
+In Windows, installers have been prepared and can be downloaded from here: [http://sourceforge.net/projects/engrid/files/engrid/1.2/ enGrid 1.2 folder at sourceforge.net]
+
+To establish an interface between Blender and enGrid an [http://engrid.git.sourceforge.net/git/gitweb.cgi?p=engrid/engrid;a=blob_plain;f=src/blender_scripts/engrid_export.py;hb=23cd6c2e2c6ab8641332fd48b94af492c97ae63e export script] is provided by enGits. In Linux, copy it into your <code>~/.blender/scripts</code> directory. In Windows, the tilde <tt>~</tt> is interpreted to be Blender's folder.
+
+<br>
+
+= Getting into Blender =
+Lets start with running blender. The GUI is overwhelming at first glimpse and learning this software intuitively seems impossible. Therefore a brief introduction to the program’s main elements is given in the following paragraphs. Note that only the aspects relevant for modelling and exporting to enGrid are covered here. For further information please consult the tutorial web page [http://en.wikibooks.org/wiki/Blender_3D:_Noob_to_Pro Blender Noob to Pro] or the excellent [http://homepage.ntlworld.com/r.burke2/precision_modelling1.html Blender precision modelling] guide. If you already are adept at using Blender you might as well skip the following and proceed with the section [[#Modelling with Blender|Modelling with Blender]].
+
+=== Keyboard and Mouse ===
+The keyboard is Blender’s main input device, although it is possible to perform every action via the menus as well. For every step within this script the keyboard short cuts are given. The left mouse button is abbreviated by <tt>LMB</tt> and middle and right mouse buttons by <tt>MMB</tt> and <tt>RMB</tt> respectively. Keyboard maps are given in [[#A - Keyboard Maps|Appendix A]]. Note that keyboard short cuts take effect only in the window that the mouse is placed in. In fact, different types of windows (e.g. <tt>3D view</tt> and <tt>Outliner</tt>, we’ll learn about this later) may have different short cuts.
+
+=== Window Setup ===
+The GUI consists of a number of embedded windows. Right after the start three windows appear on the screen:<ul>
+<li>
+On top the <tt>User preferences</tt> window is placed. It resembles what in other software would be called menu bar.
+</li>
+<li>
+In the middle a big window with a <tt>3D View</tt> of our model is placed.
+</li>
+<li>At the bottom we have a <tt>Buttons Window</tt> with menu panels that will be used later for mesh manipulation.
+</li>
+<li>
+Each of those windows has a <tt>Header</tt> which is located either at the top or the bottom and consists of a menu-like structure offering commands and options regarding the contents of the window.
+</li>
+<li>
+The contents of each window are to be adjusted via the first button from the left on each <tt>Header</tt>. <tt>LMB</tt> results in a pull down menu which enables to choose between different window contents.
+</li>
+<li>
+Panels can be adjusted by placing the mouse over the border between two of them. Clicking and holding <tt>LMB</tt> enables moving the panel boarder and thus resizing the adjacent panels.
+</li>
+<li>
+Click <tt>RMB</tt> on the border between panels and a menu pops up offering to <tt>Split</tt> or <tt>Join</tt> panels. <tt>LMB</tt> on <tt>Split</tt> produces a thin line that can be placed at the position where the split is needed.
+</li>
+</ul>
+
+[[Image:BlenderEngridLong-000.jpg|thumb|450px|center|<div id="Figure_1">Figure 1: The main window contains three embedded windows: <tt>User preferences</tt> window on top, a big <tt>3D view</tt> in the middle and <tt>Buttons window</tt> at the bottom. Via the marked buttons the corresponding window contents can be toggled. <tt>RMB</tt> onto window borders enables to join or split.</div>]]
+
+The first thing we need to do is to split the 3D panel vertically. The new panel will show the same 3D view. We want an <tt>Outliner window</tt> instead which can be changed via the <tt>Header</tt>. The outliner presents a hierarchical structure of our model and will be needed later on. The correct window setup can be seen in [[#Figure_2|Figure 2]].
+
+=== Toggling the 3D View ===
+The 3D view can be adjusted via the mouse or the numeric pad of your keyboard. For the latter please refer to the keyboard maps presented in [[#A - Keyboard Maps|Appendix A]]. For mouse control a few shortcuts shall be given here:
+{| align=center
+| <tt>MMB</tt> || Rotate
+|-
+| <tt>MMB (scroll)</tt> || Zoom
+|-
+| <tt>Shift + MMB</tt> || Pan
+|-
+| <tt>Ctrl + MMB</tt> || Zoom continuously
+|-
+| <tt>Shift + MMB (scroll)</tt> || Pan vertically
+|-
+| <tt>Ctrl + MMB (scroll)</tt> || Pan horizontally
+|}
+
+After playing around with these commands for a while we notice that our center of rotation has moved, especially due to extensive panning. This would be annoying if we wanted to zoom in on a non centered object. Thankfully the center of rotation can be
+actively set back to where ever we want it to be in Blender. This is done using the <tt>Cursor</tt> which is represented by a white and red dashed circle:
+* The view is centered to the cursor by striking <tt>C</tt>.
+* The cursor itself can be positioned by clicking <tt>LMB</tt> anywhere in the 3D view.
+* If we want to center the view onto an object, lets say the lovely little cube that comes up with every new blender file, we have to select the cube by clicking it with <tt>RMB</tt>. Then we press <tt>Shift + S</tt> and select <tt>Cursor → Selection</tt>.
+
+In terms of rendering two modes exist: <tt>Solid</tt> and <tt>Wireframe</tt>. They can be toggled by pressing <tt>Z</tt>.
+
+=== Two Ways of Manipulating Models ===
+Now we get to the main concern of this script: creating and modifying objects in
+order to generate a model of our fluid domain.
+
+First, it is important to know that two modes for changing geometries exist. There is <tt>Object</tt> mode which is mostly used to create objects and define their position and orientation in space. This mode is represented by pink outlines in the 3D view.
+
+Then there is <tt>Edit mode</tt> which allows to change the topology of single objects by altering their mesh and is represented by yellow outlines in 3D view. This is a very powerful mode that provides vertex, edge and face manipulation procedures. '''Pressing <tt>Tab</tt> switches between both modes'''.
+
+At this point it has to be mentioned that '''the export script only accepts changes done in <tt>Edit mode</tt>'''. Just to make this absolutely clear: please do refrain from scaling, translating, rotating or changing objects in any way imaginable if in <tt>Object mode</tt>.
+
+[[Image:BlenderEngridLong-001.jpg|thumb|450px|center|<div id="Figure_2">Figure 2: The window setup including the <tt>Outliner</tt> on the left. Note that the <tt>Buttons window</tt> is omitted here. The 3D view has been rotated a bit and is centered on the cube. In the center of the cube the cursor can be seen. The marked menu allows to toggle <tt>Object</tt> and <tt>Edit mode</tt>. Next to it the view mode (e.g. <tt>Solid</tt> or <tt>Wireframe</tt>) can be selected.</div>]]
+
+=== Selecting Objects ===
+Generally everything in the 3D view can be selected by <tt>RMB</tt>. Further selection tools are given below:
+* Multiple selections are performed by <tt>RMB</tt> while holding <tt>Shift</tt>.
+* A bounding box selection is available by pressing <tt>B</tt>, the selection is carried out with <tt>LMB</tt> in this case.
+* A selection brush can be obtained by pressing <tt>B</tt> twice. This is available in <tt>Edit mode</tt> only.
+* If the <tt>Solid</tt> view mode is activated, the <tt>Occlude background geometry</tt> button can be activated to prevent hidden surfaces from being selected (see [[#Figure_3|Figure 3]]).
+* <tt>A</tt> toggles the selection, i.e. selects nothing or everything.
+
+=== Units ===
+Length values are given in Blender units. Fortunately, in our case one Blender unit equals one meter.
+
+<br>
+= Modelling with Blender =
+After the basics have been clarified we proceed with creating a first model. Let’s make a cube-like fluid domain that contains a solid sphere. Luckily we already have got a cube object in our new model.
+
+We also have got a spot light object and a camera object, as it can be seen in the <tt>Outliner window</tt>. We don’t need the light and the cam so we delete them by simply clicking <tt>RMB</tt> onto them in the <tt>Outliner</tt> and selecting <tt>Delete</tt>.
+
+=== Modifying Geometries ===
+Next, we are going to change the size of our fluid domain cube. We select it by clicking <tt>RMB</tt> onto it. Then we press <tt>Tab</tt> to change into <tt>Edit mode</tt>.
+
+<tt>Edit mode</tt> offers three ways to modify meshes: Vertex, edge
+and face based. To change between those modes the short cut <tt>Ctrl + Tab</tt> is predefined.
+
+We want to enlarge our cube, so we have to translate each face outwards. Let’s select a face by clicking onto the dot on its center with <tt>RMB</tt> after switching to face selection mode. Pressing <tt>N</tt> will produce a dialog called <tt>Transform properties</tt> which shows the median coordinates of the current selection (see [[#Figure_3|Figure 3]]). First make sure that the small <tt>Global</tt> button is activated. Then the coordinates can be changed by clicking onto them with <tt>LMB</tt>. Now
+we repeat these steps for each face until we end up with a cube like fluid domain of the desired size.
+
+[[Image:BlenderEngridLong-002.jpg|thumb|450px|center|<div id="Figure_3">Figure 3: Modifying the fluid domain in <tt>Edit mode</tt>. The selected face has just been translated into negative X direction by changing its global median <tt>X</tt> value from <tt>-1</tt> to <tt>-5</tt> in the <tt>Transform properties</tt> dialog. The three buttons marked can be used to toggle the selection mode alternatively to striking <tt>Ctrl + Tab</tt>. Next to them the <tt>Occlude background geometry</tt> button is found.</div>]]
+
+=== Creating Geometries ===
+The next step is to create a neat sphere object inside of our fluid domain. Therefore we change back to <tt>Object mode</tt> and press <tt>Shift + A</tt>. In the pop up menu we select <tt>Add → Mesh → Icosphere</tt> and set <tt>Subdivisions</tt> to <tt>4</tt> while leaving the radius at <tt>1 BE</tt> (see [[#Figure_4|Figure 4]]). The geometry is finished now and ready to be saved as a <code>*.blend</code> file
+
+[[Image:BlenderEngridLong-003.jpg|thumb|450px|center|<div id="Figure_4">Figure 4: The new icosphere inside of the fluid domain. Note the additional "Sphere" entry in the <tt>Outliner window</tt>.</div>]]
+
+=== Checking Geometries ===
+To ensure interoperability with enGrid our geometry has to meet certain requirements:
+* All normal vectors have to point away from the fluid. While in <tt>Edit mode</tt> select <tt>Draw Normals</tt> in the <tt>Mesh tools more</tt> panel of the <tt>Buttons</tt> window. The <tt>NSize</tt> text field above defines the length of the normals. If normals point inwards the corresponding faces have to be selected and can then be flipped by striking <tt>W → Flip</tt> normals. <br> Alternative shortcuts: <tt>Shift + Ctrl + N</tt> and <tt>Ctrl + N</tt>.
+* The model has to be watertight. While in <tt>Edit mode</tt>, ensure that nothing is selected and that either '''vertice''' or '''edge''' selection is activated. <tt>Shift + Ctrl + Alt + M</tt> will now select any vertice or line adjacent to a leak in the geometry. If this problem occurs at this point, please refer to the section [[#Advanced Editing and Repairing Geometries|Advanced editing and repairing geometries]].
+* The model must exclusively consist of triangle elements. To convert quads to triangles simply select the corresponding faces in <tt>Edit mode</tt> and press <tt>Ctrl + T</tt>.
+* There should be no duplicate vertices. Select everything in <tt>Edit mode</tt> (press <tt>A</tt>) and hit <tt>W → Remove doubles</tt>.
+
+[[Image:BlenderEngridLong-004.jpg|thumb|450px|center|<div id="Figure_5">Figure 5: The new sphere’s normals point into the fluid. <tt>W → Flip normals</tt> adjusts normal orientation of the selected faces.</div>]]
+
+=== Assigning Boundary Patches ===
+Before exporting the geometry to enGrid boundary patches can be assigned by turning individual groups of the cube’s faces into distinct Objects. In <tt>Edit mode</tt> we select the faces of our desired inlet patch. To separate them from the cube press <tt>P → Selected</tt> and they immediately appear as a distinct Object in the <tt>Outliner</tt>. The new inlet object should now be renamed by clicking <tt>Ctrl + LMB</tt> onto it in the <tt>Outliner</tt> and typing a new name.
+
+[[Image:BlenderEngridLong-005.jpg|thumb|450px|center|<div id="Figure_6">Figure 6: Press <tt>P</tt> in <tt>Edit mode</tt> to separate selected faces from the current object. Every individual object will appear in the <tt>Outliner</tt> and later on become a boundary patch in enGrid.</div>]]
+
+The remaining patches are separated from the cube following the same procedure. Obviously the last remaining boundary patch doesn’t have to be separated since the cube object itself simply can be renamed. In this tutorial the patch names <tt>inlet</tt>, <tt>outlet</tt>, <tt>top</tt>, <tt>bottom</tt>, <tt>front</tt> and <tt>back</tt> are used.
+
+Note that '''enGrid's surface mesher will smoothen sharp edges of the model if the adjacent faces belong to the same boundary patch'''. This means that even if neighbouring faces (e.g. the four faces of our cube that are neither inlet nor outlet) will later on share the same physical boundary conditions they have to be separated into different patches (e.g. wall1, wall2, etc). Concerning our sphere:
+there is no need to divide it into distinct patches since it does not have sharp edges that have to be protected. It’s time to save again now, but without overwriting the existing file.
+
+=== Exporting the Model ===
+The model is now ready to be exported:
+* Make sure you are in <tt>Edit mode</tt>.
+* Select all of the geometries with <tt>Shift + LMB</tt>.
+* Finally export by clicking <tt>Export → Engrid (*.bgec)</tt> in the <tt>File</tt> menu.
+
+=== Advanced Editing and Repairing Geometries ===
+Skip this paragraph if you passed all the mesh checks and just want to go
+ahead with our simple geometry. 
+
+It may however happen that a geometry does not meet the requirements stated in section [[#Checking Geometries|Checking geometries]]. If the geometry is not watertight, the easiest way to get rid of this problem is to select all points adjacent to the leak and fill in a polygonal by pressing <tt>F</tt> or one or more triangular faces using <tt>Shift + F</tt>. This technique also provides a handy tool to remesh geometries that have been imported from <tt>*.stl</tt> format. In this case the <tt>Alt + F</tt> short cut might also prove itself useful which ''beautifies'' the mesh, probably using Delaunay sweeps. Some more general short cuts for mesh modification are listed below
+
+{| align=center
+| W || Special mesh modification menu
+|-
+| E || Extrude
+|-
+| S || Scale
+|-
+| R || Rotate
+|}
+
+Note that the normal of your screen represents the axis for rotation an scaling. Using the numerical block of your keyboard may be helpful for adjusting the view. While extruding, scaling or rotating the individual input parameters appear at the bottom of the <tt>3D view</tt>. Simply type the values you need and use Tab to switch between different parameters if more than one is needed.
+
+<br>
+
+= Meshing with enGrid =
+In comparison to Blender, enGrid offers a far more simple GUI and is fairly easy to handle. The main window consists of a tool bar at the top which contains all the input buttons, an output terminal at the left where information about the current operation is displayed, and some display options on the right (see [[#Figure_7|Figure 7]]).
+
+[[Image:BlenderEngridLong-006.jpg|thumb|450px|center|<div id="Figure_7">Figure 7: The GUI of the mesh tool enGrid. The <tt>3D view</tt> is surrounded by the <tt>Output</tt> panel on the left, the <tt>Display options</tt> panel on the right and the <tt>Menu bar</tt> on top. The latter (enlarged) contains the buttons for the main functions of the program (from left): <tt>Set</tt> and <tt>Edit boundary conditions</tt>, <tt>Change</tt> and <tt>Correct surface orientation</tt> and <tt>Edit</tt> and <tt>Create surface mesh</tt> as well as <tt>Extrusion</tt>, <tt>Improve</tt> and <tt>Delete tetrahedron mesh</tt> and <tt>Create</tt> and <tt>Divide prismatic layer</tt>. In the current <tt>3D view</tt> the imported fluid domain can be seen with three boundary patches hidden via the <tt>View menu</tt>.</div>]]
+
+=== Toggling the 3D View ===
+Navigating the 3D view is a bit different from Blender but similar to Paraview because VTK is used. The commands are:
+
+{| align=center
+| <tt>LMB</tt> || Rotate
+|-
+| <tt>MMB (scroll)</tt> || Zoom
+|-
+| <tt>MMB</tt> || Pan
+|-
+| <tt>RMB</tt> || Zoom continuously
+|}
+
+Individual boundary patches can be displayed or hidden in order to look inside of the fluid domain by striking <tt>V</tt> and selecting the ones desired for display from the <tt>View menu</tt>.
+
+
+=== Setting Up the Program ===
+The <tt>Configure enGrid</tt> entry in the <tt>Tools</tt> menu results in a dialog which allows to set up the basic configuration. The only thing to change for now is the <tt>Maximal number of iterations</tt> in the <tt>Surface meshing</tt> tab which should be set to <tt>1</tt>. This increases the traceability of the surface meshing process.
+
+=== Importing Geometries ===
+After the geometry has been exported from Blender it can be opened in enGrid by clicking <tt>Import → Blender</tt> in the menu bar. This will bring up our fluid domain cube on the screen. To take a look inside we hide the boundary patches <tt>inlet</tt>, <tt>top</tt> and <tt>front</tt>. It is apparent that every boundary is coloured different from in and outside which represents the orientation of the corresponding normal vectors which point outwards of the green side. Therefore, if we carefully checked our model’s face normal orientation in Blender we should see green faces from the outside of the fluid domain and yellow faces from within. If all faces show the wrong orientation the normals can be flipped by clicking <tt>Change surface orientation</tt> in the menu bar. Individual flipped faces can be repaired by clicking <tt>Correct surface orientation</tt>. However, for elegance’s sake surface orientation should be checked from the
+very start in Blender.
+
+=== Setting Up the Boundary Conditions ===
+Before we jump into serious meshing we have to assign some physical boundary conditions to our patches by pressing <tt>E</tt>. The appearing window asks for the required input information for setting up a whole case (see [[#Figure_8|Figure 8]]). The <tt>Boundary conditions</tt> tab presents an overview of all boundary patches, their names and their physical boundary conditions called <tt>Boundary types</tt>.
+
+[[Image:BlenderEngridLong-007.jpg|thumb|450px|center|<div id="Figure_8">Figure 8: By pressing <tt>E</tt> we access the <tt>Edit boundary conditions</tt> menu. The individual boundary patches are listed including their physical settings called <tt>Boundary types</tt>. At this point no physical parameters have been set so every boundary is equipped with a <tt>patch</tt> entry.</div>]]
+
+Before anything different from <tt>patch</tt> becomes selectable, the physical properties of our desired boundary conditions have to be defined in the <tt>Boundary types</tt> tab (see [[#Figure_9|Figure 9]]). Here, we simply type in a name, let’s say <tt>ourInlet</tt>, select one of the predefined physical conditions (e.g. inlet) from the drop down menu on the right and click <tt>Add</tt>. If we now select the new entry <tt>ourInlet</tt> from the list below, its parameters can be edited at the bottom of the window. Back in the first tab we are now allowed to replace the boundary type <tt>patch</tt> of our inlet boundary patch with the newly created <tt>ourInlet</tt>. We repeat those steps for all boundary patches, selecting <tt>Inviscid wall</tt> for our <tt>top</tt>, <tt>bottom</tt>, <tt>front</tt> and <tt>back</tt> patches, <tt>Viscid wall</tt> for the <tt>sphere</tt> patch, and <tt>Outlet</tt> for the <tt>outlet</tt> patch. This procedure seems a little redundant at first but has its advantages in cases where, for example, multiple inlets have to be set up with different values.
+
+[[Image:BlenderEngridLong-008.jpg|thumb|450px|center|<div id="Figure_9">Figure 9: New physical boundary conditions can be specified in the <tt>Boundary types</tt> tab. After typing a name (e.g. <tt>ourInlet</tt>) and clicking <tt>Add</tt> the physical properties of the individual boundary codes can be edited in the list at the bottom.</div>]]
+
+Next, a <tt>Volume</tt>, i.e. a name for our fluid domain, has to be set up in the <tt>Boundary conditions</tt> tab. We type the favoured name into the text field below the boundary table and click <tt>Add</tt>. A new column will appear in the boundary table. Double-clicking on each cell will result in a pull down menu which offers two colours: green and yellow. Here we have to select the outside colour of the fluid which is green in our case. Having finished the boundary conditions we move on the next step.
+
+[[Image:BlenderEngridLong-009.jpg|thumb|450px|center|<div id="Figure_10">Figure 10: Back in the <tt>Boundary conditions</tt> tab the default <tt>patch</tt> entry can be changed to the individual boundary types specified in the <tt>Boundary types</tt> tab. Click onto the individual text fields and type one of the <tt>Boundary types</tt> that have been specified before. The volume is added by typing a name into the text field at the bottom and clicking <tt>Add</tt>. In the new volume column the color that can be seen from outside the fluid domain has to be selected.</div>]]
+
+=== Surface Meshing ===
+Before starting the meshing process a few attributes have to be set up in the menu that can be found by clicking the <tt>Edit surface parameters</tt> button in the tool bar. In the dialog that comes up we select the first tab <tt>Boundary codes</tt> and pick the boundary patches that we want to remesh from the list on the left (see [[#Figure_11|Figure 11]]). Let’s mesh our sphere first.
+
+The desired edge length (aka. characteristic length) can be set using two methods:
+* At the bottom of the window we adjust the <tt>Maximal edge length</tt>, i.e. the desired characteristic length of the cell edges in general. This affects all the edges between the individual boundary patches. <br> A second attribute, the <tt>Cell growth factor</tt> predicts the cell expansion rate from the edges of a boundary patch towards the center of that patch.
+* Clicking <tt>Add set</tt> produces a new set in the table above. For each edge the adjacent patches have to be specified in a set and the <tt>Edge length</tt> has to be specified. This is of interest if some edges have a different characteristic length than others.
+
+At the moment both methods have to be used, i.e. each edge has to be specified via the sets and general edge length has to be set as well. This may change in future releases of enGrid.
+
+We start with meshing the sphere only. With a diameter of <tt>1</tt> and <tt>Edge length</tt> of <tt>0.05</tt> should be sufficient. The <tt>Cell growth factor</tt> should remain at <tt>1.5</tt>. We '''add a set''' and '''select the sphere only''' (it does not contain any edges but the set is needed nevertheless).
+
+[[Image:BlenderEngridLong-010.jpg|thumb|450px|center|<div id="Figure_11">Figure 11: The <tt>Edit surface parameters</tt> menu. From the list on the left the desired boundary patches have to be selected. The text fields for <tt>Maximal edge length</tt> and the <tt>Cell growth factor</tt> are located at the bottom. The list on the right contains the sets that specify the cell edge length on the edge between two selected boundary batches. The sphere is selected for meshing. In this case the corresponding set is only needed because the current version of enGrid (1.2.0) requires at least one set to be present.</div>]]
+
+Let’s close the dialog box and start meshing by clicking the <tt>Create / improve surface mesh</tt> menu button. The first surface mesh iteration is initiated and we can see the output in the terminal on the left. A useful estimate of the surface mesh generation’s progress is the ratio between <tt>Inserted</tt> and <tt>Deleted nodes</tt>. If this ratio is equal or close to <tt>1</tt> the mesh has not yet reached its desired cell edge length and we have to click <tt>Create / improve surface mesh</tt> again. If the number of inserted nodes approaches several ten thousands we might have to think about reducing the cell edge length in order to generate a mesh with a bearable number of cells (at least if you don’t have a super-duper computer at hand). This is the reason why <tt>Maximal number of iterations</tt> is set to one in the <tt>Configure enGrid</tt> menu: it gives us more control and reduces the risk of blocking the program if to many cells are inserted. If after several iterations the ratio between <tt>Inserted</tt> and <tt>Deleted nodes</tt> approaches <tt>1</tt>, the surface mesh is finished.
+
+The sphere should show an evenly distributed mesh now and we shall proceed with the outer boundaries of our fluid domain: the cube. The necessary adjustements in the <tt>Edit surface parameters</tt> menu are shown in [[#Figure_12|Figure 12]].
+
+[[Image:BlenderEngridLong-011.jpg|thumb|450px|center|<div id="Figure_12">Figure 12: The <tt>Edit surface parameters</tt> menu showing the complete list of sets used for this tutorial. The cell edge length is specified on each edge. To achieve this a set has been created for each edge and the adjacent boundary patches have been marked.</div>]]
+
+=== Extruding a Prism Layer ===
+To ensure a decent mesh quality near all physical surfaces a layer of prismatic elements can be extruded from the surface mesh of individual patches. Therefore,
+we simply click on the <tt>Create / improve prismatic boundary layer</tt> button in the menu bar. In the menu that pops up we select the boundary patches we want to extrude. Of course it only makes sense to select boundary patches that resemble a physical (viscid) wall, i.e. patches where a boundary layer will be present. Hence, in our case we select the sphere only (see [[#Figure_13|Figure 13]]). The corresponding volume has to be marked in the list on the right as well. The thickness of the prism layer can be
+controlled via the values of <tt>Relative</tt> and <tt>Absolute height of layer</tt>. The relative value specifies the height of the prism layer as multiples of the cell edge length of the corresponding surface mesh. The absolute value takes the height in meters. Blending between both values is possible via the <tt>Blending</tt> value at the bottom.
+
+The <tt>Remove points</tt> option has to be marked if the prism layer that we want to create would intersect a second boundary patch. In this case the program is allowed to remove points from this patch. Imagine a symmetry plane going through the middle of our sphere. The prism layer extruded from the sphere would conflict with the points of the symmetry plane. In this case points
+are removed from the symmetry plane. We don’t have a symmetry plane so we need to unmark this option (marking it would result in an error message).
+
+[[Image:BlenderEngridLong-012.jpg|thumb|300px|center|<div id="Figure_13">Figure 13: The <tt>Create / improve prismatic boundary layer</tt> menu. The desired boundary patches on the left and the corresponding volume on the right are selected. The thickness of the prism layer can be specified relatively (multiples of the cell edge length) or absolutely (height in meters).</div>]]
+
+After everything is set up properly we finally click <tt>OK</tt> and watch the output screen while enjoying a cup of tea. The prism layer is created and the rest of the volume is filled with tetrahedrons directly afterwards. To see the result of this operation we have to mark the <tt>Enable volume elements</tt> checkbox in the <tt>Display options</tt> menu on the right. Also <tt>Clipping</tt> should be activated with the center and normal of the clipping plane adjusted to cut through our sphere (default values are fine). If for some reason we do not like the prism layer we can try to improve it by clicking the <tt>Divide / improve prismatic boundary layer</tt> again and marking the <tt>Improve existing layer</tt> checkbox before clicking <tt>OK</tt>.
+
+=== Dividing the Prism Layer ===
+The new prism layer should now be divided into several layers to resolve the velocity gradient of the boundary layer around our sphere properly. Simply click the <tt>Divide prismatic boundary layer</tt> button in the menu bar. Values for the <tt>Initial layer thickness</tt> and the <tt>Increase factor</tt> can be specified here, along with the desired <tt>Number of layers</tt> (see [[#Figure_14|Figure 14]]). We want <tt>10</tt> evenly distributed layers so we choose an <tt>Initial layer thickness</tt> of <tt>0.1</tt> with the <tt>Relative spacing</tt> option marked. This means that all values are normalized using the prism layer thickness. We also choose an <tt>Increase factor</tt> of <tt>1</tt> and a <tt>Number of layers</tt> of <tt>10</tt>. Afterwards we simply click OK and the prismatic layer should be devided after no time.
+
+[[Image:BlenderEngridLong-013.jpg|thumb|450px|center|<div id="Figure_14">Figure 14: The result of the prism layer extrusion in a clipping view before (left) and after (right) division of the prism layer. Note that enGrid uses different colors for different cell types (e.g. red for tetras and bright green for prisms).</div>]]
+
+=== Improving the Volume Mesh ===
+If the tetrahedron mesh looks to coarse we can refine it by clicking the <tt>Refine volume mesh</tt> button in the menu bar.
+
+<br>
+== Exporting to OpenFOAM® ==
+The mesh is now finished and is ready for a final export to OpenFOAM® . From the menu bar we select <tt>Export → OpenFOAM® → OpenFOAM® (Grid only)</tt>. We thereby create a case directory with the <code>constant/polymesh</code> folder, sadly marking the end of the main part of this tutorial.
+
+enGrid also offers the export of complete case directories including solver settings. These have to be set up in the <tt>Solver</tt> tab of the <tt>Edit boundary conditions</tt> dialog. Afterwards we choose <tt>OpenFOAM® (Grid + solver parameters)</tt> from the export menu.
+
+<br>
+== Advanced Program Features ==
+=== Manual Boundary Code Assignment ===
+If we import a geometry that does not contain boundary codes, for example from <tt>gmsh</tt>, we need to assign them manually. This is done by pointing the cursor onto each individual patch and pressing <tt>P</tt>. A tiny red dot will come up on the selected face. <tt>S</tt> will then open the <tt>Set boundary code</tt> menu which enables to allocate the selected patch to a boundary code (see [[#Figure_15|Figure 15]]). The value specified in <tt>Feature angle</tt> determines the maximum angle between two faces at which both are still allowed to be allocated to the same boundary code. After all boundary codes are specified we continue from the [[#Setting Up the Boundary Conditions|Setting up the boundary conditions]] section.
+
+[[Image:BlenderEngridLong-014.jpg|thumb|250px|center|<div id="Figure_15">Figure 15: The <tt>Set boundary code</tt> menu. Feature angle specifies the maximum angle between faces to be assigned to the same boundary code. Via the <tt>Boundary code</tt> field an index can be specified which is later found in the <tt>Edit boundary conditions</tt> menu.</div>]]
+
+=== Expanding the Fluid Domain ===
+enGrid also offers tools to expand geometries. If we notice that our fluid domain is too short to resolve the wake behind our sphere, we can extrude a volume mesh from the <tt>outlet</tt> patch by clicking <tt>Extrusion</tt> from the menu bar. In the dialog the patch to be extruded can be selected on the right (see [[#Figure_16|Figure 16]]). We select the <tt>Layer spacing type</tt> simple and the <tt>Extrusion type</tt> surface normal. The <tt>Number of layers</tt> is set to <tt>50</tt>, the <tt>Height of first layer</tt> to <tt>0.1</tt> and the <tt>Increase factor</tt> to <tt>1</tt>. This will result in an extrusion of 5 meters with cell layers of 0.1 meters thickness (see [[#Figure_17|Figure 17]]).
+
+[[Image:BlenderEngridLong-015.jpg|thumb|450px|center|<div id="Figure_16">Figure 16: The <tt>Extrusion</tt> menu. The desired patch has to be selected from the list on the right. On the left the length and layer spacing of the extrusion can be adjusted. Different extrusion methods are available by choosing between the options in the center.</div>]]
+
+[[Image:BlenderEngridLong-016.jpg|thumb|450px|center|<div id="Figure_17">Figure 17: The fluid domain which has been elongated by an extrusion of the <tt>Outlet</tt> patch. Note the four unallocated patches around the new block.</div>]]
+
+The sides of the newly created "block" are unallocated patches. They have to be assigned to our <tt>Front</tt>, <tt>Back</tt>, <tt>Top</tt> and <tt>Bottom</tt> boundary codes using the method described in section [[#Manual Boundary Code Assignment|Manual boundary code assignment]].
+
+= Appendixes =
+== A - Keyboard Maps ==
+[[Image:BlenderEngridLong-017.jpg|thumb|600px|center|<div id="Figure_18">Figure 18: Keyboard maps for using Blender. Click on the image to see the enlarged version.</div>]]
+
+<br>
+== B - Blender Shortcuts ==
+In this following section the shortcuts used in this tutorial are summarized.
+
+=== 3D View ===
+{| align=center
+| <tt>MMB</tt> || Rotate
+|-
+| <tt>MMB (scroll)</tt> || Zoom
+|-
+| <tt>Shift + MMB</tt> || Pan
+|-
+| <tt>Ctrl + MMB</tt> || Continuous zoom
+|-
+| <tt>Shift + MMB (scroll)</tt> || Vertical pan
+|-
+| <tt>Ctrl + MMB (scroll)</tt> || Horizontal pan
+|-
+| <tt>Shift + S → Cursor to selection</tt> || Snap cursor to selected object
+|-
+| <tt>C</tt> || Set center of rotation to cursor
+|}
+
+=== Selecting ===
+{| align=center
+| <tt>RMB</tt> || General selection
+|-
+| <tt>Shift + RMB</tt> || Multiple selection
+|-
+| <tt>B → LMB</tt> || Bounding box selection
+|-
+| <tt>2x B → LMB </tt> || Selection brush (scale with mouse wheel)
+|-
+| <tt>A</tt> || Select everything or nothing
+|-
+| <tt>Ctrl + Tab</tt> || Toggle vertex, edge or face selection
+|}
+
+=== Modelling in Edit Mode ===
+{| align=center
+| <tt>N</tt> || Open transformation menu
+|-
+| <tt>W</tt> || Open specials menu
+|-
+| <tt>E</tt> || Extrude selection
+|-
+| <tt>S</tt> || Scale selection
+|-
+| <tt>R</tt> || Rotate selection
+|-
+| <tt>F</tt> || Fill selection
+|-
+| <tt>Shift + F</tt> || Triangulate between edges
+|-
+| <tt>Shift + A</tt> || Add new mesh (works in Object mode too)
+|}
+
+=== Adding Objects in Object Mode ===
+{| align=center
+| <tt>Shift + A</tt> || Add new object
+|}
+
+=== Check Geometries in Edit Mode ===
+{| align=center
+| <tt>W → Flip normals</tt> || Flip normals
+|-
+| <tt>Ctrl + N</tt> || Calculate normals outside
+|-
+| <tt>Shift + Ctrl + N</tt> || Calculate normals inside
+|-
+| <tt>Shift + Ctrl + Alt + M</tt> || Select leaks in geometry
+|-
+| <tt>Ctrl + T</tt> || Triangulate faces
+|-
+| <tt>W → Remove doubles</tt> || Remove duplicate vertices
+|}
+
+=== Create Boundary Patches ===
+{| align=center
+| <tt>P</tt> || Separate selected faces from object
+|-
+| <tt>Ctrl + LMB</tt> || Rename Object in <tt>Outliner</tt>
+|}
+
+<br>
+== C - enGrid Shortcuts ==
+=== 3D View ===
+{| align=center
+| <tt>LMB</tt> || Rotate
+|-
+| <tt>MMB (scroll)</tt> || Zoom
+|-
+| <tt>MMB</tt> || Pan
+|-
+| <tt>RMB</tt> || Continuous zoom
+|-
+| <tt>V</tt> || Display / hide patches
+|}
+
+=== enGrid Interface ===
+{| align=center
+| <tt>P</tt> || Select boundary faces
+|-
+| <tt>S</tt> || Assign boundary faces to patch
+|-
+| <tt>E</tt> || Edit boundary codes
+|}
