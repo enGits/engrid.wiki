@@ -1,7 +1,7 @@
 Welcome to the engrid wiki!
 
-= Welcome to the engrid wiki! =
-[[images/GenericLauncherMesh 01.png|thumb|example of a mesh created by enGrid]]
+# Welcome to the engrid wiki!
+[[images/GenericLauncherMesh 01.png|align=right|width=300px]]
 [[images/GenericLauncherPressYPlus.png|thumb|y+ and pressure computed on the example mesh]]
 The wiki is starting to build up but please keep in mind that some pages are still incomplete and others still need some updating.
 
