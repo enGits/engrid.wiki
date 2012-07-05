@@ -2,7 +2,7 @@
 
 <table align="right">
 <tr><td>
-  <img src="images/GenericLauncherMesh_01.png" width="300"/>
+  <img src="https://github.com/enGits/engrid.wiki/images/GenericLauncherMesh_01.png" width="300"/>
 </td></tr>
 <tr><td><div align="center"><i>
   example of a mesh created by enGrid
