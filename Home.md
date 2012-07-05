@@ -1,5 +1,9 @@
 # Welcome to the engrid wiki!
 
+**This wiki is currently being migrated from the old wiki which is still accessible [here](http://engits.eu/wiki/index.php/Main_Page). The main reason is the increasing number of abuse attempts on the original wiki page; lately we have about 5-10 spam user registrations per day.**
+
+We will not add new information to this page until the migration is finished. So, for now, you can access the most up to date information on the original wiki page.
+
 <table align="right">
 <tr><td>
   [[images/GenericLauncherMesh_01.png|width=300px]]
