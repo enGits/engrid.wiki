@@ -1,5 +1,5 @@
 = Upgrading compatibility for OpenFOAM 1.7 and above =
-This is related to the [engrid#18], so when this is solved, report it there.
+This is related to the [/enGits/engrid/issues/18 issue #18], so when this is solved, report it there.
 
 <br>
 Problems found so far, before any code modification:
@@ -35,4 +35,4 @@ Things that need to be changed and/or added:
 ** Stopping the solver before it's complete seems to use ssh as well. This won't work well on Windows...
 * Need to document how to create the solver template files, since these are quite handy indeed!
 ** A reference file is already available for quite sometime: <tt>libengrid/resources/solvers/example.template</tt>
-** The files <tt>libengrid/resources/solvers/solvers.*</tt> don't seem to be automatically generated... (not sure how they are created and/or used - [[User:Wyldckat|Wyldckat]])
+** The files <tt>libengrid/resources/solvers/solvers.*</tt> don't seem to be automatically generated... (not sure how they are created and/or used - [/wyldckat wyldckat])
