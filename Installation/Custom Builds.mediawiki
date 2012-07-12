@@ -1,0 +1,33 @@
+__FORCETOC__
+
+= Custom Builds Linux =
+(None listed so far...)
+
+<br>
+= Custom Builds Windows =
+In this chapter are listed the builds that are meant for Windows and which are not officially provided by [http://engits.eu enGits].
+
+== ParaView dependent ==
+Since enGrid can use [http://www.paraview.org ParaView] for post-processing, as well use the same VTK and Qt libraries, it makes sense to distribute enGrid versions that are tightly coupled to ParaView releases. These builds and how to install them are described in the following sub-sections.
+
+=== Builds created for blueCFD ===
+[http://www.bluecape.com.pt/blueCFD blueCFD] is a ''service package available upon request, of a high quality cross-compiled build version of OpenFOAM® for up-to-date Windows XP, Vista and Seven, both 32 and 64bit, with some additional tweaks, executables and scripts, in order to maintain usability under a Windows environment''. It currently also suports the [http://code.google.com/p/bluecfd-singlecore/ blueCFD-SingleCore] project, where most of the open-source code and packages are shared.
+
+Among those packages are custom builds of enGrid which depend on specific builds of ParaView, namely:
+* [http://code.google.com/p/bluecfd-singlecore/downloads/detail?name=enGrid_1.3.0_MSVC2008_3.12.0_win32.exe enGrid 1.3.0 32bit dependent on ParaView 3.12.0 32bit]
+* [http://code.google.com/p/bluecfd-singlecore/downloads/detail?name=enGrid_1.3.0_MSVC2008_3.12.0_win64.exe enGrid 1.3.0 64bit dependent on ParaView 3.12.0 64bit]
+
+How to install:
+<ol><li>Download and install the respective ParaView version from [http://www.paraview.org/paraview/resources/software.php here].</li>
+<li>Download the respective enGrid build listed above from [http://code.google.com/p/bluecfd-singlecore/ blueCFD-SingleCore].
+<li>The packages provided at [http://code.google.com/p/bluecfd-singlecore/ blueCFD-SingleCore] are usually self-extractable only; in this case they will simply unpack their contents to the same folder they were executed.</li>
+<li>Now create a batch file named <tt>engrid.bat</tt> inside the newly created folder, with the following contents:
+<pre>set PATH=%PATH%;C:\Program Files\ParaView 3.12.0;%~dp0
+engrid</pre>
+The path <tt>C:\Program Files</tt> might be different on your installation, since this depends on the path chosen during the installation of ParaView.</li>
+<ul><li> If you have problems creating the batch file, go to <tt>Start Menu » Run<tt> and run <tt>cmd.exe</tt>. Then created the file by running the following commands:
+<pre>echo. > engrid.bat
+explorer .</pre>
+Then you can *move* the newly created file <tt>engrid.bat</tt> into enGrid's folder and edit it with Notepad.</li></ul>
+<li>Now all you have to do is create a shortcut to the file <tt>engrid.bat</tt> wherever you want and you're ready to go!</li>
+</ol>
