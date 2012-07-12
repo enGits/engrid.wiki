@@ -34,8 +34,8 @@ This manual is very much a work in progress and does not claim to be finished, c
 
 # Chapters
 * [[Installation|Installation]]
-* [[Manual/Tutorials|Tutorials]]
-* [[Manual/Element_Types|Element Types]]
+* [[Tutorials|Tutorials]]
+* [[Element_Types|Element Types]]
 
 # Release Notes
 * [[Release Notes 1.3]]
