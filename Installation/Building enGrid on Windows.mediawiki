@@ -209,8 +209,8 @@ A final note: there is only one architecture with NSIS, so you should copy it bo
 
 = Building enGrid =
 Building enGrid in Windows comes in the following ''flavours'':
-* [[Building/Windows/MinGW|Building with MinGW]]
-* [[Building/Windows/MSVC2008|Building with Microsoft Visual Studio 2008]]
+* [[Building enGrid on Windows with MinGW (outdated)]]
+* [[Building enGrid on Windows with MSVC2008]]
 
 In each chapter it is described how to set-up and build using each compiler.
 

@@ -1,0 +1,51 @@
+'''NOTES''':
+* These instructions are currently outdated and will not work for the latest branches on enGrid's git.
+* The ParaView development version built with MSVC will not work with MinGW!
+
+<br>
+These instructions are oriented for a development environment based in [http://www.eclipse.org/downloads/ Eclipse] and [http://www.mingw.org/wiki/msys MSys], using already built MinGW versions of [http://www.vtk.org/VTK/resources/software.html VTK] and [http://qt.nokia.com/downloads Qt]. Currently this tutorial doesn't cover the installation process of this whole environment.
+
+__FORCETOC__
+
+<br>
+== Preparations ==
+First you must reconfigure the paths to your development environment. In the folder <code>engrid\src\windows\mingw32</code> are three files that need to be configured:
+<ul><li>'''mingwvars.bat''' - where you update the location of the MinGW folder. Sample:
+<pre>rem source the environment variables for the chosen mingw installation
+set PATH=%PATH%;Q:\mingw440\bin</pre>
+This adds MinGW's binary folder to the search path. Adjust accordingly the setting <code>Q:\mingw440\bin</code> to suit your installation.
+</li>
+<li>'''qtvars.bat''' - where you change the folder where Qt (also built with MinGW) is installed. Sample:
+<pre>rem source the environment variables for the chosen qt installation
+call Q:\4.7.2\bin\qtvars.bat
+</pre>
+This calls the batch file that sets up Qt's development environment. Adjust accordingly the setting <code>Q:\4.7.2\bin</code> to suit your installation. If your installation does not have <code>qtvars.bat</code>, you can ''copy-paste'' a sample from here: [[Building/Windows/qtvars.bat#MinGW|qtvars.bat for MinGW]]</li>
+<li>'''vtkvars.bat''' - where you define where VTK is built and installed, including the development files. Sample:
+<pre>
+rem source the environment variables for the chosen VTK installation
+set VTKINCDIR=P:\OpenAPIs\VTK 5.6\VTK_msys\include\vtk-5.6
+set VTKBINDIR=P:\OpenAPIs\VTK 5.6\VTK_msys\bin
+set VTKLIBDIR=P:\OpenAPIs\VTK 5.6\VTK_msys\lib
+
+set PATH=%PATH%;%VTKBINDIR%;%VTKLIBDIR%
+</pre>
+Adjust the 3 paths <code>P:\OpenAPIs\VTK 5.6\VTK_msys</code> to suit your installation.</li>
+</ul>
+<br>
+The ''strange'' drive letters are used because of the storage system used by the author; this method enables an easier portability for using multiple machines with different disk drives or networked drives. For local drive letter assignment, you can use for example:<pre>subst P: C:\Program Files</pre>
+To remove the ''substitute'' drive letter, use:<pre>subst P: /D</pre>
+
+A final preparation is related to using parallel compiling with '''g++'''. In Qt's installation folder, the file <code>mkspecs\win32-g++\qmake.conf</code> needs to be modified to always assume that we are using MSys. Here you can find an example of the modified file contents: [[Building/Windows/qmake.conf]]
+
+<br>
+=== Setting up Eclipse ===
+This deserves a separate subsection due to the complexity of setting up Eclipse.
+(TODO)
+<br>
+
+== Building in Eclipse ==
+(TODO)
+<br>
+
+----
+go back to [[Building enGrid on Windows]]
