@@ -1,0 +1,7 @@
+This release is more efficent and more robust than the previous release.
+Building enGrid should also be a lot easier now on different platforms.
+The algorithm defining the subdivision and general size of the prismatic boundary layer has been rewritten and we believe it offers more flexibility and generally gives better results. Definition of mesh sizes is now being done symbolically, rather than via a table which got rather difficult to use for many different boundaries.
+
+Additionally to the development work of enGits GmbH, this release contains contributions from:
+* Philippose Rajan
+* Bruno Santos (sponsored by blueCAPE Lda)
