@@ -97,7 +97,7 @@ Take for example, adding the file <code>engrid/src/libengrid/brlcadreader.cpp</c
 # Do the same for the respective <code>brlcadreader.h</code>, but on the tree branch <tt>Header Files</tt>
 
 === Handling of special Qt files ===
-Continuing with the [[#Adding a new file to the project|previous example]], if the file <code>brlcadreader.h</code> has one or more class definitions with the macro <code>Q_OBJECT</code>, then this means that this file needs additional handling. For example, this is a quote from the file <code>engrid/src/libengrid/guitransform.h</code>:
+Continuing with the [[Building enGrid on Windows with MSVC2008#wiki-Adding_a_new_file_to_the_project|previous example]], if the file <code>brlcadreader.h</code> has one or more class definitions with the macro <code>Q_OBJECT</code>, then this means that this file needs additional handling. For example, this is a quote from the file <code>engrid/src/libengrid/guitransform.h</code>:
 <pre>
 class GuiTransform : public DialogOperation<Ui::GuiTransform, Operation>
 {
