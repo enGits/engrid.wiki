@@ -1,5 +1,5 @@
 The tutorials area is still under development.
 
 The tutorials are spread through the following versions of enGrid:
-* [[Tutorials/Version1.2|Version 1.2]]
-* [[Tutorials/Version1.3|Version 1.3]]
+* [[Version 1.2]]
+* [[Version 1.3]]

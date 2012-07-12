@@ -1,3 +1,3 @@
 List of tutorials for enGrid 1.2:
-* [[Tutorials/Version1.2/Throttle - Volume Meshing from Existing Surface Meshes|Throttle - Volume Meshing from Existing Surface Meshes]]
-* [[Tutorials/Version1.2/Unstructured_Grids_for_OpenFOAM_With_Blender_and_enGrid | Unstructured Grids for OpenFOAM With Blender and enGrid]]
+* [[Volume Meshing from Existing Surface Meshes]]
+* [[Unstructured Grids for OpenFOAM With Blender and enGrid]]
