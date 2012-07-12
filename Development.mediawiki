@@ -17,6 +17,7 @@ Things that need to be changed and/or added:
 ** OpenFOAM 2.0, 2.1 and above:
 *** platforms/architecture/bin
 *** platforms/architecture/lib
+
 * The 5 line comment headers that have the OpenFOAM banner can be modified to have a custom enGrid banner, so it's also easier for the user and us as well.<br> This affects 2 files and several functions:
 ** <tt>openfoamtools.cpp/OpenFOAMTools::writeMpiParameters()</tt>
 ** <tt>openfoamtools.cpp/OpenFOAMTools::runImportFluentCase()</tt>
@@ -28,7 +29,7 @@ Things that need to be changed and/or added:
 * In the folder <tt>libengrid/resources/solvers</tt>, one needs to add compatibility for the following OpenFOAM versions:
 ** 1.7.x
 ** 2.0.x - mostly stuff related to fvSchemes.
-** 2.1.x - very similar o 2.0.x.
+** 2.1.x - very similar to 2.0.x.
 ** Note: 1.7.0, 1.7.1, 2.0.0, 2.0.1 and 2.1.0 are going to be disregarded for now, otherwise the complexity of testing all of these versions can become cumbersome.
 * Need to document this particular detail: for running/stopping the solvers remotely or with local multicore, one needs to use ssh keys, otherwise things will not work as intended.
 ** On Windows, either ssh must be ready to be used as well, or another method needs to be used...
