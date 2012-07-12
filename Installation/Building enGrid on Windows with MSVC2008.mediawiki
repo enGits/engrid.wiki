@@ -69,7 +69,7 @@ Once these preparations are complete, go to the menu entry <tt>Debug</tt> where 
 <br>
 
 == Creating the Installer ==
-After the whole solution is built, the installer must be built independently, as explained in section [[#Building enGrid|Building enGrid]]. The resulting installer application will be placed at the folder <code>engrid\src\windows</code>. The naming structure is:
+After the whole solution is built, the installer must be built independently, as explained in section [[Building enGrid on Windows with MSVC2008#wiki-Building_enGrid|Building enGrid]]. The resulting installer application will be placed at the folder <code>engrid\src\windows</code>. The naming structure is:
 <pre>enGrid_<version>_setup_<build name>.exe
 </pre>
 Where:
