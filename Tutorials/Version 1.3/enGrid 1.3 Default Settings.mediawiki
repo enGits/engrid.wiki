@@ -1,0 +1,15 @@
+[[Complete Mesh for a damper in a duct (starting from an STL geometry)|go back to the tutorial]]
+
+The <tt>Settings</tt> dialogue can be found in the menu:
+:<tt>Tools » Configure enGrid.</tt>
+The default settings are shown in the following figures:
+
+[[Image:DefaultSettings01.png|thumb|500px|center|<div id="Figure_1">Figure 1: The default settings for the <tt>General</tt> tab</div>]]
+
+[[Image:DefaultSettings02.png|thumb|500px|center|<div id="Figure_2">Figure 2: The default settings for the <tt>boundary layer</tt>tab </div>]]
+
+[[Image:DefaultSettings03.png|thumb|500px|center|<div id="Figure_3">Figure 3: The default settings for the <tt>surface meshing</tt> tab</div>]]
+
+An explanation for these settings can be found here: [[Settings]]
+
+[[Complete Mesh for a damper in a duct (starting from an STL geometry)|go back to the tutorial]]

@@ -1,0 +1,11 @@
+== Introduction ==
+This tutorial starts from an existing [http://www.blender.org Blender] geometry.
+[[File:WingBody_01.png|A simple wing-body geometry]]
+
+== Fix Geometry ==
+* ...
+* export WingBody_S0.begc from Blender
+* import WingBody_S0.begc into enGrid
+* Fox CAD geometry
+* export WingBody_S1.begc
+* import WingBody_S1.begc into Blender
