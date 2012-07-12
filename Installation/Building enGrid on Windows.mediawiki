@@ -1,0 +1,218 @@
+= Introduction =
+Building enGrid in Windows OS takes some effort, but this tutorial should teach you just enough to get everything going as intended.
+
+First follow the chapters on this page. The last chapter [[#Building enGrid|Building enGrid]] will then redirect you to the compiler of your choice.
+
+<br>
+
+= Retrieving code from git =
+You'll first need to install [http://code.google.com/p/msysgit/ msysgit] and/or [http://code.google.com/p/tortoisegit/ Tortoise GIT]. Follow their instructions, since those will not be explained here.
+
+The following commands are to be executed from <tt>msysgit</tt>. Source code repository to get the latest development version (UNSTABLE):
+<pre>git clone git://engrid.git.sourceforge.net/gitroot/engrid/engrid</pre>
+or
+<pre>git clone git://repo.or.cz/engrid.git</pre>
+or
+<pre>git clone http://repo.or.cz/r/engrid.git</pre>
+
+Using the git protocol (the first two) should be faster.
+
+<br>
+'''WARNING''': The <tt>master</tt> branch may be unstable! It is the main development branch. Please use one of the release branches if you want a stable version.
+
+<br>
+The available Windows branches are:
+* <tt>windows</tt> - this one uses VTK 5.8.0 from ParaView 3.12.0 and follows the <tt>master</tt> branch.
+* <tt>windows-1.2.0</tt> - this one uses VTK 5.4.0 from ParaView 3.8.1.
+* <tt>windows-1.3</tt> - this one uses VTK 5.8.0 from ParaView 3.12.0.
+* <tt>release-1.3</tt> - this one uses VTK 5.4.0 from ParaView 3.8.1.
+
+To retrieve one of them, run for example the following command after git clone:
+<pre>git checkout -b release-1.3 remotes/origin/release-1.3</pre>
+
+The git repository can also be browsed at:
+* [http://engrid.git.sourceforge.net/ engrid.git.sourceforge.net]
+* [http://repo.or.cz/w/engrid.git repo.or.cz/w/engrid.git]
+
+<br>
+
+= Retrieving NETGEN code =
+enGrid relies on <code>nglib</code> to generate volume meshes; that library comes from [http://sourceforge.net/projects/netgen-mesher/ NETGEN].
+
+The code version used for the Windows build is from the latest release, namely [http://sourceforge.net/projects/netgen-mesher/files/netgen-mesher/4.9.13/ version 4.9.13]; the SVN version was not working with the Windows version at the time of the development of enGrid's Windows builds. Download the zip file [http://sourceforge.net/projects/netgen-mesher/files/netgen-mesher/4.9.13/ netgen-4.9.13.zip] from there. Then:
+<ol><li>Unpack the file in the folder <code>engrid\src\netgen_svn\netgen-mesher</code>.</li>
+<li>Then rename the new folder <code>engrid\src\netgen_svn\netgen-mesher\netgen-4.9.13</code> to <code>engrid\src\netgen_svn\netgen-mesher\netgen</code>.</li>
+<li>Then apply the patch <code>nglib_engrid_mods.diff</code> like this (requires <code>msysgit</code>):<br>
+<ol>
+<li>Start a Bash shell from <code>msysgit</code>.</li>
+<li>Got to the <code>engrid</code> folder <code>src\netgen_svn\netgen-mesher</code>. Example:<pre>User@MACHINE /m/engrid (windows)
+$ cd src/netgen_svn/netgen-mesher</pre></li>
+<li>Apply the patch like this:<pre>patch -p0 < ../nglib_engrid_mods.diff</pre></li>
+</ol></li>
+</ol>
+
+<br>
+
+= Retrieving other Third-party dependencies =
+The current development environment for enGrid in Windows uses a dedicated Third-party software folder. This is a ''rough'' way of setting things up, but it makes it easier to replicate the set-up with the same environment in any machine for anyone. Keep in mind that this set-up will occupy more disk space ''than usual''; expect around 1GB and 25000 files, depending on the versions of the libraries.
+
+Currently the additional Third-party software necessary is:
+* [http://qt.nokia.com Qt]
+* [http://www.vtk.org VTK]
+* [http://nsis.sourceforge.net NSIS]
+
+This chapter divides into two sections, where the installation process is described:
+* [[#Automated installation|Automated installation]], where it's explained how to make a quick deployment of the necessary Third-party applications, libraries and headers.
+* [[#Manual installation|Manual installation]], where it's explained what needs to be copied to the common Third-party folder.
+
+<br>
+== Automated installation ==
+This automated installation is one of the quickest deployments you can find. It uses a special Qt project that provides Qt in MSVC2008 builds in both 32 and 64bits, along with ParaView's binaries development versions. This means that no further compiling is needed for both Qt and VTK!
+
+Depending on the ParaView development version available at [http://www.paraview.org/paraview/resources/software.html www.paraview.org], you'll have to download the respective Qt version from the [http://code.google.com/p/qt-msvc-installer/ qt-msvc-installer project]. Here are the currently known versions available:
+<ul><li>From ParaView 3.8.1, which uses Qt 4.6.2:
+* VTK development files for MSVC 2008 32 and 64 bit:
+** Win32: http://www.paraview.org/files/v3.8/ParaView-Development-3.8.1-Win32-x86.exe
+** Win64: http://www.paraview.org/files/v3.8/ParaView-Development-3.8.1-Win64-x86.exe
+* Qt 4.6.2 development files for MSVC 2008 32 and 64 bit:
+** Win32: http://code.google.com/p/qt-msvc-installer/downloads/detail?name=qt-win32-opensource-4.6.2-vs2008.exe
+** Win64: http://code.google.com/p/qt-msvc-installer/downloads/detail?name=qt-win64-opensource-4.6.2-vs2008.exe
+'''Note''': there is a bug in the VTK version that comes with ParaView 3.8.1 by default, in which the 32bit version has some problems displaying around 2 million points and over. This is already solved in ParaView 3.10.1, but the development installer for it was not available at the time of this writing (14:10, 11 July 2011 (CEST)).</li>
+<li>From ParaView 3.12.0, which uses Qt 4.6.3:
+* VTK development files for MSVC 2008 32 and 64 bit (unofficial version):
+** Win32: http://code.google.com/p/unofficial-paraview-dev-install/downloads/detail?name=ParaView-3.12.0-win32-dev-r1.exe
+** Win64: http://code.google.com/p/unofficial-paraview-dev-install/downloads/detail?name=ParaView-3.12.0-win64-dev-r1.exe
+* Qt 4.6.3 development files for MSVC 2008 32 and 64 bit:
+** Win32: http://code.google.com/p/qt-msvc-installer/downloads/detail?name=qt-win32-opensource-patched-4.6.3-vs2008.exe
+** Win64: http://code.google.com/p/qt-msvc-installer/downloads/detail?name=qt-win64-opensource-patched-4.6.3-vs2008.exe
+</li>
+</ul>
+
+
+Also download the latest version of NSIS from here: [http://nsis.sourceforge.net/Download Download NSIS] - there is only a 32bit version, but works for both architectures.
+
+Install the respective versions you wish to work with, which are also depending on the architecture of your Windows OS. Install anywhere you want to, but keep track of where they're installed.
+
+<br>
+After they are all installed, edit one or both of the following files in the enGrid development folder:
+* <code>src\scripts\populate3p.bat</code> for 32bit
+* <code>src\scripts\populate3p64.bat</code> for 64bit
+
+In each you should see a header similar to this one:
+<pre>
+rem =============== Developer configuration area ===============
+
+rem VTK: source the environment variables for the chosen VTK installation
+set VTKINCDIR=C:\Program Files (x86)\ParaView-Development 3.8.1\include\paraview-3.8
+set VTKBINDIR=C:\Program Files (x86)\ParaView-Development 3.8.1\bin
+set VTKLIBDIR=C:\Program Files (x86)\ParaView-Development 3.8.1\lib\paraview-3.8
+
+rem Qt: batch file with environment variables for the chosen qt installation
+set QTbatchfile=Q:\4.6.2\qtvars.bat
+
+rem NSIS: path to where NSIS is installed
+set NSIS_DIR=P:\NSIS
+
+rem ============= End Developer configuration area =============
+</pre>
+The lines that start with <code>rem</code> are comment lines. You will need to adapt the paths in the file to your own installation folders. Details about each software:
+; VTK: Notice that for VTK there are 3 variables that need to be defined, namely the folders <tt>include</tt>, <tt>binary</tt> and <tt>library interfaces</tt>. If you use VTK from another source or local build, the folder distribution is most likely very different.
+; Qt: As for Qt, you only have to specify the path to the batch file <code>qtvars.bat</code>, since all others are inferred from there.
+; NSIS: Specify the path to where NSIS is installed.
+
+Don't forget to define the proper folders for the respective architectures, namely 32 and 64bit versions for each applicable libraries/applications. For those that work for both architectures, such as NSIS, you can use the origin folder to copy from.
+
+Finally save the edited file(s) and run it/them. You can simply double-click on it/them in Windows Explorer and it/them will copy everything necessary to the right place, namely to the respective folders <code>src\third_party</code> and <code>src\third_party64</code>. The final output should look something like this:
+<pre>
+Copying VTK files, please wait...
+Setting QMAKESPEC to win32-msvc2008
+Setting QTDIR environment variable to Q:\4.6.2
+Putting Qt\bin in the current PATH environment variable.
+The system cannot find the path specified.
+All done...
+Copying Qt files, please wait...
+Copying NSIS files, please wait...
+All done
+Press any key to continue . . .</pre>
+If something went wrong, you might want to check the section [[#Manual installation|Manual installation]], since the steps made by this batch file are the ones described there.
+
+<br>
+
+== Manual installation ==
+As said in the beginning of this chapter, the development environment for enGrid used is based on a dedicated Third-party software folder, namely <code>src\third_party</code>. Inside this folder there should be the following folders:
+* VTK - see subsection [[#Manually install VTK|Manually install VTK]]
+* Qt - see subsection [[#Manually install Qt|Manually install Qt]]
+* NSIS - see subsection [[#Manually install NSIS|Manually install NSIS]]
+
+This is the currently supported development environment for enGrid in Windows OS. If other configurations are available, they will be described in one of the articles listed in section [[#Building enGrid|Building enGrid]].
+
+=== Manually install VTK ===
+# Create a folder named <code>VTK</code> inside the <code>src\third_party</code> and/or <code>src\third_party64</code>, depending on the 32 or 64bit architecture.
+# Inside that one there will be needed three new folders: <code>bin</code>, <code>lib</code> and <code>include</code>.
+# Inside each folder should be put the respective contents:
+#* In <code>bin</code> should be placed ''only'' the DLL files (the ones with file extension '''.dll'''). You should also remove any '''.dll''' files that start with '''Qt''', namely '''Qt*.dll'''.
+#* In <code>lib</code> should be placed ''only'' the library interfaces (the ones with file extension '''.lib''').
+#* In <code>include</code> should be placed the header files (the ones with file extension '''.h''' and/or '''.hxx''' and/or '''.hpp'''), along with some other ''support files''. The simplest is to copy the contents of the include folder from where you are copying.
+
+And you're done on this point. If you are going to use the VTK version available in the ParaView Development installer, the reference folders are:
+* Contents for the <code>include</code> folder are available inside this one: <code>ParaView-Development 3.*.*\include\paraview-3.*</code>
+* Contents for the <code>bin</code> folder are available inside this one: <code>ParaView-Development 3.*.*\bin</code>
+* Contents for the <code>lib</code> folder are available inside this one: <code>ParaView-Development 3.*.*\lib\paraview-3.*</code>
+
+=== Manually install Qt ===
+THings to keep in mind during when following the instructions on this sub-section:
+* You need a compatible version of Qt for the VTK ''ready-to-use'' version.
+* If you are going to (also) use the 64bit version of Qt, whenever the folder <code>third_party</code> is mentioned, you should use the folder <code>third_party64</code>.
+
+<ul><li>Create a folder named <code>Qt</code> inside the <code>src\third_party</code>.</li>
+<li>Go to where you installed the Qt version for this enGrid environment and copy the following folders into the previous folder:<code>lib</code> and <code>include</code>.
+<pre>
+bin
+lib
+src
+include
+plugins
+mkspecs
+tools
+translations
+</pre></li>
+<li>Inside the folder <code>''engrid_folder''\src\third_party\Qt</code> create or edit the file <code>qt.conf</code> and put inside the following content:
+<pre>
+[Paths]
+Prefix = c:\engrid-dev\src\third_party\Qt
+Demos = demos
+Examples = examples
+</pre>Adapt the path <code>c:\engrid-dev</code> to where you have the enGrid development folder.</li>
+<li>Inside the folder <code>''engrid_folder''\src\third_party\Qt</code> create or edit the file <code>qtvars.bat</code> and put inside the following content:
+<pre>
+@echo off
+echo Setting QMAKESPEC to win32-msvc2008 
+set QMAKESPEC=win32-msvc2008
+echo Setting QTDIR environment variable to c:\engrid-dev\src\third_party\Qt
+set QTDIR=c:\engrid-dev\src\third_party\Qt
+echo Putting Qt\bin in the current PATH environment variable.
+set PATH=%QTDIR%\bin;%PATH%
+</pre>
+Once again, adapt the path <code>c:\engrid-dev</code> to where you have the enGrid development folder.
+</li>
+</ul>
+And you are done here as well.
+
+=== Manually install NSIS ===
+# Create a folder named <code>NSIS</code> inside the <code>src\third_party</code>.
+# Copy the contents from your NSIS installation into that new folder.
+And it's as simple as that. If you wish, you can install NSIS directly into that folder, but chances are that you'll need to install NSIS for other development applications as well.
+
+A final note: there is only one architecture with NSIS, so you should copy it both <code>third_party</code> and <code>third_party64</code> folders, where applicable.
+
+<br>
+
+= Building enGrid =
+Building enGrid in Windows comes in the following ''flavours'':
+* [[Building/Windows/MinGW|Building with MinGW]]
+* [[Building/Windows/MSVC2008|Building with Microsoft Visual Studio 2008]]
+
+In each chapter it is described how to set-up and build using each compiler.
+
+----
+go back to [[Installation]]

@@ -1,0 +1,220 @@
+= Manual Building =
+'''Note''': This chapter still needs a lot of work done on it. Currently it's simply an adjusted transcription from [http://engits.eu/vanilla/index.php?p=/discussion/34 here].
+
+== Retrieving code from git ==
+Source code repository to get the latest development version (UNSTABLE):
+
+<pre>git clone git://engits.eu/git/engrid.git</pre>
+
+or
+
+<pre>git clone http://engits.eu/git/engrid.git</pre>
+
+Using the git protocol should be faster.
+<br>
+'''WARNING''': The master branch may be unstable! It is the main development branch.
+Please use the release branch if you want a stable version.
+
+To use the release branch, run the following command after git clone:
+
+<pre>git checkout -b release remotes/origin/release</pre>
+
+The git repository can also be browsed at [http://engrid.git.sourceforge.net/ engrid.git.sourceforge.net].
+
+
+== Preparations ==
+=== Variables to change according to your needs ===
+<pre>
+VTKPREFIX = where to install VTK ( Default = /usr/local )
+VTKVERSION = VTK version
+QTPREFIX = where to install QT ( Default = /usr/local/Trolltech/Qt-4.5.0/ )
+CGNSPREFIX = where to install CGNS ( Default = /usr/local/ )
+</pre>
+
+=== Compiling VTK from source ===
+You can get VTK from [http://www.vtk.org/VTK/resources/software.html here].
+
+<pre>
+cmake -DCMAKE_INSTALL_PREFIX:PATH=$VTKPREFIX -DBUILD_SHARED_LIBS:BOOL=ON -DVTK_USE_GUISUPPORT:BOOL=ON -DVTK_USE_QVTK:BOOL=ON -DVTK_USE_QT:BOOL=ON -DDESIRED_QT_VERSION:STRING=4 .
+chmod 644 Utilities/vtktiff/tif_fax3sm.c
+make && su -c 'make install'
+</pre>
+
+Optionally, you may also use <code>ccmake</code> or <code>cmake-gui</code> to simplify defining the configuration variables:
+<pre>cmake .
+ccmake .</pre>
+
+or
+
+<pre>cmake .
+cmake-gui .</pre>
+
+
+Configuration variables:
+<pre>
+CMAKE_INSTALL_PREFIX = VTKPREFIX
+BUILD_SHARED_LIBS = ON
+VTK_USE_GUISUPPORT = ON
+VTK_USE_QVTK = ON
+VTK_USE_QT = ON
+DESIRED_QT_VERSION = 4
+</pre>
+
+If you also want the Java, Python and Tcl/Tk wrappers:
+<pre>
+VTK_WRAP_JAVA
+VTK_WRAP_PYTHON
+VTK_WRAP_TCL
+</pre>
+
+=== Compiling Qt from source ===
+You can get Qt from [http://www.qtsoftware.com/downloads here].
+
+<pre>
+./configure --prefix=$QTPREFIX -opensource -nomake examples -nomake demos -nomake docs -no-webkit -no-phonon -no-phonon-backend -no-qt3support -no-accessibility -silent
+make && su -c 'make install'
+</pre>
+
+=== Compiling CGNS from source ===
+You can get CGNS from [http://cgns.sourceforge.net/download.html here].
+
+<pre>
+mkdir -p $CGNSPREFIX/include
+mkdir -p $CGNSPREFIX/lib
+./configure --prefix=$CGNSPREFIX && make && make install
+</pre>
+
+== Compiling enGrid from source ==
+
+<pre>
+export VTKINCDIR=$VTKPREFIX/include/vtk-VTKVERSION/
+export VTKLIBDIR=$VTKPREFIX/lib/ (or VTKPREFIX/lib/vtk-VTKVERSION in some cases)
+export LD_LIBRARY_PATH=$VTKLIBDIR:$LD_LIBRARY_PATH
+
+export CGNSINCDIR=/opt/shared/cgns/include/
+export CGNSLIBDIR=/opt/shared/cgns/lib/
+export LD_LIBRARY_PATH=$CGNSLIBDIR:$LD_LIBRARY_PATH
+
+export PATH=$QTPREFIX/bin:$PATH
+export QTDIR=$QTPREFIX
+export LD_LIBRARY_PATH=$QTPREFIX/lib:$LD_LIBRARY_PATH
+
+./build-nglib.sh
+qmake
+make
+</pre>
+
+'''Note''': When using <code>libqt4-dev</code> from the repositories on Debian-based systems, make sure you use qt4 instead of qt3 by running:
+<pre>sudo update-alternatives --config qmake</pre>
+
+<br><br>
+= Automatic Building =
+'''Note''': This chapter still needs a lot of work done on it. Currently it's simply an adjusted transcription from [http://engits.eu/vanilla/index.php?p=/discussion/62 here].
+
+== Requirements ==
+It requires <code>g++</code>, <code>cmake</code>, <code>zenity</code>, <code>git</code>, <code>svn</code>, <code>libxext/mesa</code> development files.
+
+* On Debian/Ubuntu:<pre>sudo apt-get install cmake zenity git-core subversion libxext-dev build-essential libxt-dev libglu1-mesa-dev</pre>
+* On OpenSUSE:<pre>sudo zypper install cmake zenity git-core subversion xorg-x11-libXext-devel gcc &quot;gcc-c++&quot; xorg-x11-libXt-devel Mesa-devel</pre>
+* On Fedora:<pre>yum install cmake zenity git-core subversion libXext-devel gcc &quot;gcc-c++&quot; libXt-devel mesa-libGLU-devel qt-devel wget
+ln -s /usr/bin/qmake-qt4 /usr/bin/qmake</pre>
+
+
+On Debian/Ubuntu (or any recent distro providing a version of Qt4 >4.5.0), you can skip the installation of QT4, by installing <code>libqt4-dev</code> from the repositories instead. Just make sure you set the variables in the config file accordingly. (should be <code>QTPREFIX=/usr</code>).
+Installing the Qt SDK (binary release) should also work, but hasn't been tested yet.
+
+== Building and installing ==
+Download the following files:
+* [http://engrid.git.sourceforge.net/git/gitweb.cgi?p=engrid/engrid;a=blob_plain;f=src/scripts/engrid_installer_updater.sh;hb=HEAD engrid_installer_updater.sh]
+* [http://engrid.git.sourceforge.net/git/gitweb.cgi?p=engrid/engrid;a=blob_plain;f=src/scripts/engrid_installer_updater.cfg;hb=HEAD engrid_installer_updater.cfg]
+
+Change the configuration file '''engrid_installer_updater.cfg''' according to your needs.
+
+Make '''engrid_installer_updater.sh''' executable:
+<pre>chmod +x ./engrid_installer_updater.sh</pre>
+
+Then run "engrid_installer_updater.sh" and check the actions you wish to run:
+<pre>./engrid_installer_updater.sh</pre>
+
+If you want to install to a non-user-writable directory:
+<pre>sudo ./engrid_installer_updater.sh</pre>
+
+'''IMPORTANT''': Using the script can require up to 5.4 GB of disk-space!
+
+Size of the source directories after compilation (those directories can be removed after installation):
+<pre>4.1G ~/engrid_install/
+3.9M ~/engrid_install/cgnslib_2.5/
+3.6G ~/engrid_install/qt-x11-opensource-src-4.5.2/
+308M ~/engrid_install/VTK/</pre>
+
+Size after installation:
+<pre>1.3G /opt/engits/
+12K /opt/engits/bin/
+668K /opt/engits/CGNS/
+1.2G /opt/engits/QT/
+58M /opt/engits/src/
+75M /opt/engits/VTK/</pre>
+
+
+Once installed, you can start engrid with the command (assuming default .cfg file):
+<pre>/opt/engits/bin/start_engrid</pre>
+This corresponds to <code>BINPREFIX/START_ENGRID</code> using the variables defined in the '''.cfg''' file.
+
+More information described in the following subsections:
+* [[#DESCRIPTION|DESCRIPTION]]
+* [[#USAGE|USAGE]]
+* [[#EXAMPLES|EXAMPLES]]
+
+=== DESCRIPTION ===
+The script allows:
+* downloading, building and installing the dependencies for engrid
+* downloading, building and installing engrid
+* updating netgen
+* updating engrid
+* rebuilding engrid
+* generating an environment setup script that can then be sourced by ~/.bashrc
+* generating a startup script that sets up the environment and then starts engrid
+
+=== USAGE ===
+# First of all change the configuration file '''engrid_installer_updater.cfg''' according to your needs.
+# Then you can run this script and choose the actions you wish to execute. Multiple actions can be run at once. They will be run in the order of the check-list.<br>
+Note 1: Although it should be enough to run '''create_bash_engrid''' once, it's recommended to run it every time to make sure the other actions use the correct environment.
+
+=== EXAMPLES ===
+Engrid installation:
+<pre>[X] create_bash_engrid
+[X] install_QT
+[X] install_VTK
+[X] install_CGNS
+[X] build_engrid
+[ ] update_netgen
+[ ] update_engrid
+[ ] rebuild_engrid
+[X] create_start_engrid</pre>
+
+Engrid update:
+<pre>[X] create_bash_engrid
+[ ] install_QT
+[ ] install_VTK
+[ ] install_CGNS
+[ ] build_engrid
+[X] update_netgen
+[X] update_engrid
+[ ] rebuild_engrid
+[ ] create_start_engrid</pre>
+
+Engrid rebuild:
+<pre>[X] create_bash_engrid
+[ ] install_QT
+[ ] install_VTK
+[ ] install_CGNS
+[ ] build_engrid
+[ ] update_netgen
+[ ] update_engrid
+[X] rebuild_engrid
+[ ] create_start_engrid</pre>
+
+Additional notes:
+* The script is written in a way to bypass the licence acceptance question from the QT configure script (Chooses open-source edition and answers yes to license question).
+* This means that if you use it to install QT, you automatically accept the GPL v3 and LGPL v2.1!
+* We will change this eventually in the future, but for now this is a simple solution and we're assuming that you won't use the QT libraries installed in this way in proprietary applications.

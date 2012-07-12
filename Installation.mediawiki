@@ -60,7 +60,7 @@ Download and install the desired architecture version:
 
 Alpha and Beta versions can be found [/wyldckat/engrid/downloads here] (older versions [http://sourceforge.net/projects/wyldckat.u/files/enGrid/ here]).
 
-Other custom builds are described [[Custom Builds#Custom Builds Windows|here]].
+Other custom builds are described [[Custom Builds#wiki-Custom_Builds_Windows|here]].
 
 == General Building Instructions ==
 Building enGrid is somewhat easy, but it's useful that the user already has some background in compiling and building software. The instructions provided here will not inform the user about every single aspect of building enGrid.
@@ -100,7 +100,7 @@ This explains the general process of building enGrid on a Linux system.
 #* Or create a shortcut yourself on the desired menu, pointing to the <tt>run.bash</tt> script. An icon is provided at <tt>engrid/src/libengrid/resources/icons/G.png</tt>.
 
 
-For the older versions of enGrid, read the old instructions: [[Building/Linux]]
+For the older versions of enGrid, read the old instructions: [[Building enGrid on Linux (outdated)]]
 
 === Building enGrid on a Fedora System ===
 # '''install various packages (as root):'''
@@ -171,4 +171,4 @@ For the older versions of enGrid, read the old instructions: [[Building/Linux]]
 ## <tt>make -j 4</tt> <br>(4 is the number of cores your machine has)
 
 === Building enGrid on a Windows System ===
-This topic is very extensive, therefore the detailed description on how to compile enGrid on a Windows system is provided [[Building/Windows|here]].
+This topic is very extensive, therefore the detailed description on how to compile enGrid on a Windows system is provided [[Building enGrid on Windows|here]].
