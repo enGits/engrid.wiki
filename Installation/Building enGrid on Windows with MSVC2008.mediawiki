@@ -10,7 +10,7 @@ __FORCETOC__
 
 <br>
 = Getting Started =
-Open the Solution file <code>engrid\src\windows\VisualCppExpress2008\enGrid-VC2008.sln</code> in [[#MSVC2008|MSVC2008]]. There you will find the following projects: [[File:MSVC2008_SolutionExplorer.png|frame|The Solution Explorer in MSVC2008 showing the projects available for the solution <code>enGrid-VC2008</code>.]]
+Open the Solution file <code>engrid\src\windows\VisualCppExpress2008\enGrid-VC2008.sln</code> in [[Building enGrid on Windows with MSVC2008#MSVC2008|MSVC2008]]. There you will find the following projects: [[File:MSVC2008_SolutionExplorer.png|frame|The Solution Explorer in MSVC2008 showing the projects available for the solution <code>enGrid-VC2008</code>.]]
 ;enGrid-VC2008 : This is the project for the main enGrid executable.
 ;libengrid-VC2008 : This is the project for the core library of enGrid.
 ;nglib : This is the project that builds the library <code>nglib</code> on which enGrid it is dependent on from NETGEN.
