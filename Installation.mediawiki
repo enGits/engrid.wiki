@@ -60,7 +60,7 @@ Download and install the desired architecture version:
 
 Alpha and Beta versions can be found [/wyldckat/engrid/downloads here] (older versions [http://sourceforge.net/projects/wyldckat.u/files/enGrid/ here]).
 
-Other custom builds are described [[Installation/Custom Builds#Custom Builds Windows|here]].
+Other custom builds are described [[Custom Builds#Custom Builds Windows|here]].
 
 == General Building Instructions ==
 Building enGrid is somewhat easy, but it's useful that the user already has some background in compiling and building software. The instructions provided here will not inform the user about every single aspect of building enGrid.
