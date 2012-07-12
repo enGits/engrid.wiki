@@ -1,3 +1,4 @@
+<br />
 = MinGW =
 Sample of the file <code>qtvars.bat</code> for the MinGW version of Qt:
 <pre>
