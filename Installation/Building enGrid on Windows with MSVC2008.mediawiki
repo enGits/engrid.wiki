@@ -10,7 +10,8 @@ __FORCETOC__
 
 <br>
 = Getting Started =
-Open the Solution file <code>engrid\src\windows\VisualCppExpress2008\enGrid-VC2008.sln</code> in [[Building enGrid on Windows with MSVC2008#MSVC2008|MSVC2008]]. There you will find the following projects: [[File:MSVC2008_SolutionExplorer.png|frame|The Solution Explorer in MSVC2008 showing the projects available for the solution <code>enGrid-VC2008</code>.]]
+Open the Solution file <code>engrid\src\windows\VisualCppExpress2008\enGrid-VC2008.sln</code> in [[Building enGrid on Windows with MSVC2008#wiki-MSVC2008|MSVC2008]]. There you will find the following projects: [[File:MSVC2008_SolutionExplorer.png|frame|The Solution Explorer in MSVC2008 showing the projects available for the solution <code>enGrid-VC2008</code>.]]
+
 ;enGrid-VC2008 : This is the project for the main enGrid executable.
 ;libengrid-VC2008 : This is the project for the core library of enGrid.
 ;nglib : This is the project that builds the library <code>nglib</code> on which enGrid it is dependent on from NETGEN.
@@ -84,7 +85,7 @@ On this chapter it will be explained the various details that need to be attende
 
 == Changing the File Structure in the Solution ==
 
-With [[#MSVC2008|MSVC2008]] Express, there isn't an automated way to add/remove the files to be used by MSVC's compiler. Therefore these have to added manually, to reflect the structure define in each project's <code>.pro</code> file. Additionally, special Qt object files will need to be added and configured for the respective build areas, where special rules are applied.
+With [[Building enGrid on Windows with MSVC2008#wiki-MSVC2008|MSVC2008]] Express, there isn't an automated way to add/remove the files to be used by MSVC's compiler. Therefore these have to added manually, to reflect the structure define in each project's <code>.pro</code> file. Additionally, special Qt object files will need to be added and configured for the respective build areas, where special rules are applied.
 
 The handling of these files will be explained on the following sections.
 
@@ -137,7 +138,7 @@ For editing <code>*.rc</code> files, it's somewhat easy to edit the text itself,
 
 <br>
 == Updating Installer scripts ==
-This is a common section to all Windows builds, so this section has it's own page: [[Building/Windows/NSIS]]
+This is a common section to all Windows builds, so this section has it's own page: [[Building the final enGrid installer for Windows with NSIS]]
 
 <br>
 
