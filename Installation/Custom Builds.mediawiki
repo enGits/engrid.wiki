@@ -19,15 +19,15 @@ Among those packages are custom builds of enGrid which depend on specific builds
 
 How to install:
 <ol><li>Download and install the respective ParaView version from [http://www.paraview.org/paraview/resources/software.php here].</li>
-<li>Download the respective enGrid build listed above from [http://code.google.com/p/bluecfd-singlecore/ blueCFD-SingleCore].
+<li>Download the respective enGrid build listed above from [http://code.google.com/p/bluecfd-singlecore/ blueCFD-SingleCore].</li>
 <li>The packages provided at [http://code.google.com/p/bluecfd-singlecore/ blueCFD-SingleCore] are usually self-extractable only; in this case they will simply unpack their contents to the same folder they were executed.</li>
 <li>Now create a batch file named <tt>engrid.bat</tt> inside the newly created folder, with the following contents:
 <pre>set PATH=%PATH%;C:\Program Files\ParaView 3.12.0;%~dp0
 engrid</pre>
-The path <tt>C:\Program Files</tt> might be different on your installation, since this depends on the path chosen during the installation of ParaView.</li>
-<ul><li> If you have problems creating the batch file, go to <tt>Start Menu » Run<tt> and run <tt>cmd.exe</tt>. Then created the file by running the following commands:
+The path <tt>C:\Program Files</tt> might be different on your installation, since this depends on the path chosen during the installation of ParaView.
+<ul><li> If you have problems creating the batch file, go to <tt>Start Menu » Run</tt> and run <tt>cmd.exe</tt>. Then created the file by running the following commands:
 <pre>echo. > engrid.bat
 explorer .</pre>
-Then you can *move* the newly created file <tt>engrid.bat</tt> into enGrid's folder and edit it with Notepad.</li></ul>
+Then you can *move* the newly created file <tt>engrid.bat</tt> into enGrid's folder and edit it with Notepad.</li></ul></li>
 <li>Now all you have to do is create a shortcut to the file <tt>engrid.bat</tt> wherever you want and you're ready to go!</li>
 </ol>
