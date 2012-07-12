@@ -73,8 +73,8 @@ After the whole solution is built, the installer must be built independently, as
 <pre>enGrid_<version>_setup_<build name>.exe
 </pre>
 Where:
-; <version>: is the version name and/or number.
-; <build name>: is the name of the build type, which should indicate the targeted architecture and compiler used.
+; <code><version></code>: is the version name and/or number.
+; <code><build name></code>: is the name of the build type, which should indicate the targeted architecture and compiler used.
 
 <br>
 
@@ -108,7 +108,7 @@ private: // attributes
 </pre>
 
 ==== If the header has got Q_OBJECT ====
-These files need additional processing by Qt's dedicated applications for generating wrappers for the signal-slot system. The header files are currently processed automatically by the implemented rule system that these project files for MSVC2008 already have. But after Qt's applications do their ''magic'', they generate <code>moc_*.cpp</code> files that have the necessary wrappers that still need to be built and linked with. These files will be placed in the respective project build folder. For example, for the project <tt>libengrid-VC2008</tt> and <tt>release</tt> configuration, the respective build folder is <code>engrid/src/windows/VisualCppExpress2008/libengrid-VC2008/Release<code>.
+These files need additional processing by Qt's dedicated applications for generating wrappers for the signal-slot system. The header files are currently processed automatically by the implemented rule system that these project files for MSVC2008 already have. But after Qt's applications do their ''magic'', they generate <code>moc_*.cpp</code> files that have the necessary wrappers that still need to be built and linked with. These files will be placed in the respective project build folder. For example, for the project <tt>libengrid-VC2008</tt> and <tt>release</tt> configuration, the respective build folder is <code>engrid/src/windows/VisualCppExpress2008/libengrid-VC2008/Release</code>.
 
 These ''automatically'' generated <code>moc_*.cpp</code> files will only reveal themselves after the first build, where the ''linker'' will complain about missing objects. The to add these files, one must follow this procedure:
 # In each project, under the filter <tt>Source Files\MOC</tt>, there are two folders: <tt>Release</tt> and <tt>Debug</tt>. Depending on the current configuration, one must add the newly generated <code>moc_*.cpp</code> file to the currently active configuration: [[File:MSVC2008_Current_Solution_Configuration.png|frame|center|Indicated in red is the current configuration.]]
