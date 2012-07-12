@@ -64,4 +64,4 @@ the grid should look rather nice, as shown in [[#Figure 5|Figure 5]].
 
 = Final notes =
 * This is a transcript from the manual provided in enGrid's source code repository.
-* For more information about element types, see [[Manual/Element Types]].
+* For more information about element types, see [[Element Types]].
