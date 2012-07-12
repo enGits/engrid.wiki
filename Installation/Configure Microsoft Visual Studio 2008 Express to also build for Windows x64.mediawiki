@@ -42,8 +42,8 @@ Therefore, only the inquisitive minds will try and figure out how this can work 
 Modifications are now complete. You may now start MSVC2008 Express once again and open/start a new project.
 
 = Creating an x64 Project =
-Now, whenever you want to create a 64bit version of your application, first you need the 32bit version to already be working or at least already exist. Then go to the menu <tt>Build » Configuration Manager<tt> and:
-# On the <tt>Active Solution platform/tt> drop-down, select <code><New...></code>:
+Now, whenever you want to create a 64bit version of your application, first you need the 32bit version to already be working or at least already exist. Then go to the menu <tt>Build » Configuration Manager</tt> and:
+# On the <tt>Active Solution platform</tt> drop-down, select <code><New...></code>:
 #* On the <tt>Platform</tt> drop-down, select <tt>x64</tt>.
 #* On the <tt>Copy settings from</tt> drop-down, select <tt>Win32</tt>.
 #* Check the box <tt>Create new project platforms</tt>.
