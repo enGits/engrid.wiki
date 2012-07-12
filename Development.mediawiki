@@ -1,0 +1,38 @@
+= Upgrading compatibility for OpenFOAM 1.7 and above =
+This is related to the [engrid#18], so when this is solved, report it there.
+
+<br>
+Problems found so far, before any code modification:
+* <tt>decomposePar</tt> didn't work with OpenFOAM 1.7.x.
+
+<br>
+Things that need to be changed and/or added:
+* <tt>metis</tt> is no longer valid on OpenFOAM 2.0 and above. And <tt>scotch</tt> is the preferred method since OpenFOAM 1.7. <br> This affects the file/function <tt>openfoamtools.cpp/OpenFOAMTools::writeMpiParameters()</tt> <br> The change here should be either one of the following solutions:
+** Automatically switch from metis to scotch, depending on the OpenFOAM version. '''<- preferred, since it doesn't require additional GUI work.'''
+** Allow the user to pick the method, as well as the others that exist.
+* The OpenFOAM binary folder structure has gradually changed between versions. This means that the paths can't be fully hard-coded. Modifying this should be similarly to how this is made for metis/scotch.<br> The structures are:
+** OpenFOAM 1.5, 1.6 and 1.7:
+*** applications/bin/architecture/
+*** lib/architecture/
+** OpenFOAM 2.0, 2.1 and above:
+*** platforms/architecture/bin
+*** platforms/architecture/lib
+* The 5 line comment headers that have the OpenFOAM banner can be modified to have a custom enGrid banner, so it's also easier for the user and us as well.<br> This affects 2 files and several functions:
+** <tt>openfoamtools.cpp/OpenFOAMTools::writeMpiParameters()</tt>
+** <tt>openfoamtools.cpp/OpenFOAMTools::runImportFluentCase()</tt>
+** <tt>openfoamcase.cpp/OpenFOAMcase::rewriteBoundaryFaces()</tt> - in two places.
+** In the folder <tt>libengrid/resources/solvers</tt>, there are several files that could have the header modified as well. These can be ''version-less'', since we can trace back the version from the mesh files.
+* In the <tt>controlDict</tt> template files:
+** the <tt>writeCompression</tt> should have a drop down option for <tt>compressed</tt> or <tt>uncompressed</tt>.
+** the <tt>purgeWrite</tt> entry should also be ''pick-able'' in value, since allows to reduce the space occupied in the disk.
+* In the folder <tt>libengrid/resources/solvers</tt>, one needs to add compatibility for the following OpenFOAM versions:
+** 1.7.x
+** 2.0.x - mostly stuff related to fvSchemes.
+** 2.1.x - very similar o 2.0.x.
+** Note: 1.7.0, 1.7.1, 2.0.0, 2.0.1 and 2.1.0 are going to be disregarded for now, otherwise the complexity of testing all of these versions can become cumbersome.
+* Need to document this particular detail: for running/stopping the solvers remotely or with local multicore, one needs to use ssh keys, otherwise things will not work as intended.
+** On Windows, either ssh must be ready to be used as well, or another method needs to be used...
+** Stopping the solver before it's complete seems to use ssh as well. This won't work well on Windows...
+* Need to document how to create the solver template files, since these are quite handy indeed!
+** A reference file is already available for quite sometime: <tt>libengrid/resources/solvers/example.template</tt>
+** The files <tt>libengrid/resources/solvers/solvers.*</tt> don't seem to be automatically generated... (not sure how they are created and/or used - [[User:Wyldckat|Wyldckat]])
