@@ -19,7 +19,7 @@ This adds MinGW's binary folder to the search path. Adjust accordingly the setti
 <pre>rem source the environment variables for the chosen qt installation
 call Q:\4.7.2\bin\qtvars.bat
 </pre>
-This calls the batch file that sets up Qt's development environment. Adjust accordingly the setting <code>Q:\4.7.2\bin</code> to suit your installation. If your installation does not have <code>qtvars.bat</code>, you can ''copy-paste'' a sample from here: [[Building/Windows/qtvars.bat#MinGW|qtvars.bat for MinGW]]</li>
+This calls the batch file that sets up Qt's development environment. Adjust accordingly the setting <code>Q:\4.7.2\bin</code> to suit your installation. If your installation does not have <code>qtvars.bat</code>, you can ''copy-paste'' a sample from here: [[qtvars.bat#wiki-MinGW|qtvars.bat for MinGW]]</li>
 <li>'''vtkvars.bat''' - where you define where VTK is built and installed, including the development files. Sample:
 <pre>
 rem source the environment variables for the chosen VTK installation
@@ -35,7 +35,7 @@ Adjust the 3 paths <code>P:\OpenAPIs\VTK 5.6\VTK_msys</code> to suit your instal
 The ''strange'' drive letters are used because of the storage system used by the author; this method enables an easier portability for using multiple machines with different disk drives or networked drives. For local drive letter assignment, you can use for example:<pre>subst P: C:\Program Files</pre>
 To remove the ''substitute'' drive letter, use:<pre>subst P: /D</pre>
 
-A final preparation is related to using parallel compiling with '''g++'''. In Qt's installation folder, the file <code>mkspecs\win32-g++\qmake.conf</code> needs to be modified to always assume that we are using MSys. Here you can find an example of the modified file contents: [[Building/Windows/qmake.conf]]
+A final preparation is related to using parallel compiling with '''g++'''. In Qt's installation folder, the file <code>mkspecs\win32-g++\qmake.conf</code> needs to be modified to always assume that we are using MSys. Here you can find an example of the modified file contents: [[qmake.conf]]
 
 <br>
 === Setting up Eclipse ===
