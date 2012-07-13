@@ -10,13 +10,18 @@ __FORCETOC__
 
 <br>
 = Getting Started =
-Open the Solution file <code>engrid\src\windows\VisualCppExpress2008\enGrid-VC2008.sln</code> in [[Building enGrid on Windows with MSVC2008#wiki-MSVC2008|MSVC2008]]. There you will find the following projects: [[File:MSVC2008_SolutionExplorer.png|frame|The Solution Explorer in MSVC2008 showing the projects available for the solution <code>enGrid-VC2008</code>.]]
+Open the Solution file <code>engrid\src\windows\VisualCppExpress2008\enGrid-VC2008.sln</code> in [[Building enGrid on Windows with MSVC2008#wiki-MSVC2008|MSVC2008]]. There you will find the following projects: [[images/MSVC2008_SolutionExplorer.png|frame|align=center|alt=The Solution Explorer in MSVC2008 <br /> showing the projects available for the <br /> solution <code>enGrid-VC2008</code>.]]
 
-;enGrid-VC2008 : This is the project for the main enGrid executable.
-;libengrid-VC2008 : This is the project for the core library of enGrid.
-;nglib : This is the project that builds the library <code>nglib</code> on which enGrid it is dependent on from NETGEN.
-;enGrid-VC2008-static : This project is useful for debugging purposes. It provides a static build of enGrid, i.e. it does not depend on those three previous projects. This project is ''alone'' in enGrid 1.2.0.
-;enGrid Installer : This project acts partially as a front end for building the enGrid Installer. It only builds when you specifically ''tell it'' to build. For editing the files therein, it would be best to use one of the dedicated graphical user interfaces from here: [http://nsis.sourceforge.net/Category:Development_Environments Development environments for NSIS]. Recommended: [http://nsis.sourceforge.net/HM_NIS_Edit HM NIS Edit]
+; enGrid-VC2008
+: This is the project for the main enGrid executable.
+; libengrid-VC2008 
+: This is the project for the core library of enGrid.
+; nglib 
+: This is the project that builds the library <code>nglib</code> on which enGrid it is dependent on from NETGEN.
+; enGrid-VC2008-static 
+: This project is useful for debugging purposes. It provides a static build of enGrid, i.e. it does not depend on those three previous projects. This project is ''alone'' in enGrid 1.2.0.
+; enGrid Installer 
+: This project acts partially as a front end for building the enGrid Installer. It only builds when you specifically ''tell it'' to build. For editing the files therein, it would be best to use one of the dedicated graphical user interfaces from here: [http://nsis.sourceforge.net/Category:Development_Environments Development environments for NSIS]. Recommended: [http://nsis.sourceforge.net/HM_NIS_Edit HM NIS Edit]
 
 Right-clicking on each project, then selecting <tt>Reload project</tt> or <tt>Unload project</tt>, according to the state of the project, you can deactivate some projects so you can focus on the others. This is the reason why the static version is disabled on the image to the right, since it takes as long as the dynamic version of enGrid to build.
 
@@ -39,7 +44,8 @@ When you wish to only (re)build one of the projects (a must for the <tt>enGrid I
 
 <br>
 == Running and Debugging in MSVC2008 ==
-Setting up the debugging environment was not possible to be done directly on the source code of the project files, so you'll have to define the following settings manually: [[File:MSVC2008_ProjectProperties_Debugging_01.png|thumb|The Properties for the project <tt>engrid-VC2008</tt> in MSVC2008. On this picture is visible the <tt>Debugging</tt> branch on the left tree. Click on the image to see the real sized version.]] [[File:MSVC2008_ProjectProperties_Debugging_02.png|thumb|The contents of the <tt>Environment</tt> setting. Click on the image to see the real sized version.]]
+Setting up the debugging environment was not possible to be done directly on the source code of the project files, so you'll have to define the following settings manually: [[images/MSVC2008_ProjectProperties_Debugging_01.png|frame|align=center|width=600px|alt=The Properties for the project <tt>engrid-VC2008</tt> in MSVC2008. On this picture is visible the <br /> <tt>Debugging</tt> branch on the left tree.]]
+[[images/MSVC2008_ProjectProperties_Debugging_02.png|frame|align=center|width=600px|alt=The contents of the <tt>Environment</tt> setting.]]
 
 <ol><li>In the Solution Explorer, right click on the <tt>enGrid-VC2008</tt> (or <tt>enGrid-VC2008-static</tt>) project (not the solution) and select <tt>Properties</tt>.</li>
 <li>Then on the tree branch <tt>Configuration Properties -> Debugging</tt>, modify the entry <tt>Environment</tt> to suit your development environment. On the picture on the right you can see a snapshot as an example of this <tt>Properties</tt> window:
@@ -64,8 +70,10 @@ PATH=$(SolutionDir)\..\..\third_party64\Qt\bin;$(SolutionDir)\..\..\third_party6
 
 
 Once these preparations are complete, go to the menu entry <tt>Debug</tt> where you'll find two modes:
-; <tt>Start Debugging</tt> : to be used when the build mode is in <tt>Debug</tt> mode.
-; <tt>Start without Debugging</tt> : to be used when the build mode is in <tt>Release</tt> mode.
+; <tt>Start Debugging</tt> 
+: to be used when the build mode is in <tt>Debug</tt> mode.
+; <tt>Start without Debugging</tt> 
+: to be used when the build mode is in <tt>Release</tt> mode.
 <br>
 
 == Creating the Installer ==
@@ -73,8 +81,10 @@ After the whole solution is built, the installer must be built independently, as
 <pre>enGrid_<version>_setup_<build name>.exe
 </pre>
 Where:
-; <code><version></code>: is the version name and/or number.
-; <code><build name></code>: is the name of the build type, which should indicate the targeted architecture and compiler used.
+; <code><version></code>
+: is the version name and/or number.
+; <code><build name></code>
+: is the name of the build type, which should indicate the targeted architecture and compiler used.
 
 <br>
 
@@ -111,7 +121,7 @@ private: // attributes
 These files need additional processing by Qt's dedicated applications for generating wrappers for the signal-slot system. The header files are currently processed automatically by the implemented rule system that these project files for MSVC2008 already have. But after Qt's applications do their ''magic'', they generate <code>moc_*.cpp</code> files that have the necessary wrappers that still need to be built and linked with. These files will be placed in the respective project build folder. For example, for the project <tt>libengrid-VC2008</tt> and <tt>release</tt> configuration, the respective build folder is <code>engrid/src/windows/VisualCppExpress2008/libengrid-VC2008/Release</code>.
 
 These ''automatically'' generated <code>moc_*.cpp</code> files will only reveal themselves after the first build, where the ''linker'' will complain about missing objects. The to add these files, one must follow this procedure:
-# In each project, under the filter <tt>Source Files\MOC</tt>, there are two folders: <tt>Release</tt> and <tt>Debug</tt>. Depending on the current configuration, one must add the newly generated <code>moc_*.cpp</code> file to the currently active configuration: [[File:MSVC2008_Current_Solution_Configuration.png|frame|center|Indicated in red is the current configuration.]]
+# In each project, under the filter <tt>Source Files\MOC</tt>, there are two folders: <tt>Release</tt> and <tt>Debug</tt>. Depending on the current configuration, one must add the newly generated <code>moc_*.cpp</code> file to the currently active configuration: [[images/MSVC2008_Current_Solution_Configuration.png|frame|align=center|alt=Indicated in red is the current configuration.]]
 # Then right-click on the newly added <code>moc_*.cpp</code> file in the <tt>Solution Explorer</tt> and select <tt>Properties</tt>;
 # On the top left is the <tt>Configuration</tt> drop down box, where you should pick the opposite option:
 #* If the newly added file is for the <tt>Release</tt> configuration, then pick the <tt>Debug</tt>;
