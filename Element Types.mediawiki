@@ -4,7 +4,7 @@ This is a list of the definitions used in enGrid for each element type, which is
 {| border=1
 | align=center | VTK_TETRA (=10) || align=center | faces || align=center | edges
 |-
-|[[Image:Tetra.png|200px]] || 
+|[[images/Tetra.png|width=200px]] || 
 {| border=1
 | 0 || 2,1,0
 |-
@@ -35,7 +35,7 @@ This is a list of the definitions used in enGrid for each element type, which is
 {| border=1
 | align=center | VTK_PYRAMID (=14) || align=center | faces || align=center | edges
 |-
-|[[Image:Pyramid.png|200px]] || 
+|[[images/Pyramid.png|width=200px]] || 
 {| border=1
 | 0 || 0,3,2,1
 |-
@@ -73,7 +73,7 @@ This is a list of the definitions used in enGrid for each element type, which is
 {| border=1
 | align=center | VTK_WEDGE (=13) || align=center | faces || align=center | edges
 |-
-|[[Image:Wedge.png|200px]] || 
+|[[images/Wedge.png|width=200px]] || 
 {| border=1
 | 0 || 0,1,2
 |-
@@ -112,7 +112,7 @@ This is a list of the definitions used in enGrid for each element type, which is
 {| border=1
 | align=center | VTK_HEXAHEDRON (=12) || align=center | faces || align=center | edges
 |-
-|[[Image:Hexa.png|200px]] || 
+|[[images/Hexa.png|width=200px]] || 
 {| border=1
 | 0 || 0,3,2,1
 |-
