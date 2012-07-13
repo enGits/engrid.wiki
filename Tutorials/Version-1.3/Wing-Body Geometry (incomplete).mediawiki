@@ -1,6 +1,6 @@
 == Introduction ==
 This tutorial starts from an existing [http://www.blender.org Blender] geometry.
-[[WingBody_01.png|A simple wing-body geometry]]
+[[images/WingBody_01.png|A simple wing-body geometry]]
 
 == Fix Geometry ==
 * ...
