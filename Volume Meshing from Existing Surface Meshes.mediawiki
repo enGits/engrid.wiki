@@ -1,25 +1,25 @@
 __FORCETOC__
 
 = Description =
-This tutorial will demonstrate how to read a surface mesh and create a volume mesh for a CFD simulation. [[#Figure 1|Figure 1]] shows the geometry which will be used for this tutorial; it represents an adjustable throttle. The file containing the surface mesh for this tutorial is called <tt>Throttle.msh</tt> and it can be downloaded from the enGrid download page from [http://sourceforge.net/projects/engrid/files/engrid/1.0/Throttle.msh/download here].
+This tutorial will demonstrate how to read a surface mesh and create a volume mesh for a CFD simulation. [[Volume Meshing from Existing Surface Meshes#wiki-Figure 1|Figure 1]] shows the geometry which will be used for this tutorial; it represents an adjustable throttle. The file containing the surface mesh for this tutorial is called <tt>Throttle.msh</tt> and it can be downloaded from the enGrid download page from [http://sourceforge.net/projects/engrid/files/engrid/1.0/Throttle.msh/download here].
 
-[[Image:Throttle.png|thumb|400px|center|<div id="Figure_1">Figure 1: Throttle geometry</div>]]
+<div id="Figure_1">[[images/Throttle.png|frame|width=600px|align=center|alt=Figure 1: Throttle geometry]]</div>
 
 <br>
 = Importing the Surface Mesh =
 To start, please import the file choosing:
 :<tt>Import » Gmsh » v2.0 (ASCII)</tt>
-from the menu bar. A ﬁle-dialogue will show and you can browse for the file and open it. [[#Figure 2|Figure 2]] shows a screen-shot of enGrid after importing the file. You can use the mouse to rotate, move, and zoom the view. This mouse interaction is the default mouse interaction provided by VTK.
+from the menu bar. A ﬁle-dialogue will show and you can browse for the file and open it. [[Volume Meshing from Existing Surface Meshes#wiki-Figure 2|Figure 2]] shows a screen-shot of enGrid after importing the file. You can use the mouse to rotate, move, and zoom the view. This mouse interaction is the default mouse interaction provided by VTK.
 
 [[Image:Tutorial Throttle Scr01.png|thumb|400px|center|<div id="Figure_2">Figure 2: After importing the surface mesh</div>]]
 
-enGrid colours the faces of the surface grid in order to determine which side of the surface is inside a flow domain and which is outside. The outside is coloured in a pale green, but [[#Figure 2|Figure 2]] shows pale yellow; this means the surface is wrongly oriented and it needs to be corrected. To do this, please choose
+enGrid colours the faces of the surface grid in order to determine which side of the surface is inside a flow domain and which is outside. The outside is coloured in a pale green, but [[Volume Meshing from Existing Surface Meshes#wiki-Figure 2|Figure 2]] shows pale yellow; this means the surface is wrongly oriented and it needs to be corrected. To do this, please choose
 :<tt>Mesh » change surface orientation</tt>
 from the menu-bar. Afterwards the surface will be oriented correctly.
 
 <br>
 = Defining Boundary Conditions =
-Unfortunately all faces belong to the same boundary condition and thus it is not possible to see inside the domain. To change this you can pick a surface on the side of the cylindrical geometry and then change its boundary condition to a different value. To pick a face, please point the mouse over a triangle and press the <tt>P</tt> key on your keyboard. Afterwards you should see something similar to [[#Figure 3|Figure 3]].
+Unfortunately all faces belong to the same boundary condition and thus it is not possible to see inside the domain. To change this you can pick a surface on the side of the cylindrical geometry and then change its boundary condition to a different value. To pick a face, please point the mouse over a triangle and press the <tt>P</tt> key on your keyboard. Afterwards you should see something similar to [[Volume Meshing from Existing Surface Meshes#wiki-Figure 3|Figure 3]].
 
 [[Image:Tutorial Throttle Scr02.png|thumb|400px|center|<div id="Figure_3">Figure 3: Picking a boundary face</div>]]
 
@@ -39,7 +39,7 @@ To do this, select:
 = Create Volume Mesh =
 Creating a first volume mesh, including the boundary layer, is fairly easy now. First choose:
 :<tt>View » boundary codes</tt>
-and select the boundary conditions <tt>1</tt> and <tt>2</tt>, because these represent the physical walls of the geometry. You should now have something similar to [[#Figure 4|Figure 4]].
+and select the boundary conditions <tt>1</tt> and <tt>2</tt>, because these represent the physical walls of the geometry. You should now have something similar to [[Volume Meshing from Existing Surface Meshes#wiki-Figure 4|Figure 4]].
 
 [[Image:Tutorial Throttle Scr03.png|thumb|400px|center|<div id="Figure_4">Figure 4: Wall boundaries on which a boundary layer mesh will be created</div>]]
 
@@ -52,7 +52,7 @@ Don't forget to also check <tt>Enable volume elements</tt>.
 
 In order to see inside you should also enable the clipping options. The origin of the clipping plane can be set to <tt>(0,0,0)</tt> and the normal vector to <tt>(0,0,-1)</tt>. If you now select to view only boundary condition <tt>1</tt> and choose:
 :<tt>View » redraw</tt>
-your screen should look similar to [[#Figure 5|Figure 5]].
+your screen should look similar to [[Volume Meshing from Existing Surface Meshes#wiki-Figure 5|Figure 5]].
 
 [[Image:Tutorial Throttle Scr04.png|thumb|400px|center|<div id="Figure_5">Figure 5: Section cut showing the internal mesh and the internal geometry</div>]]
 
@@ -60,7 +60,7 @@ To get a nice tetrahedral part of the grid it is advisable to execute:
 :<tt>Mesh » create improve volume mesh (NETGEN)</tt>
 once or twice. The mesh size distribution is not ideal for the ﬁrst run of NETGEN. enGrid uses an existing volume grid to compute a mesh size distribution and uses this as input for the next call of NETGEN. Normally you get a rather coarse tetrahedral grid together with the prismatic layer. The next call will produce a grid that might be somewhat too fine. Starting from the second call of:
 :<tt>Mesh » create improve volume mesh (NETGEN)</tt>
-the grid should look rather nice, as shown in [[#Figure 5|Figure 5]].
+the grid should look rather nice, as shown in [[Volume Meshing from Existing Surface Meshes#wiki-Figure 5|Figure 5]].
 
 = Final notes =
 * This is a transcript from the manual provided in enGrid's source code repository.
