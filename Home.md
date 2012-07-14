@@ -40,6 +40,10 @@ This manual is very much a work in progress and does not claim to be finished, c
 # Release Notes
 * [[Release Notes 1.3]]
 
+# How to Help
+* [[How to help with enGrid's wiki]]
+* [[How to help with enGrid's code]]
+
 # Development Notes
 * [[Development]] - main page for the various development notes.
 
@@ -47,4 +51,3 @@ This manual is very much a work in progress and does not claim to be finished, c
 * OpenFOAM® is a registered trade mark of the [OpenFOAM Foundation](http://www.openfoam.org).
 * VTK is a registered trade mark of Kitware
 * Gmsh has been created by Christophe Geuzaine and Jean-François Remacle
-
