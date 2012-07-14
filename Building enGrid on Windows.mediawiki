@@ -119,9 +119,12 @@ set NSIS_DIR=P:\NSIS
 rem ============= End Developer configuration area =============
 </pre>
 The lines that start with <code>rem</code> are comment lines. You will need to adapt the paths in the file to your own installation folders. Details about each software:
-; VTK: Notice that for VTK there are 3 variables that need to be defined, namely the folders <tt>include</tt>, <tt>binary</tt> and <tt>library interfaces</tt>. If you use VTK from another source or local build, the folder distribution is most likely very different.
-; Qt: As for Qt, you only have to specify the path to the batch file <code>qtvars.bat</code>, since all others are inferred from there.
-; NSIS: Specify the path to where NSIS is installed.
+; VTK
+: Notice that for VTK there are 3 variables that need to be defined, namely the folders <tt>include</tt>, <tt>binary</tt> and <tt>library interfaces</tt>. If you use VTK from another source or local build, the folder distribution is most likely very different.
+; Qt
+: As for Qt, you only have to specify the path to the batch file <code>qtvars.bat</code>, since all others are inferred from there.
+; NSIS
+: Specify the path to where NSIS is installed.
 
 Don't forget to define the proper folders for the respective architectures, namely 32 and 64bit versions for each applicable libraries/applications. For those that work for both architectures, such as NSIS, you can use the origin folder to copy from.
 
