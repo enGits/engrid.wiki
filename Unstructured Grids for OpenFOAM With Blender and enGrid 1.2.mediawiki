@@ -228,7 +228,8 @@ ahead with our simple geometry.
 
 It may however happen that a geometry does not meet the requirements stated in section [[Unstructured Grids for OpenFOAM With Blender and enGrid 1.2#wiki-Checking_Geometries|Checking geometries]]. If the geometry is not watertight, the easiest way to get rid of this problem is to select all points adjacent to the leak and fill in a polygonal by pressing <tt>F</tt> or one or more triangular faces using <tt>Shift + F</tt>. This technique also provides a handy tool to remesh geometries that have been imported from <tt>*.stl</tt> format. In this case the <tt>Alt + F</tt> short cut might also prove itself useful which ''beautifies'' the mesh, probably using Delaunay sweeps. Some more general short cuts for mesh modification are listed below
 
-{| align=center
+<center>
+{|
 | W || Special mesh modification menu
 |-
 | E || Extrude
@@ -237,6 +238,7 @@ It may however happen that a geometry does not meet the requirements stated in s
 |-
 | R || Rotate
 |}
+</center>
 
 Note that the normal of your screen represents the axis for rotation an scaling. Using the numerical block of your keyboard may be helpful for adjusting the view. While extruding, scaling or rotating the individual input parameters appear at the bottom of the <tt>3D view</tt>. Simply type the values you need and use Tab to switch between different parameters if more than one is needed.
 
@@ -257,7 +259,8 @@ In comparison to Blender, enGrid offers a far more simple GUI and is fairly easy
 === Toggling the 3D View ===
 Navigating the 3D view is a bit different from Blender but similar to Paraview because VTK is used. The commands are:
 
-{| align=center
+<center>
+{|
 | <tt>LMB</tt> || Rotate
 |-
 | <tt>MMB (scroll)</tt> || Zoom
@@ -266,6 +269,7 @@ Navigating the 3D view is a bit different from Blender but similar to Paraview b
 |-
 | <tt>RMB</tt> || Zoom continuously
 |}
+</center>
 
 Individual boundary patches can be displayed or hidden in order to look inside of the fluid domain by striking <tt>V</tt> and selecting the ones desired for display from the <tt>View menu</tt>.
 
@@ -437,7 +441,8 @@ The sides of the newly created "block" are unallocated patches. They have to be 
 In this following section the shortcuts used in this tutorial are summarized.
 
 === 3D View ===
-{| align=center
+<center>
+{|
 | <tt>MMB</tt> || Rotate
 |-
 | <tt>MMB (scroll)</tt> || Zoom
@@ -454,9 +459,11 @@ In this following section the shortcuts used in this tutorial are summarized.
 |-
 | <tt>C</tt> || Set center of rotation to cursor
 |}
+</center>
 
 === Selecting ===
-{| align=center
+<center>
+{|
 | <tt>RMB</tt> || General selection
 |-
 | <tt>Shift + RMB</tt> || Multiple selection
@@ -469,9 +476,11 @@ In this following section the shortcuts used in this tutorial are summarized.
 |-
 | <tt>Ctrl + Tab</tt> || Toggle vertex, edge or face selection
 |}
+</center>
 
 === Modelling in Edit Mode ===
-{| align=center
+<center>
+{|
 | <tt>N</tt> || Open transformation menu
 |-
 | <tt>W</tt> || Open specials menu
@@ -488,14 +497,18 @@ In this following section the shortcuts used in this tutorial are summarized.
 |-
 | <tt>Shift + A</tt> || Add new mesh (works in Object mode too)
 |}
+</center>
 
 === Adding Objects in Object Mode ===
-{| align=center
+<center>
+{|
 | <tt>Shift + A</tt> || Add new object
 |}
+</center>
 
 === Check Geometries in Edit Mode ===
-{| align=center
+<center>
+{|
 | <tt>W → Flip normals</tt> || Flip normals
 |-
 | <tt>Ctrl + N</tt> || Calculate normals outside
@@ -508,18 +521,22 @@ In this following section the shortcuts used in this tutorial are summarized.
 |-
 | <tt>W → Remove doubles</tt> || Remove duplicate vertices
 |}
+</center>
 
 === Create Boundary Patches ===
-{| align=center
+<center>
+{|
 | <tt>P</tt> || Separate selected faces from object
 |-
 | <tt>Ctrl + LMB</tt> || Rename Object in <tt>Outliner</tt>
 |}
+</center>
 
 <br>
 == C - enGrid Shortcuts ==
 === 3D View ===
-{| align=center
+<center>
+{|
 | <tt>LMB</tt> || Rotate
 |-
 | <tt>MMB (scroll)</tt> || Zoom
@@ -530,12 +547,15 @@ In this following section the shortcuts used in this tutorial are summarized.
 |-
 | <tt>V</tt> || Display / hide patches
 |}
+</center>
 
 === enGrid Interface ===
-{| align=center
+<center>
+{|
 | <tt>P</tt> || Select boundary faces
 |-
 | <tt>S</tt> || Assign boundary faces to patch
 |-
 | <tt>E</tt> || Edit boundary codes
 |}
+</center>
