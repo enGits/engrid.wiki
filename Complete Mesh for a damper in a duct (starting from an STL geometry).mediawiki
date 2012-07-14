@@ -1,67 +1,216 @@
 __FORCETOC__
 
 = Description =
-This tutorial will demonstrate how to read a surface mesh and create a volume mesh for a CFD simulation. [[#Figure 1|Figure 1]] shows the geometry which will be used for this tutorial; it represents an adjustable throttle. The file containing the surface mesh for this tutorial is called <tt>Throttle.msh</tt> and it can be downloaded from the enGrid download page from [http://sourceforge.net/projects/engrid/files/engrid/1.0/Throttle.msh/download here].
-
-[[Image:Throttle.png|thumb|400px|center|<div id="Figure_1">Figure 1: Throttle geometry</div>]]
+This tutorial will demonstrate how to read a STL geometry and create a volume mesh for a CFD simulation using enGrid. The geometry, which will be used for this tutorial, represents an adjustable damper within a duct. The file containing the geometry is called ''Damper.stl'' and can be found in the <code>/tutorials/01_Damper</code> folder.
 
 <br>
-= Importing the Surface Mesh =
-To start, please import the file choosing:
-:<tt>Import » Gmsh » v2.0 (ASCII)</tt>
-from the menu bar. A ﬁle-dialogue will show and you can browse for the file and open it. [[#Figure 2|Figure 2]] shows a screen-shot of enGrid after importing the file. You can use the mouse to rotate, move, and zoom the view. This mouse interaction is the default mouse interaction provided by VTK.
 
-[[Image:Tutorial Throttle Scr01.png|thumb|400px|center|<div id="Figure_2">Figure 2: After importing the surface mesh</div>]]
+= Importing the geometry =
+To start, please open enGrid (./run.bash) and import the file choosing:
+:<tt>Import » STL</tt>
+from the menu bar. You can browse and open the file within the opening file-browser. You'll be asked for a value for the tolerance within a pop-up window. Please keep the default value. [[#Figure 1|Figure 1]] shows a screen-shot of enGrid after importing the file. The geometry has been designed as a cutaway model. You can see the symmetry plane in the front.
 
-enGrid colours the faces of the surface grid in order to determine which side of the surface is inside a flow domain and which is outside. The outside is coloured in a pale green, but [[#Figure 2|Figure 2]] shows pale yellow; this means the surface is wrongly oriented and it needs to be corrected. To do this, please choose
+The orientation of the 3d view can be modified using the mouse:
+* Left mouse button (LMB) and Ctrl-LMB - rotates
+* Middle mouse button (MMB) - moves
+* Mouse scroll wheel - zooms
+the view. This mouse interaction is the default mouse interaction provided by VTK.
+
+[[Image:tutorial_01_01.png|thumb|500px|center|<div id="Figure_1">Figure 1: After importing the surface mesh</div>]]
+
+To check the integrity of the imported surface, choose:
+:<tt>Tools » Check surface integrity</tt>
+from the menu bar. The Output window on the left side should show a message saying ''The mesh is OK!''.
+
+enGrid colours the single faces of the surface grid in order to determine which side of the surface is inside a flow domain and which is outside. To do so a pale green and a pale yellow is used. It's recommended to ensure the outside is coloured in green (although it doesn't matter which colour has been selected as long as all outer faces are in one colour and all inner faces are in the other colour).
+
+[[#Figure 1|Figure 1]] shows pale yellow therefore change the orientation by choosing
 :<tt>Mesh » change surface orientation</tt>
-from the menu-bar. Afterwards the surface will be oriented correctly.
+from the menu-bar. LMB-click somewhere within the 3D view and the surface will be oriented correctly. This is the right time to save the mesh (we suggest to save your results after each important step). From the menu bar, choose:
+:<tt>File » Save Grid As</tt>
+and store the file as e.g. ''Damper_S0.egc''.
 
 <br>
-= Defining Boundary Conditions =
-Unfortunately all faces belong to the same boundary condition and thus it is not possible to see inside the domain. To change this you can pick a surface on the side of the cylindrical geometry and then change its boundary condition to a different value. To pick a face, please point the mouse over a triangle and press the <tt>P</tt> key on your keyboard. Afterwards you should see something similar to [[#Figure 3|Figure 3]].
 
-[[Image:Tutorial Throttle Scr02.png|thumb|400px|center|<div id="Figure_3">Figure 3: Picking a boundary face</div>]]
+= Defining Boundary Conditions =
+Unfortunately all faces belong to the same boundary condition and thus it is not possible to see inside the domain. To change this you can pick a surface of the geometry and then change its boundary condition to a different value. To pick the face of the symmetry plane in the front, please point the mouse over a triangle of the symmetry plane and press the ''P'' key on your keyboard. Afterwards you should see something similar to [[#Figure 2|Figure 2]].
+
+[[Image:tutorial_01_02.png|thumb|500px|center|<div id="Figure_2">Figure 2: Picking a boundary face</div>]]
 
 To change the boundary code, please select:
-:<tt>Mesh » set boundary code</tt>
-A small dialogue will pop up and it offers to select a feature angle and a new boundary code. The new boundary code should be set to <tt>2</tt> and the feature angle can remain at 45 degrees. With this setting you should set the whole side of the cylinder to a new boundary code and the faces should disappear, because they have not been selected for viewing yet. Now, do the same with the top (boundary condition <tt>3</tt>) and the bottom (boundary condition <tt>4</tt>) of the cylinder. To get rid of the red box, please point the mouse into an empty space and press <tt>P</tt> again. Now would be a good time to save your work. Select:
-:<tt>File » Save Grid As</tt>
-to save the file.
+:<tt>Mesh » set boundary code (S)</tt>
+The ''(S)'' behind the menu command means you can press the short-cut-key ''S'' instead of executing the command from the menu.
+A dialogue will pop up offering to select a ''feature angle'', a new ''boundary code'' and some other options. The new boundary code should be set to ''1''. The ''feature angle'' and other options can remain as they are. With this settings you should set the whole side of the cylinder to a new boundary code and the faces should disappear, because they have not been selected for viewing yet. LMB-click into the 3d view and you should see something like [[#Figure 3|Figure 3]].
 
-Due to the upcoming support for multiple volumes, you also need to define a volume. This is done by adding a new volume and indicating which boundary codes are part of it and which color the outer side of the boundary relative to the volume currently has.
+[[Image:tutorial_01_03.png|thumb|500px|center|<div id="Figure_3">Figure 3: Hiding the front</div>]]
+
+
+Now, do the same with the following faces of the duct:
+* back (boundary condition <tt>2</tt>)
+* top (boundary condition <tt>3</tt>)
+* bottom (boundary condition <tt>4</tt>)
+* left (boundary condition <tt>5</tt>)
+* right (boundary condition <tt>6</tt>)
+
+and then for the damper:
+* top (boundary condition <tt>7</tt>)
+* bottom (boundary condition <tt>8</tt>)
+* left side (boundary condition <tt>9</tt>)
+* right side (boundary condition <tt>10</tt>)
+* back side boundary condition <tt>11</tt>)
+All faces should now have a boundary code (meaning the are hidden).
+
+Choose:
+:<tt>Simulation » Edit boundary conditions (E)</tt>
+A window opens allowing to rename the boundary conditions. Replace the default names in the ''BC-name'' column on the ''Boundary conditions tab'' by LMB-double-clicking into the cell and entering more reasonable names as shown in [[#Figure 4|Figure 4]]. The new names make it easier to identify the conditions later on.
+
+[[Image:tutorial_01_04.png|thumb|500px|center|<div id="Figure_4">Figure 4: Renaming the boundary conditions</div>]]
+
+Selecting:
+:<tt>View » Boundary codes (V)</tt>
+from the menu bar (or just pressing the ''V''-key) allows to select a boundary code and to display the face again. Select all boundary conditions with exception of ''symmetry_plane''.
+
+Now would be a good time to save your work as ''Damper_S1.egc''.
+
+= Create Surface Mesh =
+Although the imported geometry has a surface mesh, this mesh needs to be improved. Therefore, choose
+:<tt>Mesh » edit surface parameters</tt>
+select to mesh all surfaces on the boundary codes tab and set the other values as shown in [[#Figure 5|Figure 5]] and click OK.
+
+[[Image:tutorial_01_06.png|thumb|500px|center|<div id="Figure_5">Figure 5: Create Surface Mesh - You can copy from the code below:</div><pre>
+damper_top = 0.05;
+damper_bottom = 0.05;
+damper_left = 0.05;
+damper_right = 0.05;
+damper_back = 0.05;
+</pre>]]
+
+Note: The rules for the mesh resolution will be combined automatically by enGrid meaning they may look different when re-opening the view.
+
+Now select
+:<tt>Mesh » create/improve surface mesh</tt>
+and adjust the options as given in [[#Figure 6|Figure 6]]:
+
+[[Image:tutorial_01_07.png|thumb|500px|center|<div id="Figure_6">Figure 6: Surface Mesher</div>]]
+
+The meshing process will start after clicking on ''OK''. You can watch the progress in the output window. Note the message on the bottom of enGrid's main window telling you the application is working. When the calculation has finished, click into the 3D view to update it. You can use the ''V''-key to open the ''select boundary codes'' dialogue and select what is shown (e.g. deselect the symmetry-plane to look inside the geometry).
+
+Start the surface meshing process several times (<tt>Mesh » create/improve surface mesh</tt>) to improve the mesh using the settings as above. Watch the ''fluctuation ratio'' and ''change ratio'' dropping in the Output window. A negative change ratio can often be used as an indicator for the quality of the mesh, but you need to verify it visually. You should see something like [[#Figure 8|Figure 8]] after executing the process three times.
+
+[[Image:tutorial_01_08.png|thumb|500px|center|<div id="Figure_8">Figure 8: Improved Surface Mesh</div>]]
+
+== Improve Damper Edges ==
+The mesh of the damper edges needs to be improved. Choose
+:<tt>Mesh » edit surface parameters</tt>
+
+and add a rule for the mesh resolution of the damper's edges like:
+<blockquote><pre>
+damper_top <AND> damper_left = 0.01;
+damper_top <AND> damper_right = 0.01;
+damper_top <AND> damper_back = 0.01;
+damper_bottom <AND> damper_left = 0.01;
+damper_bottom <AND> damper_right = 0.01;
+damper_bottom <AND> damper_back = 0.01;
+</pre></blockquote>
+
+[[#Figure 9|Figure 9]] shows the resulting rules.
+
+[[Image:tutorial_01_09.png.PNG|thumb|500px|center|<div id="Figure_9">Figure 9: Settings To Improve Damper Edges</div>]]
+
+Select
+:<tt>Mesh » create/improve surface mesh</tt>
+to start the meshing process. Ensure to use select ''number of iterations=5'' and ''number of smoothing steps per iteration=2'' as shown in [[#Figure 7|Figure 7]].
+
+Note: You can avoid changing these values for every step by adjusting the default values. The relating dialogue can be found on the ''surface meshing'' tab in
+:<tt>Tools » Configure enGrid.</tt>
+The respective default options are shown here: [[Tutorials/Version1.3/DamperDuct/Default_Settings|Default Settings]]
+
+<br/>
+Deselect displaying the duct's walls by pressing the ''V''-key and the duct's boundary codes. Rotate the damper to ensure the meshing of the edges corresponds to your needs.
+
+[[#Figure 10|Figure 10]] shows the resulting mesh:
+
+[[Image:tutorial_01_10.png|thumb|500px|center|<div id="Figure_10">Figure 10: Improved Meshing of the Damper Edges</div>]]
+
+== Improve Surface Mesh In The Border Zone Of The Damper And Duct ==
+Choose
+:<tt>Mesh » edit surface parameters</tt>
+switch to the ''sources'' tab and select ''add cone''. Then click on the ''edit'' button and update the values within the dialogue as given in [[#Figure 11|Figure 11]].
+
+[[Image:tutorial_01_11.png|thumb|500px|center|<div id="Figure_11">Figure 11: Adding A Cone</div>]]
+
+Click ''OK'' two times and select
+:<tt>Mesh » create/improve surface mesh</tt>
+to start the meshing process. You need to start the meshing process a second time to ensure proper meshing. You should now have a mesh similar to [[#Figure 12|Figure 12]].
+
+[[Image:Damper improved damper duct mesh.PNG|thumb|500px|center|<div id="Figure_12">Figure 12: Improved Mesh in the border zone of the damper/duct</div>]]
+
+Note: You might need to ensure the duct's faces are displayed by selecting them (''V''-key).
+
+Ensure to save your work as ''Damper_S3.egc''.
+
+= Defining a Volume and creating a Volume Mesh=
+== Define Volume ==
+A volume can be defined by adding a new volume, indicating which boundary codes are part of it and which colour the outer side of the boundary relative to the volume currently has.
 To do this, select:
 :<tt>Simulation » Edit boundary conditions</tt>
-# Add a new volume by entering a name like <tt>vol</tt> in the <tt>new volume</tt> field and clicking on <tt>add</tt>.
-# In the new column <tt>vol</tt>, set all cells to <tt>green</tt> by double-clicking on them and selecting <tt>green</tt> from the drop-down box.
+# Add a new volume by entering a name like ''vol'' in the ''new volume'' field and clicking on ''add''.
+# In the new column ''vol'', set all cells to ''green'' by double-clicking on them, select ''green'' from the drop-down box and then click ''OK''.
+
+== Create the Volume Mesh ==
+Creating a first volume mesh, including the boundary layer, is fairly easy now. To create the grid, simply select:
+:<tt>Mesh » create prismatic boundary layer</tt>
+You need to select all physical walls. To do so, select all boundary conditions and then deselect the ''symmetry plane (1)'', ''duct_left (5)'' and ''duct_right (6)''. Then LMB-click on ''vol'' to select the volume. Ensure to set the other options to the values given in [[#Figure 5|Figure 5]].
+
+[[Image:tutorial_01_05.png|thumb|400px|center|<div id="Figure_5">Figure 5: Create prismatic boundary later</div>]]
+
+Click ''OK'' to start the meshing process. You can watch the progress in the output window on the left side of the screen. Again enGrid indicates that it is busy in the status line at the bottom of the window.
+
+You can display the volume mesh as soon as enGrid has finished the computation. You'll find an area labelled ''elements'' on the right hand of enGrid's main window. Select ''enable volume elements'', deselect ''enable surface elements'', then click on ''redraw''. You'll realize that only the boundary layer has been filled with a volume mesh. Please choose
+
+:<tt>Mesh » create/improve volume mesh (NETGEN)</tt>
+to ensure all volumes are meshed. Select ''vol'' within the dialogue and click ''OK''.
+
+The resulting volume mesh should look like [[#Figure 13|Figure 13]].
+
+[[Image:damper_volume_mesh.PNG|thumb|500px|center|<div id="Figure_13">Figure 13: Volume mesh</div>]]
+
+== Improve Volume Mesh Within The Boundary Layer ==
+The volume mesh within the boundary layer needs to be refined to allow good simulation results. This can be done by dividing the prism layer into several layers. Choose 
+:<tt>Mesh » divide prismatic boundary layer</tt>
+from the menu and select the ''vol'' as volume. Keep the default values for the other options and click ''OK''.
+
+'''DO NOT FORGET''': you can only divide the boundary layer if you already have both the initial boundary layer and volume mesh, as shown in the [[#Create the Volume Mesh|previous section]]!
 
 <br>
-= Create Volume Mesh =
-Creating a first volume mesh, including the boundary layer, is fairly easy now. First choose:
-:<tt>View » boundary codes</tt>
-and select the boundary conditions <tt>1</tt> and <tt>2</tt>, because these represent the physical walls of the geometry. You should now have something similar to [[#Figure 4|Figure 4]].
+See [[#Figure 13|Figure 14]] showing the improved volume mesh.
+[[Image:damper improved volume mesh.PNG|thumb|500px|center|<div id="Figure_14">Figure 14: Improved boundary volume mesh </div>]]
 
-[[Image:Tutorial Throttle Scr03.png|thumb|400px|center|<div id="Figure_4">Figure 4: Wall boundaries on which a boundary layer mesh will be created</div>]]
+= Extruding A Volume Mesh =
+EnGrid allows to extrude a volume mesh. Do do so, choose
+:<tt>Mesh » extrusion</tt>
+from the menu.
 
-To create the grid, simply select:
-:<tt>Mesh » create prismatic boundary layer</tt>
-select the boundary conditions <tt>1</tt> and <tt>2</tt> and the volume <tt>vol</tt>. Then click <tt>OK</tt>. You can watch the progress in the output window on the left side of the screen. This output window can be detached, moved somewhere else, or hidden completely. enGrid indicates that it is busy in the status line at the bottom of the window.
+Use the settings as given in [[#Figure 15|Figure 15]] to extrude the volume mesh in input direction of the duct and the settings as given in [[#Figure 16|Figure 16]] to extrude the volume mesh in output direction of the duct.
 
-After enGrid has finished you can select <tt>tetras</tt> and <tt>wedges</tt> from the available options on the right side of enGrid ’s main window.
-Don't forget to also check <tt>Enable volume elements</tt>.
+[[Image:Damper_settings_extruded_volume_mesh_left.png|thumb|500px|center|<div id="Figure_15">Figure 15: Settings for Extrusion of the volume mesh (left) </div>]]
 
-In order to see inside you should also enable the clipping options. The origin of the clipping plane can be set to <tt>(0,0,0)</tt> and the normal vector to <tt>(0,0,-1)</tt>. If you now select to view only boundary condition <tt>1</tt> and choose:
-:<tt>View » redraw</tt>
-your screen should look similar to [[#Figure 5|Figure 5]].
+[[Image:Damper_settings_extruded_volume_mesh_right.png|thumb|500px|center|<div id="Figure_16">Figure 16: Settings for Extrusion of the volume mesh (right) </div>]]
 
-[[Image:Tutorial Throttle Scr04.png|thumb|400px|center|<div id="Figure_5">Figure 5: Section cut showing the internal mesh and the internal geometry</div>]]
+Note: The left side has been extruded using an increasing cell height (''increase factor = 1.1'') whereas a fixed cell height has been used for the right side (''increase factor = 1'').
 
-To get a nice tetrahedral part of the grid it is advisable to execute:
-:<tt>Mesh » create improve volume mesh (NETGEN)</tt>
-once or twice. The mesh size distribution is not ideal for the ﬁrst run of NETGEN. enGrid uses an existing volume grid to compute a mesh size distribution and uses this as input for the next call of NETGEN. Normally you get a rather coarse tetrahedral grid together with the prismatic layer. The next call will produce a grid that might be somewhat too fine. Starting from the second call of:
-:<tt>Mesh » create improve volume mesh (NETGEN)</tt>
-the grid should look rather nice, as shown in [[#Figure 5|Figure 5]].
+[[#Figure 17|Figure 17]] shows the resulting mesh.
+[[Image:Damper_extruded_volume_mesh.png|thumb|500px|center|<div id="Figure_17">Figure 17: Extruded volume mesh </div>]]
 
-= Final notes =
-* This is a transcript from the manual provided in enGrid's source code repository.
-* For more information about element types, see [[Element Types]].
+= Export To OpenFOAM =
+Finally, after finishing the mesh, enGrid allows to export it to OpenFOAM. This can be done by selecting
+:<tt>Export » OpenFOAM » OpenFOAM (grid only).</tt>
+if you want to export the grid or
+:<tt>Export » OpenFOAM » OpenFOAM (grid+solver parameters)</tt>
+if the solver parameters should be exported, too.
+
+...
+
+...
+
+...
