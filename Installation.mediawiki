@@ -4,7 +4,7 @@ __FORCETOC__
 
 The recommended installation method is to use the automatic build script which can be found on the [https://sourceforge.net/projects/engrid/files/engrid SourceForge download page]. Alternatively you can use:
 * this direct link for the script mentioned above: [http://sourceforge.net/projects/engrid/files/engrid/1.3/build.bash/download build.bash]
-* this direct link to the git repository for the latest updates to the script: [http://engrid.git.sourceforge.net/git/gitweb.cgi?p=engrid/engrid;a=blob_plain;f=build.bash;hb=refs/heads/release-1.3 build.bash from git]
+* this direct link to the git repository for the latest updates to the script: [https://raw.github.com/enGits/engrid/release-1.3/build.bash build.bash from git]
 
 This script offers easy configuration for the following systems:
 # Fedora
@@ -19,7 +19,7 @@ This script offers easy configuration for the following systems:
 ## Ubuntu 10.10
 ## Ubuntu 11.04
 ## Ubuntu 11.10
-## Ubuntu 12.04 (use [http://engrid.git.sourceforge.net/git/gitweb.cgi?p=engrid/engrid;a=blob_plain;f=build.bash;hb=refs/heads/release-1.3 build.bash from git])
+## Ubuntu 12.04 (use [https://raw.github.com/enGits/engrid/release-1.3/build.bash build.bash from git])
 
 Put the script into the folder where you want to install enGrid. When you execute the script, it will create a sub-folder named engrid where all sources, binaries, and scripts will be installed. For example: If your web browser automatically puts the script into the folder <tt>/home/jonny/Download</tt>, and you want enGrid to be in the folder <tt>/home/jonny/Software/</tt>, put the script into the folder <tt>/home/jonny/Software</tt> you need to issue the following commands to kick off the installation (provided that the folder <tt>/home/jonny/Software</tt> does not exist yet:
 <pre>
