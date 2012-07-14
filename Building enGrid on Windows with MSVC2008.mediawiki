@@ -10,7 +10,15 @@ __FORCETOC__
 
 <br>
 = Getting Started =
-Open the Solution file <code>engrid\src\windows\VisualCppExpress2008\enGrid-VC2008.sln</code> in [[Building enGrid on Windows with MSVC2008#wiki-MSVC2008|MSVC2008]]. There you will find the following projects: [[images/MSVC2008_SolutionExplorer.png|frame|align=center|alt=The Solution Explorer in MSVC2008 <br /> showing the projects available for the <br /> solution <code>enGrid-VC2008</code>.]]
+Open the Solution file <code>engrid\src\windows\VisualCppExpress2008\enGrid-VC2008.sln</code> in [[Building enGrid on Windows with MSVC2008#wiki-MSVC2008|MSVC2008]]. There you will find the following projects:
+<center>
+{| width="275px"
+|| <a id="Figure-1" href="images/MSVC2008_SolutionExplorer.png">
+[[images/MSVC2008_SolutionExplorer.png]]</a> 
+|-
+|| Figure 1: The Solution Explorer in MSVC2008 showing the projects available for the solution <code>enGrid-VC2008</code>.
+|}
+</center>
 
 ; enGrid-VC2008
 : This is the project for the main enGrid executable.
@@ -44,8 +52,24 @@ When you wish to only (re)build one of the projects (a must for the <tt>enGrid I
 
 <br>
 == Running and Debugging in MSVC2008 ==
-Setting up the debugging environment was not possible to be done directly on the source code of the project files, so you'll have to define the following settings manually: [[images/MSVC2008_ProjectProperties_Debugging_01.png|frame|align=center|width=600px|alt=The Properties for the project <tt>engrid-VC2008</tt> in MSVC2008. On this picture is visible the <br /> <tt>Debugging</tt> branch on the left tree.]]
-[[images/MSVC2008_ProjectProperties_Debugging_02.png|frame|align=center|width=600px|alt=The contents of the <tt>Environment</tt> setting.]]
+Setting up the debugging environment was not possible to be done directly on the source code of the project files, so you'll have to define the following settings manually:
+<center>
+{| width="600px"
+|| <a id="Figure-2" href="images/MSVC2008_ProjectProperties_Debugging_01.png">
+[[images/MSVC2008_ProjectProperties_Debugging_01.png|width=600px]]</a> 
+|-
+|| Figure 2: The Properties for the project <tt>engrid-VC2008</tt> in MSVC2008. On this picture is visible the <tt>Debugging</tt> branch on the left tree.
+|}
+</center>
+
+<center>
+{| width="600px"
+|| <a id="Figure-3" href="images/MSVC2008_ProjectProperties_Debugging_02.png">
+[[images/MSVC2008_ProjectProperties_Debugging_02.png|width=600px]]</a> 
+|-
+|| Figure 3: The contents of the <tt>Environment</tt> setting.
+|}
+</center>
 
 <ol><li>In the Solution Explorer, right click on the <tt>enGrid-VC2008</tt> (or <tt>enGrid-VC2008-static</tt>) project (not the solution) and select <tt>Properties</tt>.</li>
 <li>Then on the tree branch <tt>Configuration Properties -> Debugging</tt>, modify the entry <tt>Environment</tt> to suit your development environment. On the picture on the right you can see a snapshot as an example of this <tt>Properties</tt> window:
@@ -121,7 +145,16 @@ private: // attributes
 These files need additional processing by Qt's dedicated applications for generating wrappers for the signal-slot system. The header files are currently processed automatically by the implemented rule system that these project files for MSVC2008 already have. But after Qt's applications do their ''magic'', they generate <code>moc_*.cpp</code> files that have the necessary wrappers that still need to be built and linked with. These files will be placed in the respective project build folder. For example, for the project <tt>libengrid-VC2008</tt> and <tt>release</tt> configuration, the respective build folder is <code>engrid/src/windows/VisualCppExpress2008/libengrid-VC2008/Release</code>.
 
 These ''automatically'' generated <code>moc_*.cpp</code> files will only reveal themselves after the first build, where the ''linker'' will complain about missing objects. The to add these files, one must follow this procedure:
-# In each project, under the filter <tt>Source Files\MOC</tt>, there are two folders: <tt>Release</tt> and <tt>Debug</tt>. Depending on the current configuration, one must add the newly generated <code>moc_*.cpp</code> file to the currently active configuration: [[images/MSVC2008_Current_Solution_Configuration.png|frame|align=center|alt=Indicated in red is the current configuration.]]
+# In each project, under the filter <tt>Source Files\MOC</tt>, there are two folders: <tt>Release</tt> and <tt>Debug</tt>. Depending on the current configuration, one must add the newly generated <code>moc_*.cpp</code> file to the currently active configuration:
+<center>
+{| width="600px"
+|| <a id="Figure-4" href="images/MSVC2008_Current_Solution_Configuration.png">
+[[images/MSVC2008_Current_Solution_Configuration.png|width=600px]]</a> 
+|-
+|| Figure 4: Indicated in red is the current configuration.
+|}
+</center>
+
 # Then right-click on the newly added <code>moc_*.cpp</code> file in the <tt>Solution Explorer</tt> and select <tt>Properties</tt>;
 # On the top left is the <tt>Configuration</tt> drop down box, where you should pick the opposite option:
 #* If the newly added file is for the <tt>Release</tt> configuration, then pick the <tt>Debug</tt>;
