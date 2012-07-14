@@ -80,7 +80,7 @@ Click <tt>RMB</tt> on the border between panels and a menu pops up offering to <
 </ul>
 
 <center>
-{|
+{| width="450px"
 || <a id="Figure-1" href="images/BlenderEngridLong-000.jpg">
 [[images/BlenderEngridLong-000.jpg|width=450px]]</a> 
 |-
@@ -126,7 +126,7 @@ Then there is <tt>Edit mode</tt> which allows to change the topology of single o
 At this point it has to be mentioned that '''the export script only accepts changes done in <tt>Edit mode</tt>'''. Just to make this absolutely clear: please do refrain from scaling, translating, rotating or changing objects in any way imaginable if in <tt>Object mode</tt>.
 
 <center>
-{|
+{| width="450px"
 || <a id="Figure-2" href="images/BlenderEngridLong-001.jpg">
 [[images/BlenderEngridLong-001.jpg|width=450px]]</a> 
 |-
@@ -161,7 +161,7 @@ We want to enlarge our cube, so we have to translate each face outwards. Let’s
 we repeat these steps for each face until we end up with a cube like fluid domain of the desired size.
 
 <center>
-{|
+{| width="450px"
 || <a id="Figure-3" href="images/BlenderEngridLong-002.jpg">
 [[images/BlenderEngridLong-002.jpg|width=450px]]</a> 
 |-
@@ -173,7 +173,7 @@ we repeat these steps for each face until we end up with a cube like fluid domai
 The next step is to create a neat sphere object inside of our fluid domain. Therefore we change back to <tt>Object mode</tt> and press <tt>Shift + A</tt>. In the pop up menu we select <tt>Add → Mesh → Icosphere</tt> and set <tt>Subdivisions</tt> to <tt>4</tt> while leaving the radius at <tt>1 BE</tt> (see [[Unstructured Grids for OpenFOAM With Blender and enGrid 1.2#wiki-Figure-4|Figure 4]]). The geometry is finished now and ready to be saved as a <code>*.blend</code> file
 
 <center>
-{|
+{| width="450px"
 || <a id="Figure-4" href="images/BlenderEngridLong-003.jpg">
 [[images/BlenderEngridLong-003.jpg|width=450px]]</a> 
 |-
@@ -189,7 +189,7 @@ To ensure interoperability with enGrid our geometry has to meet certain requirem
 * There should be no duplicate vertices. Select everything in <tt>Edit mode</tt> (press <tt>A</tt>) and hit <tt>W → Remove doubles</tt>.
 
 <center>
-{|
+{| width="450px"
 || <a id="Figure-5" href="images/BlenderEngridLong-004.jpg">
 [[images/BlenderEngridLong-004.jpg|width=450px]]</a> 
 |-
@@ -201,7 +201,7 @@ To ensure interoperability with enGrid our geometry has to meet certain requirem
 Before exporting the geometry to enGrid boundary patches can be assigned by turning individual groups of the cube’s faces into distinct Objects. In <tt>Edit mode</tt> we select the faces of our desired inlet patch. To separate them from the cube press <tt>P → Selected</tt> and they immediately appear as a distinct Object in the <tt>Outliner</tt>. The new inlet object should now be renamed by clicking <tt>Ctrl + LMB</tt> onto it in the <tt>Outliner</tt> and typing a new name.
 
 <center>
-{|
+{| width="450px"
 || <a id="Figure-6" href="images/BlenderEngridLong-005.jpg">
 [[images/BlenderEngridLong-005.jpg|width=450px]]</a> 
 |-
@@ -244,7 +244,7 @@ Note that the normal of your screen represents the axis for rotation an scaling.
 In comparison to Blender, enGrid offers a far more simple GUI and is fairly easy to handle. The main window consists of a tool bar at the top which contains all the input buttons, an output terminal at the left where information about the current operation is displayed, and some display options on the right (see [[Unstructured Grids for OpenFOAM With Blender and enGrid 1.2#wiki-Figure-7|Figure 7]]).
 
 <center>
-{|
+{| width="450px"
 || <a id="Figure-7" href="images/BlenderEngridLong-006.jpg">
 [[images/BlenderEngridLong-006.jpg|width=450px]]</a> 
 |-
@@ -279,7 +279,7 @@ very start in Blender.
 Before we jump into serious meshing we have to assign some physical boundary conditions to our patches by pressing <tt>E</tt>. The appearing window asks for the required input information for setting up a whole case (see [[Unstructured Grids for OpenFOAM With Blender and enGrid 1.2#wiki-Figure-8|Figure 8]]). The <tt>Boundary conditions</tt> tab presents an overview of all boundary patches, their names and their physical boundary conditions called <tt>Boundary types</tt>.
 
 <center>
-{|
+{| width="450px"
 || <a id="Figure-8" href="images/BlenderEngridLong-007.jpg">
 [[images/BlenderEngridLong-007.jpg|width=450px]]</a> 
 |-
@@ -290,7 +290,7 @@ Before we jump into serious meshing we have to assign some physical boundary con
 Before anything different from <tt>patch</tt> becomes selectable, the physical properties of our desired boundary conditions have to be defined in the <tt>Boundary types</tt> tab (see [[Unstructured Grids for OpenFOAM With Blender and enGrid 1.2#wiki-Figure-9|Figure 9]]). Here, we simply type in a name, let’s say <tt>ourInlet</tt>, select one of the predefined physical conditions (e.g. inlet) from the drop down menu on the right and click <tt>Add</tt>. If we now select the new entry <tt>ourInlet</tt> from the list below, its parameters can be edited at the bottom of the window. Back in the first tab we are now allowed to replace the boundary type <tt>patch</tt> of our inlet boundary patch with the newly created <tt>ourInlet</tt>. We repeat those steps for all boundary patches, selecting <tt>Inviscid wall</tt> for our <tt>top</tt>, <tt>bottom</tt>, <tt>front</tt> and <tt>back</tt> patches, <tt>Viscid wall</tt> for the <tt>sphere</tt> patch, and <tt>Outlet</tt> for the <tt>outlet</tt> patch. This procedure seems a little redundant at first but has its advantages in cases where, for example, multiple inlets have to be set up with different values.
 
 <center>
-{|
+{| width="450px"
 || <a id="Figure-9" href="images/BlenderEngridLong-008.jpg">
 [[images/BlenderEngridLong-008.jpg|width=450px]]</a> 
 |-
@@ -301,7 +301,7 @@ Before anything different from <tt>patch</tt> becomes selectable, the physical p
 Next, a <tt>Volume</tt>, i.e. a name for our fluid domain, has to be set up in the <tt>Boundary conditions</tt> tab. We type the favoured name into the text field below the boundary table and click <tt>Add</tt>. A new column will appear in the boundary table. Double-clicking on each cell will result in a pull down menu which offers two colours: green and yellow. Here we have to select the outside colour of the fluid which is green in our case. Having finished the boundary conditions we move on the next step.
 
 <center>
-{|
+{| width="450px"
 || <a id="Figure-10" href="images/BlenderEngridLong-009.jpg">
 [[images/BlenderEngridLong-009.jpg|width=450px]]</a> 
 |-
@@ -321,11 +321,11 @@ At the moment both methods have to be used, i.e. each edge has to be specified v
 We start with meshing the sphere only. With a diameter of <tt>1</tt> and <tt>Edge length</tt> of <tt>0.05</tt> should be sufficient. The <tt>Cell growth factor</tt> should remain at <tt>1.5</tt>. We '''add a set''' and '''select the sphere only''' (it does not contain any edges but the set is needed nevertheless).
 
 <center>
-{|
+{| width="450px"
 || <a id="Figure-11" href="images/BlenderEngridLong-010.jpg">
 [[images/BlenderEngridLong-010.jpg|width=450px]]</a> 
 |-
-|| Figure 11: Figure 11: The <tt>Edit surface parameters</tt> menu. From the list on the left the desired boundary patches have to be selected. The text fields for <tt>Maximal edge length</tt> and the <tt>Cell growth factor</tt> are located at the bottom. The list on the right contains the sets that specify the cell edge length on the edge between two selected boundary batches. The sphere is selected for meshing. In this case the corresponding set is only needed because the current version of enGrid (1.2.0) requires at least one set to be present.
+|| Figure 11: The <tt>Edit surface parameters</tt> menu. From the list on the left the desired boundary patches have to be selected. The text fields for <tt>Maximal edge length</tt> and the <tt>Cell growth factor</tt> are located at the bottom. The list on the right contains the sets that specify the cell edge length on the edge between two selected boundary batches. The sphere is selected for meshing. In this case the corresponding set is only needed because the current version of enGrid (1.2.0) requires at least one set to be present.
 |}
 </center>
 
@@ -334,7 +334,7 @@ Let’s close the dialog box and start meshing by clicking the <tt>Create / impr
 The sphere should show an evenly distributed mesh now and we shall proceed with the outer boundaries of our fluid domain: the cube. The necessary adjustements in the <tt>Edit surface parameters</tt> menu are shown in [[Unstructured Grids for OpenFOAM With Blender and enGrid 1.2#wiki-Figure-12|Figure 12]].
 
 <center>
-{|
+{| width="450px"
 || <a id="Figure-12" href="images/BlenderEngridLong-011.jpg">
 [[images/BlenderEngridLong-011.jpg|width=450px]]</a> 
 |-
@@ -351,7 +351,7 @@ The <tt>Remove points</tt> option has to be marked if the prism layer that we wa
 are removed from the symmetry plane. We don’t have a symmetry plane so we need to unmark this option (marking it would result in an error message).
 
 <center>
-{|
+{| width="300px"
 || <a id="Figure-13" href="images/BlenderEngridLong-012.jpg">
 [[images/BlenderEngridLong-012.jpg|width=300px]]</a> 
 |-
@@ -365,11 +365,11 @@ After everything is set up properly we finally click <tt>OK</tt> and watch the o
 The new prism layer should now be divided into several layers to resolve the velocity gradient of the boundary layer around our sphere properly. Simply click the <tt>Divide prismatic boundary layer</tt> button in the menu bar. Values for the <tt>Initial layer thickness</tt> and the <tt>Increase factor</tt> can be specified here, along with the desired <tt>Number of layers</tt> (see [[Unstructured Grids for OpenFOAM With Blender and enGrid 1.2#wiki-Figure-14|Figure 14]]). We want <tt>10</tt> evenly distributed layers so we choose an <tt>Initial layer thickness</tt> of <tt>0.1</tt> with the <tt>Relative spacing</tt> option marked. This means that all values are normalized using the prism layer thickness. We also choose an <tt>Increase factor</tt> of <tt>1</tt> and a <tt>Number of layers</tt> of <tt>10</tt>. Afterwards we simply click OK and the prismatic layer should be devided after no time.
 
 <center>
-{|
+{| width="450px"
 || <a id="Figure-14" href="images/BlenderEngridLong-013.jpg">
 [[images/BlenderEngridLong-013.jpg|width=450px]]</a> 
 |-
-|| Figure 14: Figure 14: The result of the prism layer extrusion in a clipping view before (left) and after (right) division of the prism layer. Note that enGrid uses different colors for different cell types (e.g. red for tetras and bright green for prisms).
+|| Figure 14: The result of the prism layer extrusion in a clipping view before (left) and after (right) division of the prism layer. Note that enGrid uses different colors for different cell types (e.g. red for tetras and bright green for prisms).
 |}
 </center>
 
@@ -388,7 +388,7 @@ enGrid also offers the export of complete case directories including solver sett
 If we import a geometry that does not contain boundary codes, for example from <tt>gmsh</tt>, we need to assign them manually. This is done by pointing the cursor onto each individual patch and pressing <tt>P</tt>. A tiny red dot will come up on the selected face. <tt>S</tt> will then open the <tt>Set boundary code</tt> menu which enables to allocate the selected patch to a boundary code (see [[Unstructured Grids for OpenFOAM With Blender and enGrid 1.2#wiki-Figure-15|Figure 15]]). The value specified in <tt>Feature angle</tt> determines the maximum angle between two faces at which both are still allowed to be allocated to the same boundary code. After all boundary codes are specified we continue from the [[Unstructured Grids for OpenFOAM With Blender and enGrid 1.2#wiki-Setting_Up_the_Boundary_Conditions|Setting up the boundary conditions]] section.
 
 <center>
-{|
+{| width="250px"
 || <a id="Figure-15" href="images/BlenderEngridLong-014.jpg">
 [[images/BlenderEngridLong-014.jpg|width=250px]]</a> 
 |-
@@ -400,7 +400,7 @@ If we import a geometry that does not contain boundary codes, for example from <
 enGrid also offers tools to expand geometries. If we notice that our fluid domain is too short to resolve the wake behind our sphere, we can extrude a volume mesh from the <tt>outlet</tt> patch by clicking <tt>Extrusion</tt> from the menu bar. In the dialog the patch to be extruded can be selected on the right (see [[Unstructured Grids for OpenFOAM With Blender and enGrid 1.2#wiki-Figure-16|Figure 16]]). We select the <tt>Layer spacing type</tt> simple and the <tt>Extrusion type</tt> surface normal. The <tt>Number of layers</tt> is set to <tt>50</tt>, the <tt>Height of first layer</tt> to <tt>0.1</tt> and the <tt>Increase factor</tt> to <tt>1</tt>. This will result in an extrusion of 5 meters with cell layers of 0.1 meters thickness (see [[Unstructured Grids for OpenFOAM With Blender and enGrid 1.2#wiki-Figure-17|Figure 17]]).
 
 <center>
-{|
+{| width="450px"
 || <a id="Figure-16" href="images/BlenderEngridLong-015.jpg">
 [[images/BlenderEngridLong-015.jpg|width=450px]]</a> 
 |-
@@ -409,7 +409,7 @@ enGrid also offers tools to expand geometries. If we notice that our fluid domai
 </center>
 
 <center>
-{|
+{| width="450px"
 || <a id="Figure-17" href="images/BlenderEngridLong-016.jpg">
 [[images/BlenderEngridLong-016.jpg|width=450px]]</a> 
 |-
@@ -422,7 +422,7 @@ The sides of the newly created "block" are unallocated patches. They have to be 
 = Appendixes =
 == A - Keyboard Maps ==
 <center>
-{|
+{| width="600px"
 || <a id="Figure-18" href="images/BlenderEngridLong-017.jpg">
 [[images/BlenderEngridLong-017.jpg|width=600px]]</a> 
 |-
