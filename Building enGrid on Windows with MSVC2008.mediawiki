@@ -145,7 +145,7 @@ private: // attributes
 These files need additional processing by Qt's dedicated applications for generating wrappers for the signal-slot system. The header files are currently processed automatically by the implemented rule system that these project files for MSVC2008 already have. But after Qt's applications do their ''magic'', they generate <code>moc_*.cpp</code> files that have the necessary wrappers that still need to be built and linked with. These files will be placed in the respective project build folder. For example, for the project <tt>libengrid-VC2008</tt> and <tt>release</tt> configuration, the respective build folder is <code>engrid/src/windows/VisualCppExpress2008/libengrid-VC2008/Release</code>.
 
 These ''automatically'' generated <code>moc_*.cpp</code> files will only reveal themselves after the first build, where the ''linker'' will complain about missing objects. The to add these files, one must follow this procedure:
-# In each project, under the filter <tt>Source Files\MOC</tt>, there are two folders: <tt>Release</tt> and <tt>Debug</tt>. Depending on the current configuration, one must add the newly generated <code>moc_*.cpp</code> file to the currently active configuration:
+<ol><li> In each project, under the filter <tt>Source Files\MOC</tt>, there are two folders: <tt>Release</tt> and <tt>Debug</tt>. Depending on the current configuration, one must add the newly generated <code>moc_*.cpp</code> file to the currently active configuration:
 <center>
 {| width="600px"
 || <a id="Figure-4" href="images/MSVC2008_Current_Solution_Configuration.png">
@@ -153,14 +153,15 @@ These ''automatically'' generated <code>moc_*.cpp</code> files will only reveal 
 |-
 || Figure 4: Indicated in red is the current configuration.
 |}
-</center>
-
-# Then right-click on the newly added <code>moc_*.cpp</code> file in the <tt>Solution Explorer</tt> and select <tt>Properties</tt>;
-# On the top left is the <tt>Configuration</tt> drop down box, where you should pick the opposite option:
-#* If the newly added file is for the <tt>Release</tt> configuration, then pick the <tt>Debug</tt>;
-#* If the newly added file is for the <tt>Debug</tt> configuration, then pick the <tt>Release</tt>;
-# Then on the right panel, the one with the list of properties, change the entry <tt>Excluded From Build</tt> from <tt>No</tt> to <tt>Yes</tt>.
-# Press the <tt>Apply</tt> or <tt>OK</tt> button.
+</center></li>
+<li>Then right-click on the newly added <code>moc_*.cpp</code> file in the <tt>Solution Explorer</tt> and select <tt>Properties</tt>;</li>
+<li> On the top left is the <tt>Configuration</tt> drop down box, where you should pick the opposite option:
+* If the newly added file is for the <tt>Release</tt> configuration, then pick the <tt>Debug</tt>;
+* If the newly added file is for the <tt>Debug</tt> configuration, then pick the <tt>Release</tt>.
+</li>
+<li> Then on the right panel, the one with the list of properties, change the entry <tt>Excluded From Build</tt> from <tt>No</tt> to <tt>Yes</tt>.
+<li> Press the <tt>Apply</tt> or <tt>OK</tt> button.</li>
+</ol>
 
 ==== If the header does not have Q_OBJECT ====
 If the new header file '''does not''' have the macro <code>Q_OBJECT</code>, then you should disable it from compiling. To do so:
