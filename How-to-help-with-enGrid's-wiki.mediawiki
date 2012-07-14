@@ -1,6 +1,17 @@
-'''This page is still under development...'''
-
+'''This page might still be incomplete...'''
 __FORCETOC__
+
+= Instructions =
+You need an account at [https://github.com GitHub] and possibly you'll need enGits' permission for editing, for which you can contact [https://github.com/ogloth ogloth].
+
+Formats used on the wiki can be seen here: [https://github.com/github/gollum/ GitHub's Gollum]
+
+In the following chapters are additional notes about writing wiki pages that are valid in GitHub's wiki system.
+
+= Licenses for the wiki content =
+By default, this wiki uses the same license used in the original enGrid wiki, namely: [http://www.gnu.org/copyleft/fdl.html GNU Free Documentation License 1.3].
+
+If you write a page here on the wiki that you don't want to use this particular license, you'll have to disclaim said license in one first chapters or in the header section of that particular page. Please do not use ''closed access'' licenses, or your ''hard written pages'' will simply be deleted.
 
 = Notes about transferring Mediawiki pages =
 The [http://www.mediawiki.org/wiki/Help:Formatting Mediawiki] format supported by [https://github.com/github/gollum/ GitHub's Gollum] (the wiki rendering engine) is not exactly identical to the one that the official [http://www.mediawiki.org/wiki/Help:Formatting Mediawiki] system uses. Known issues:
@@ -47,7 +58,7 @@ damper_back = 0.05;
 |}
 </center>
 ```
-The link for this figure is this:
+The link for this particular example of ''Figure 5'' is this:
 ```
-[[Complete Mesh for a damper in a duct %28starting from an STL geometry%29#wiki-Figure-5|Figure 5]]
+[[Complete Mesh for a damper in a duct (starting from an STL geometry)#wiki-Figure-5|Figure 5]]
 ```
