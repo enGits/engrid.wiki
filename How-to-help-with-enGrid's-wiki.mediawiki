@@ -10,6 +10,11 @@ The [http://www.mediawiki.org/wiki/Help:Formatting Mediawiki] format supported b
 ; the thing to define
 : The definition
 </pre>
+* Links to anchors in a GitHub generated wiki page have to be done like this:
+```
+[[How to help with enGrid's wiki#wiki-Mediawiki_images|Mediawiki images]]
+```
+Yes, they're ''dumb''. You have to use the full page's name and then for the anchor reference you have to use `wiki-` as a prefix, as well has have underscores for the anchor name.
 
 
 == Mediawiki images ==
@@ -41,4 +46,8 @@ damper_back = 0.05;
 </pre>
 |}
 </center>
+```
+The link for this figure is this:
+```
+[[Complete Mesh for a damper in a duct %28starting from an STL geometry%29#wiki-Figure-5|Figure 5]]
 ```
