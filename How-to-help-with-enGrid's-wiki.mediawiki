@@ -1,0 +1,38 @@
+'''This page is still under development...'''
+
+__FORCETOC__
+
+= Notes about transferring Mediawiki pages =
+The [http://www.mediawiki.org/wiki/Help:Formatting Mediawiki] format supported by [https://github.com/github/gollum/ GitHub's Gollum] (the wiki rendering engine) is not exactly identical to the one that the official [http://www.mediawiki.org/wiki/Help:Formatting Mediawiki] system uses. Known issues:
+* The ´[[Image:file_name.jpg]]´ and similar links only work partially. If you try to use the more complex structures, they are unlikely to work as intended. This is why a guideline has been created for enGrid's wiki: [[How to help with enGrid's wiki#wiki-Mediawiki_images]].
+
+== Mediawiki images ==
+Mediawiki format template for images:
+```
+<center>
+{| width="600px"
+|| <a id="Figure-1" href="images/image_file.extension">
+[[images/image_file.extension|width=600px]]</a> 
+|-
+|| Figure 1: Here you can place any text.
+|}
+</center>
+```
+Example below can be seen [here](Complete Mesh for a damper in a duct %28starting from an STL geometry%29#wiki-Figure-5):
+```
+<center>
+{|
+|| <a id="Figure-5" href="images/tutorial_01_06.png">
+[[images/tutorial_01_06.png|width=500px]]</a> 
+|-
+|| Figure 5: Create Surface Mesh - You can copy from the code below:
+<pre>
+damper_top = 0.05;
+damper_bottom = 0.05;
+damper_left = 0.05;
+damper_right = 0.05;
+damper_back = 0.05;
+</pre>
+|}
+</center>
+```
