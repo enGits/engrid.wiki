@@ -93,7 +93,8 @@ The first thing we need to do is to split the 3D panel vertically. The new panel
 
 === Toggling the 3D View ===
 The 3D view can be adjusted via the mouse or the numeric pad of your keyboard. For the latter please refer to the keyboard maps presented in [[Unstructured Grids for OpenFOAM With Blender and enGrid 1.2#wiki-A__Keyboard_Maps|Appendix A]]. For mouse control a few shortcuts shall be given here:
-{| align=center
+<center>
+{|
 | <tt>MMB</tt> || Rotate
 |-
 | <tt>MMB (scroll)</tt> || Zoom
@@ -106,6 +107,7 @@ The 3D view can be adjusted via the mouse or the numeric pad of your keyboard. F
 |-
 | <tt>Ctrl + MMB (scroll)</tt> || Pan horizontally
 |}
+</center>
 
 After playing around with these commands for a while we notice that our center of rotation has moved, especially due to extensive panning. This would be annoying if we wanted to zoom in on a non centered object. Thankfully the center of rotation can be
 actively set back to where ever we want it to be in Blender. This is done using the <tt>Cursor</tt> which is represented by a white and red dashed circle:
