@@ -33,9 +33,9 @@ enGrid is released under the GPL and we hope that it is a useful addition to the
 This manual is very much a work in progress and does not claim to be finished, comprehensive, complete, or anything else. We hope that, even in this early stage, it offers some help while using enGrid!
 
 # Chapters
-* [[Installation|Installation]]
-* [[Tutorials|Tutorials]]
-* [[Element_Types|Element Types]]
+* [[Installation]]
+* [[Tutorials]]
+* [[Element Types]]
 
 # Release Notes
 * [[Release Notes 1.3]]
