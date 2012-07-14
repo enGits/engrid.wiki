@@ -243,7 +243,7 @@ You need to select all physical walls. To do so, select all boundary conditions 
 <center>
 {|
 || <a id="Figure-12" href="images/tutorial_01_05.png">
-[[images/tutorial_01_05.png|width=400px]]</a> 
+[[images/tutorial_01_05.png]]</a> 
 |-
 || Figure 12: Create prismatic boundary later
 |}
