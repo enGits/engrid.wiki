@@ -36,11 +36,13 @@ This manual is very much a work in progress and does not claim to be finished, c
 * [[Installation]]
 * [[Tutorials]]
 * [[Element Types]]
+* [http://engits.eu/en/support Getting Help and Support]
 
 # Release Notes
 * [[Release Notes 1.3]]
 
 # How to Help
+* [[Reporting a Bug found on enGrid]]
 * [[How to help with enGrid's wiki]]
 * [[How to help with enGrid's code]]
 
