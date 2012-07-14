@@ -272,7 +272,7 @@ The volume mesh within the boundary layer needs to be refined to allow good simu
 :<tt>Mesh » divide prismatic boundary layer</tt>
 from the menu and select the ''vol'' as volume. Keep the default values for the other options and click ''OK''.
 
-'''DO NOT FORGET''': you can only divide the boundary layer if you already have both the initial boundary layer and volume mesh, as shown in the [[#Create the Volume Mesh|previous section]]!
+'''DO NOT FORGET''': you can only divide the boundary layer if you already have both the initial boundary layer and volume mesh, as shown in the [[Complete Mesh for a damper in a duct (starting from an STL geometry)#wiki-Create_the_Volume_Mesh|previous section]]!
 
 <br>
 See [[Complete Mesh for a damper in a duct (starting from an STL geometry)#wiki-Figure-14|Figure 14]] showing the improved volume mesh.
