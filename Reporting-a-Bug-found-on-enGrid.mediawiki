@@ -1,0 +1,23 @@
+= Steps =
+# Go to enGrid's [https://github.com/enGits/engrid/issues Issues] tracker.
+# Click on the '''New Issue''' button.
+# Give a good title to your issue and please describe it in detail:
+#* Which version enGrid are you using.
+#* Which Operating System you are using: Linux, Windows or Mac OS X.
+#* Which instructions you followed to install enGrid.
+#* What steps did you take to trigger the bug you are reporting.
+# If you are requesting a feature, please also describe in detail what exactly you are looking for or want.
+# If you want to attach images or files, you'll have to use one or more possibilities described below and place the link to said files in your bug report. Possible ways to share files:
+#* Use [https://dropbox.com Dropbox] or similar service.
+#* Use GitHub's [https://gist.github.com/ Gist] functionality, but only if you already know how to use Git and GitHub. For more, read [[Reporting a Bug found on enGrid#wiki-Using_a_Gist|Using a Gist]].
+#* Use your own website or blog for sharing the files and images.
+# Last but not least, in case you are for some reason unable to create the bug report (issue report), check the official [http://engits.eu/en/support enGrid support page] for more information.
+
+
+= Using a Gist =
+Basically:
+# You create a text file describing the reason for you new gist.
+# Create as a ''public gist''.
+# When you visit your own gist repo, use the ''Public Clone URL'' for cloning the repository to your machine and then use that new clone as a normal git repository to add the files you want to share.
+
+Example of an existing Gist repo for an enGrid issue report: [https://gist.github.com/3072070]
