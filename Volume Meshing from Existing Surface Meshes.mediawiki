@@ -11,7 +11,11 @@ To start, please import the file choosing:
 :<tt>Import » Gmsh » v2.0 (ASCII)</tt>
 from the menu bar. A ﬁle-dialogue will show and you can browse for the file and open it. [[Volume Meshing from Existing Surface Meshes#wiki-Figure 2|Figure 2]] shows a screen-shot of enGrid after importing the file. You can use the mouse to rotate, move, and zoom the view. This mouse interaction is the default mouse interaction provided by VTK.
 
-<div id="Figure-2">[[images/Tutorial_Throttle_Scr01.png|frame|width=600px|align=center|alt=Figure 2: After importing the surface mesh]]</div>
+{| 
+| align=center | <a id="Figure-2" href="images/Tutorial_Throttle_Scr01.png">[[images/Tutorial_Throttle_Scr01.png|width=600px]]</a> 
+|-
+| align=center | Figure 2: After importing the surface mesh 
+|}
 
 enGrid colours the faces of the surface grid in order to determine which side of the surface is inside a flow domain and which is outside. The outside is coloured in a pale green, but [[Volume Meshing from Existing Surface Meshes#wiki-Figure 2|Figure 2]] shows pale yellow; this means the surface is wrongly oriented and it needs to be corrected. To do this, please choose
 :<tt>Mesh » change surface orientation</tt>
