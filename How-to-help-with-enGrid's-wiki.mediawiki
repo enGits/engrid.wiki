@@ -4,7 +4,13 @@ __FORCETOC__
 
 = Notes about transferring Mediawiki pages =
 The [http://www.mediawiki.org/wiki/Help:Formatting Mediawiki] format supported by [https://github.com/github/gollum/ GitHub's Gollum] (the wiki rendering engine) is not exactly identical to the one that the official [http://www.mediawiki.org/wiki/Help:Formatting Mediawiki] system uses. Known issues:
-* The ´[[Image:file_name.jpg]]´ and similar links only work partially. If you try to use the more complex structures, they are unlikely to work as intended. This is why a guideline has been created for enGrid's wiki: [[How to help with enGrid's wiki#wiki-Mediawiki_images]].
+* The <code>Image:file_name.jpg</code> and similar links only work partially. If you try to use the more complex structures, they are unlikely to work as intended. This is why a guideline has been created for enGrid's wiki: [[How to help with enGrid's wiki#wiki-Mediawiki_images|Mediawiki images]].
+* Mediawiki definitions have to be done like this:
+<pre>
+; the thing to define
+: The definition
+</pre>
+
 
 == Mediawiki images ==
 Mediawiki format template for images:
@@ -18,7 +24,7 @@ Mediawiki format template for images:
 |}
 </center>
 ```
-Example below can be seen [here](Complete Mesh for a damper in a duct %28starting from an STL geometry%29#wiki-Figure-5):
+Example below can be seen [[Complete Mesh for a damper in a duct %28starting from an STL geometry%29#wiki-Figure-5|here]]:
 ```
 <center>
 {|
