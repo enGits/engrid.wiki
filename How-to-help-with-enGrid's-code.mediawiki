@@ -1,0 +1,14 @@
+= Introduction =
+To help with the development of the code of enGrid, you can simply use the Fork feature that [https://github.com GitHub] has. You'll need an account at [https://github.com GitHub] for that.
+
+If you're new to GitHub, then head first to the help page: [https://help.github.com/ GitHub's Help].
+
+After you've made your own fork, work on the branch you feel more comfortable with, such as:
+* [https://github.com/enGits/engrid/tree/release-1.4 release-1.4] - if you're working on Linux and want to help with the latest release.
+* [https://github.com/enGits/engrid/tree/windows-1.4 windows-1.4] - if you're working on Windows and want to help with the latest release.
+* [https://github.com/enGits/engrid/tree/release-1.3 release-1.3] - outdated...
+* [https://github.com/enGits/engrid/tree/windows-1.3 windows-1.3] - outdated...
+* [https://github.com/enGits/engrid/tree/master master] - if you're working on Linux and want to help with the top level development line.
+* [https://github.com/enGits/engrid/tree/windows windows] - if you're working on Windows and want to help with the top level development line.
+
+When you're done, use the Pull Request feature on GitHub.
