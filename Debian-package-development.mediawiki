@@ -1,7 +1,13 @@
 <br />
 __FORCETOC__
 
-= Instructions =
+= Dependencies =
+Needs certain packages to be installed:
+<pre>
+sudo apt-get install debhelper cdbs libqt4-dev libqt4-opengl-dev libvtk5-dev libvtk5-qt4-dev 
+</pre>
+
+= Build Debian Package =
 For building the packages, run in enGrid's main folder (hint: builds with 4 cores with this option):
 <pre>
 dpkg-buildpackage -j4
