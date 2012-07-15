@@ -4,7 +4,7 @@ __FORCETOC__
 = Dependencies =
 Needs certain packages to be installed:
 <pre>
-sudo apt-get install debhelper cdbs libqt4-dev libqt4-opengl-dev libvtk5-dev libvtk5-qt4-dev 
+sudo apt-get install debhelper cdbs libqt4-dev libqt4-opengl-dev libvtk5-dev libvtk5-qt4-dev libnglib-dev
 </pre>
 
 = Build Debian Package =
@@ -17,7 +17,11 @@ This command is meant to be executed after you've successfully built enGrid, so 
 Modifications necessary for doing this with enGrid 1.3 are in this remote branch: [/wyldckat/engrid/tree/sandbox-1.3 sandbox-1.3 at wyldckat's fork]
 
 = Notes =
-* The file "debian/source/format" needs to have <code>3.0 (native)</code> instead of <code>3.0 (quilt)</code> for at least Ubuntu 11.10.
+* The file "debian/source/format" needs to have <code>3.0 (native)</code> instead of <code>3.0 (quilt)</code> for at least Ubuntu 11.10 and onward.
+* Reference link: [http://www.debian.org/doc/manuals/maint-guide/build.en.html Debian Manual - Chapter 6. Building the package]
 
 = TODO =
-Still have to do additional fixes to the <code>*.pro</code> files for using the native <code>nglib</code>.
+# Check where to place tutorial files, possibly next to the docs.
+# Check where to place Blender scripts, depending on version as well.
+# Adapt <code>sandbox-1.3</code> modifications to branches: <code>release-1.3</code>, <code>windows-1.4</code> and <code>windows</code>.
+# Check how to use launchpad once again... it seemed very confusing at first :(
