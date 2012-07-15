@@ -19,6 +19,8 @@ Modifications necessary for doing this with enGrid 1.3 are in this remote branch
 = Notes =
 * The file "debian/source/format" needs to have <code>3.0 (native)</code> instead of <code>3.0 (quilt)</code> for at least Ubuntu 11.10 and onward.
 * Reference link: [http://www.debian.org/doc/manuals/maint-guide/build.en.html Debian Manual - Chapter 6. Building the package]
+* PPA 101: [https://help.launchpad.net/PPA101/20070913 PPA101/20070913]
+** Has notes about the steps necessary for creating said PPA.
 
 = TODO =
 # Check where to place tutorial files, possibly next to the docs.
