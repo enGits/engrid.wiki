@@ -1,0 +1,15 @@
+<br />
+__FORCETOC__
+
+For building the packages, run in enGrid's main folder (hint: builds with 4 cores with this option):
+<pre>
+dpkg-buildpackage -j4
+</pre>
+This command is meant to be executed after you've successfully built enGrid, so that the environment is already prepared for building.
+
+Notes:
+* The file "debian/source/format" needs to have <code>3.0 (native)</code> instead of <code>3.0 (quilt)</code> for at least Ubuntu 11.10.
+
+Modifications necessary for doing this with enGrid 1.3 are in this remote branch: [/wyldckat/engrid/tree/sandbox-1.3 sandbox-1.3 at wyldckat's fork]
+
+Still have to do additional fixes to the <code>*.pro</code> files for using the native <code>nglib</code>.
