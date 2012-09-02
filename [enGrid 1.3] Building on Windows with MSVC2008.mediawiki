@@ -10,7 +10,7 @@ __FORCETOC__
 
 <br>
 = Getting Started =
-Open the Solution file <code>engrid\src\windows\VisualCppExpress2008\enGrid-VC2008.sln</code> in [[Building enGrid on Windows with MSVC2008#wiki-MSVC2008|MSVC2008]]. There you will find the following projects:
+Open the Solution file <code>engrid\src\windows\VisualCppExpress2008\enGrid-VC2008.sln</code> in [[[enGrid 1.3] Building on Windows with MSVC2008#wiki-MSVC2008|MSVC2008]]. There you will find the following projects:
 <center>
 {| width="275px"
 || <a id="Figure-1" href="images/MSVC2008_SolutionExplorer.png">
@@ -101,7 +101,7 @@ Once these preparations are complete, go to the menu entry <tt>Debug</tt> where 
 <br>
 
 == Creating the Installer ==
-After the whole solution is built, the installer must be built independently, as explained in section [[Building enGrid on Windows with MSVC2008#wiki-Building_enGrid|Building enGrid]]. The resulting installer application will be placed at the folder <code>engrid\src\windows</code>. The naming structure is:
+After the whole solution is built, the installer must be built independently, as explained in section [[[enGrid 1.3] Building on Windows with MSVC2008#wiki-Building_enGrid|Building enGrid]]. The resulting installer application will be placed at the folder <code>engrid\src\windows</code>. The naming structure is:
 <pre>enGrid_<version>_setup_<build name>.exe
 </pre>
 Where:
@@ -119,7 +119,7 @@ On this chapter it will be explained the various details that need to be attende
 
 == Changing the File Structure in the Solution ==
 
-With [[Building enGrid on Windows with MSVC2008#wiki-MSVC2008|MSVC2008]] Express, there isn't an automated way to add/remove the files to be used by MSVC's compiler. Therefore these have to added manually, to reflect the structure define in each project's <code>.pro</code> file. Additionally, special Qt object files will need to be added and configured for the respective build areas, where special rules are applied.
+With [[[enGrid 1.3] Building on Windows with MSVC2008#wiki-MSVC2008|MSVC2008]] Express, there isn't an automated way to add/remove the files to be used by MSVC's compiler. Therefore these have to added manually, to reflect the structure define in each project's <code>.pro</code> file. Additionally, special Qt object files will need to be added and configured for the respective build areas, where special rules are applied.
 
 The handling of these files will be explained on the following sections.
 
@@ -131,7 +131,7 @@ Take for example, adding the file <code>engrid/src/libengrid/brlcadreader.cpp</c
 # Do the same for the respective <code>brlcadreader.h</code>, but on the tree branch <tt>Header Files</tt>
 
 === Handling of special Qt files ===
-Continuing with the [[Building enGrid on Windows with MSVC2008#wiki-Adding_a_new_file_to_the_project|previous example]], if the file <code>brlcadreader.h</code> has one or more class definitions with the macro <code>Q_OBJECT</code>, then this means that this file needs additional handling. For example, this is a quote from the file <code>engrid/src/libengrid/guitransform.h</code>:
+Continuing with the [[[enGrid 1.3] Building on Windows with MSVC2008#wiki-Adding_a_new_file_to_the_project|previous example]], if the file <code>brlcadreader.h</code> has one or more class definitions with the macro <code>Q_OBJECT</code>, then this means that this file needs additional handling. For example, this is a quote from the file <code>engrid/src/libengrid/guitransform.h</code>:
 <pre>
 class GuiTransform : public DialogOperation<Ui::GuiTransform, Operation>
 {
@@ -182,9 +182,9 @@ For editing <code>*.rc</code> files, it's somewhat easy to edit the text itself,
 
 <br>
 == Updating Installer scripts ==
-This is a common section to all Windows builds, so this section has it's own page: [[Building the final enGrid installer for Windows with NSIS]]
+This is a common section to all Windows builds, so this section has it's own page: [[[enGrid 1.3] Building the final installer for Windows with NSIS]]
 
 <br>
 
 ----
-go back to [[Building enGrid on Windows]]
+go back to [[[enGrid 1.3] Building on Windows]]

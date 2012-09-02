@@ -25,7 +25,7 @@ TODO: finish writing this section
 
 
 = Scripting Solutions =
-In this chapter are listed the scripting solutions that were [[Building the final enGrid installer for Windows with NSIS#wiki-Implemented_solutions|implemented]], [[Building the final enGrid installer for Windows with NSIS#wiki-Not_yet_implemented_solutions|not yet implemented]] and [[Building the final enGrid installer for Windows with NSIS#wiki-Solutions_that_didn't_work|those that didn't work]].
+In this chapter are listed the scripting solutions that were [[[enGrid 1.3] Building the final installer for Windows with NSIS#wiki-Implemented_solutions|implemented]], [[[enGrid 1.3] Building the final installer for Windows with NSIS#wiki-Not_yet_implemented_solutions|not yet implemented]] and [[[enGrid 1.3] Building the final installer for Windows with NSIS#wiki-Solutions_that_didn't_work|those that didn't work]].
 
 == Implemented solutions ==
 * UAC handling retrieved from VLC [http://repo.or.cz/w/vlc.git/blob/HEAD:/extras/package/win32/vlc.win32.nsi.in].
@@ -44,4 +44,4 @@ In this chapter are listed the scripting solutions that were [[Building the fina
 
 <br>
 ----
-go back to [[Building enGrid on Windows]]
+go back to [[[enGrid 1.3] Building on Windows]]

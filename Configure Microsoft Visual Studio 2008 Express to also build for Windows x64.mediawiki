@@ -8,6 +8,8 @@ Microsoft Visual Studio 2008 Express comes by default with only compilation and 
 # These ''basic'' editions are oriented to home users and small businesses who cannot afford to invest in a +500 USD application per workstation just to create a ''cheap'' application for Windows.
 # ...And this might also be a way for potential users to stay away from GNU Gcc and MinGW... as well as away from Linux and Mac OS X... but this might just be ''the paranoia talking''.
 
+(Side note: seems that MSVC 2010 doesn't have these problems...)
+
 Nonetheless, Microsoft does provide the tools for building 64bit applications, for both the x86_64 (AMD64) and Itanium (IA64) architectures! But the respective compilers only come included with the Windows SDK. And that SDK is tailored to work out-of-the-box with the Standard/Professional editions.
 
 Therefore, only the inquisitive minds will try and figure out how this can work for Express. For those, unofficial informations have been compiled here: [http://jenshuebel.wordpress.com/2009/02/12/visual-c-2008-express-edition-and-64-bit-targets/ "Visual C++ 2008 Express Edition And 64-Bit Targets" on "Jen's Blog"]. It was based on that blog post that this wiki article has been written in a more ''wiki-way''.
@@ -51,5 +53,3 @@ Now, whenever you want to create a 64bit version of your application, first you 
 # Then it's just a matter of re-configuring things for the new platform, just as it was done for the 32bit version!
 
 <br>
-----
-go back to [[Building enGrid on Windows with MSVC2008]]
