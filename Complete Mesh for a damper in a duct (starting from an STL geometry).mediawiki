@@ -180,7 +180,7 @@ to start the meshing process. Ensure to use select ''number of iterations=5'' an
 
 Note: You can avoid changing these values for every step by adjusting the default values. The relating dialogue can be found on the ''surface meshing'' tab in
 :<tt>Tools » Configure enGrid.</tt>
-The respective default options are shown here: [[enGrid 1.3 Default Settings|Default Settings]]
+The respective default options are shown here: [[[enGrid 1.3] Default Settings|Default Settings]]
 
 <br/>
 Deselect displaying the duct's walls by pressing the ''V''-key and the duct's boundary codes. Rotate the damper to ensure the meshing of the edges corresponds to your needs.
