@@ -100,7 +100,7 @@ This explains the general process of building enGrid on a Linux system.
 #* Or create a shortcut yourself on the desired menu, pointing to the <tt>run.bash</tt> script. An icon is provided at <tt>engrid/src/libengrid/resources/icons/G.png</tt>.
 
 
-For the older versions of enGrid, read the old instructions: [[enGrid 1.2 - Building on Linux (outdated)]]
+For the older versions of enGrid, read the old instructions: [[[enGrid 1.2] Building on Linux (outdated)]]
 
 === Building enGrid on a Fedora System ===
 # '''install various packages (as root):'''
