@@ -161,9 +161,9 @@ Once installed, you can start engrid with the command (assuming default .cfg fil
 This corresponds to <code>BINPREFIX/START_ENGRID</code> using the variables defined in the '''.cfg''' file.
 
 More information described in the following subsections:
-* [[Building enGrid on Linux (outdated)#wiki-DESCRIPTION|DESCRIPTION]]
-* [[Building enGrid on Linux (outdated)#wiki-USAGE|USAGE]]
-* [[Building enGrid on Linux (outdated)#wiki-EXAMPLES|EXAMPLES]]
+* [[enGrid 1.2 - Building on Linux (outdated)#wiki-DESCRIPTION|DESCRIPTION]]
+* [[enGrid 1.2 - Building on Linux (outdated)#wiki-USAGE|USAGE]]
+* [[enGrid 1.2 - Building on Linux (outdated)#wiki-EXAMPLES|EXAMPLES]]
 
 === DESCRIPTION ===
 The script allows:
