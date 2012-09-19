@@ -2,7 +2,7 @@ __FORCETOC__
 
 == Recommended Method for Linux ==
 
-The recommended installation method is to use the automatic build script which can be found on the git repository for the latest updates to the script: [https://raw.github.com/enGits/engrid/windows-1.4/build.bash build.bash from git]
+The recommended installation method is to use the automatic build script which can be found on the git repository for the latest updates to the script: [https://raw.github.com/enGits/engrid/release-1.4/build.bash build.bash from git] (caution: see Issue #29)
 
 This script offers easy configuration for the following systems:
 # Fedora
@@ -125,7 +125,7 @@ This explains the general process of building enGrid on a Linux system.
 
 === Building enGrid on an openSUSE 11.x or 12.x system ===
 # '''add science repository and install various packages (as root):'''
-## <tt>zypper addrepo <nowiki>http://download.opensuse.org/repositories/science/openSUSE_11.4/</nowiki> science</tt><br/>Make sure to set the correct version number for the repository (i.e. 11.2, 11.3, 11.4, or 12.1)
+## <tt>zypper addrepo <nowiki>http://download.opensuse.org/repositories/science/openSUSE_11.4/</nowiki> science</tt><br/>Make sure to set the correct version number for the repository (i.e. 11.2, 11.3, 11.4, 12.1 or 12.2)
 ## <tt>zypper install git-core</tt>
 ## <tt>zypper install patch</tt>
 ## <tt>zypper install subversion</tt>
@@ -139,7 +139,7 @@ This explains the general process of building enGrid on a Linux system.
 ## <tt>git checkout -b release-1.4 remotes/origin/release-1.4</tt>
 # '''setup environment variables:'''
 ## <tt>cd src</tt>
-## <tt>source scripts/setup_pathes.bash opensuse64</tt><br/>or <tt>source scripts/setup_pathes.bash opensuse32</tt> for a 32 bit system
+## <tt>source scripts/setup_pathes.bash opensuse64</tt><br/>or <tt>source scripts/setup_pathes.bash opensuse32</tt> for a 32 bit system<br>Although for 12.x, use <tt>source scripts/setup_pathes.bash opensuse64-12</tt><br/>or <tt>source scripts/setup_pathes.bash opensuse32-12</tt> for a 32 bit system
 # '''build NETGEN library:'''
 ## <tt>scripts/build-nglib.sh</tt>
 # ''' build enGrid library and executable:'''
@@ -161,7 +161,7 @@ This explains the general process of building enGrid on a Linux system.
 ## <tt>git checkout -b release-1.4 remotes/origin/release-1.4</tt>
 # '''setup environment variables:'''
 ## <tt>cd src</tt>
-## <tt>source scripts/setup_pathes.bash ubuntu</tt>
+## <tt>source scripts/setup_pathes.bash ubuntu-''version''</tt><br>where ''version'' should be the version number of Ubuntu you have installed, such as: <tt>10.10</tt>, <tt>11.04</tt>, <tt>11.10</tt> or <tt>12.04</tt>
 # '''build NETGEN library:'''
 ## <tt>scripts/build-nglib.sh</tt>
 # ''' build enGrid library and executable:'''
