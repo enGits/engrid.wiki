@@ -17,11 +17,10 @@ Using the git protocol (the first one) should be faster.
 
 <br>
 The available Windows branches are:
-* <tt>windows</tt> - this one uses VTK 5.8.0 from ParaView 3.12.0 and follows the <tt>master</tt> branch.
 * <tt>windows-1.4</tt> - this one uses VTK 5.8.0 from ParaView 3.12.0.
 
 To retrieve one of them, run for example the following command after git clone:
-<pre>git checkout -b windows-1.4 remotes/origin/release-1.4</pre>
+<pre>git checkout -b windows-1.4 remotes/origin/windows-1.4</pre>
 
 The git repository can also be browsed at:
 * [https://github.com/enGits/engrid enGits/engrid at GitHub]
