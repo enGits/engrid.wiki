@@ -1,0 +1,47 @@
+These instructions describe how enGrid's installer script is structured and how to update relevant information. Also, there is a list of implemented solutions and from where they came from.
+
+__FORCETOC__
+
+<br>
+= References =
+Here is a list of important references:
+* [http://nsis.sourceforge.net/Docs/Contents.html NSIS Users Manual]
+* [http://nsis.sourceforge.net/Docs/Modern%20UI/Readme.html NSIS Modern UI]
+* [http://nsis.sourceforge.net/Main_Page NSIS Wiki]
+
+= Description =
+In this chapter it will be explained how to update the enGrid script files for NSIS ([http://nsis.sourceforge.net Nullsoft Scriptable Install System]).
+
+Currently there are only 5 files that are being maintained:
+* The main script is the file <code>engrid.nsi</code> and it contains the main details for the procedures to install and uninstall enGrid.
+* <code>install_libraries.nsh</code> and <code>uninstall_libraries.nsh</code> list the instructions for installing and uninstalling library files necessary for enGrid to properly operate.
+* <code>install_files.nsh</code> and <code>uninstall_files.nsh</code> list the instructions for installing and uninstalling additional files that may or may not be necessary for enGrid to properly operate.
+
+The location of these files depend on the git branch you are working on:
+* For the branch <tt>windows-1.2.0</tt>, these files are on the folder <code>engrid/src</code>.
+* For branches <tt>windows</tt> and <tt>windows-1.3</tt>, these files are on the folder <code>engrid/src/misc</code>.
+
+TODO: finish writing this section
+
+
+= Scripting Solutions =
+In this chapter are listed the scripting solutions that were [[[enGrid 1.3] Building the final installer for Windows with NSIS#wiki-Implemented_solutions|implemented]], [[[enGrid 1.3] Building the final installer for Windows with NSIS#wiki-Not_yet_implemented_solutions|not yet implemented]] and [[[enGrid 1.3] Building the final installer for Windows with NSIS#wiki-Solutions_that_didn't_work|those that didn't work]].
+
+== Implemented solutions ==
+* UAC handling retrieved from VLC [http://repo.or.cz/w/vlc.git/blob/HEAD:/extras/package/win32/vlc.win32.nsi.in].
+* [http://nsis.sourceforge.net/Shortcuts_removal_fails_on_Windows_Vista Shortcuts removal fails on Windows Vista]
+* [http://stackoverflow.com/questions/4244497/changing-nsis-installer-properties File properties/description of the installer]
+* [http://nsis.sourceforge.net/Docs/AppendixE.html#E.1.21 Refresh shell icons] - don't forget to add the respective header.
+* [http://stackoverflow.com/questions/1517471/how-to-add-a-desktop-shortcut-option-on-finish-page-in-nsis-installer ''Add icon to desktop'' option on the last install page]
+
+== Not yet implemented solutions ==
+*[http://nsis.sourceforge.net/Add_uninstall_information_to_Add/Remove_Programs#With_a_MultiUser_Installer Add uninstall information to Add/Remove Programs - MultiUser Installer]
+* Adding additional options, such as optional icon on desktop (source: CMake): [http://cmake.org/gitweb?p=cmake.git;a=blob;f=Modules/NSIS.template.in;hb=HEAD NSIS.template.in] [http://cmake.org/gitweb?p=cmake.git;a=blob;f=Modules/NSIS.InstallOptions.ini.in;hb=HEAD NSIS.InstallOptions.ini.in]
+* Ability to pick components we want to install, including start menu and desktop links, as well as registering extensions: [https://svn.blender.org/svnroot/bf-blender/trunk/blender/release/windows/installer/00.sconsblender.nsi]
+
+== Solutions that didn't work ==
+* [http://nsis.sourceforge.net/Uninstall_all_dirs_and_subdirs_created_by_your_installer Uninstall all dirs and subdirs created by your installer]
+
+<br>
+----
+go back to [[[enGrid 1.3] Building on Windows]]
