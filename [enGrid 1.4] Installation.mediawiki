@@ -2,7 +2,7 @@ __FORCETOC__
 
 == Recommended Method for Linux ==
 
-The recommended installation method is to use the automatic build script which can be found on the git repository for the latest updates to the script: [https://raw.github.com/enGits/engrid/release-1.4/build.bash build.bash from git] (caution: see Issue #29)
+The recommended installation method is to use the automatic build script which can be found on the git repository for the latest updates to the script: [https://raw.github.com/enGits/engrid/release-1.4/build.bash build.bash from git] (caution: see [/enGits/engrid/issues/29 Issue #29])
 
 This script offers easy configuration for the following systems:
 # Fedora
