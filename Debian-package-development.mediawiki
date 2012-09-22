@@ -35,15 +35,9 @@ Needs additional packages to be installed:
 sudo apt-get install devscripts
 </pre>
 
-* Building original package:
-<pre>
-debuild -S -sa
-</pre>
-
-* Building diff package (requires the original to be in the parent folder):
-<pre>
-debuild -S -sd
-</pre>
+Now, from inside the main enGrid source code folder:
+* Building original package: <pre>debuild -S -sa</pre>
+* Building diff package (requires the original to be in the parent folder): <pre>debuild -S -sd</pre>
 
 Additional reading material:
 * [https://help.launchpad.net/Packaging/PPA Overview about PPA]
