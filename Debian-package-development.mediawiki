@@ -30,6 +30,6 @@ Modifications necessary for doing this with:
 
 = TODO =
 # Check where to place Blender scripts, depending on version as well.
-#* Note: It's hard to define. Going to be somewhat lazy and place them at <tt>/usr/share/blender/scripts</tt>.
+#* Note: It's hard to define. Going to be somewhat lazy and place them at <tt>/usr/share/blender/scripts/engrid</tt>.
 # Adapt <code>sandbox-1.4</code> modifications to branches: <code>windows-1.4</code> and <code>windows</code>.
 # Check how to use launchpad once again... it seemed very confusing at first :(
