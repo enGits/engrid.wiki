@@ -44,11 +44,15 @@ Now, from inside the main enGrid source code folder:
 * For more about them, read: [https://help.launchpad.net/Packaging/PPA/BuildingASourcePackage Building a source package]
 * For both you'll need the <code>-k</code> option for using either one (as described at the end of the page [https://help.launchpad.net/Packaging/PPA/BuildingASourcePackage Building a source package]).
 
+'''Warning''': If you use <code>dpkg-buildpackage</code> and <code>debuild</code>, these will generate conflicting packages, so be careful! Remove all relevant packages from the parent folder before using either one of these commands!
+
 Reading material:
 * [https://help.launchpad.net/Packaging/PPA Overview about PPA]
 * [https://help.launchpad.net/Packaging/PPA/BuildingASourcePackage Building a source package]
 * [https://help.launchpad.net/Packaging/PPA/Uploading Uploading a package to a PPA]
 
+== Known enGrid PPAs ==
+* [https://launchpad.net/~wyldckat/+archive/engrid-ppa]
 
 = Notes =
 * Detection of VTK location is bias on Ubuntu version. See file <tt>debian/rules</tt> to see what I mean.
