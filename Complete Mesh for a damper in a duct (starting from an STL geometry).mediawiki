@@ -232,6 +232,7 @@ Ensure to save your work as ''Damper_S3.egc''.
 A volume can be defined by adding a new volume, indicating which boundary codes are part of it and which colour the outer side of the boundary relative to the volume currently has.
 To do this, select:
 :<tt>Simulation » Edit boundary conditions</tt>
+
 # Add a new volume by entering a name like ''vol'' in the ''new volume'' field and clicking on ''add''.
 # In the new column ''vol'', set all cells to ''green'' by double-clicking on them, select ''green'' from the drop-down box and then click ''OK''.
 
