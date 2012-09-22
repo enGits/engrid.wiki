@@ -15,6 +15,7 @@ dpkg-buildpackage -j4
 '''Note''': If you're planning on uploading this later on to your own PPA, the add the respective options:
 * <code>-sa</code> if it's the first package you're going to build.
 * if updating an already existing package, change <code>-sa</code> to <code>-sd</code>.
+* Both of these options require that you have a secret key setup. Check section [[#Build Debian Package for PPA|Build Debian Package for PPA]] for more information.<br>Either way, you'll need the <code>-k</code> option for using it (as described at the end of the page [https://help.launchpad.net/Packaging/PPA/BuildingASourcePackage Building a source package]).
 
 Modifications necessary for doing this with:
 * enGrid 1.4 are in the branch [/enGits/engrid/tree/windows-1.4 windows-1.4]
@@ -28,21 +29,26 @@ gitk debian
 </pre>
 
 == Build Debian Package for PPA ==
-'''Note''': this section is only intended as redundancy instructions, since the ones above should do the trick!
+This section is a complement to the instructions above. The idea here is to be able to upload packages to [https://launchpad.net].
 
 Needs additional packages to be installed:
 <pre>
 sudo apt-get install devscripts
 </pre>
 
+The instructions below require that you ''jump all of the hoops'' at [https://launchpad.net] before you can proceed.
+
 Now, from inside the main enGrid source code folder:
 * Building original package: <pre>debuild -S -sa</pre>
 * Building diff package (requires the original to be in the parent folder): <pre>debuild -S -sd</pre>
+* For more about them, read: [https://help.launchpad.net/Packaging/PPA/BuildingASourcePackage Building a source package]
+* For both you'll need the <code>-k</code> option for using either one (as described at the end of the page [https://help.launchpad.net/Packaging/PPA/BuildingASourcePackage Building a source package]).
 
-Additional reading material:
+Reading material:
 * [https://help.launchpad.net/Packaging/PPA Overview about PPA]
 * [https://help.launchpad.net/Packaging/PPA/BuildingASourcePackage Building a source package]
 * [https://help.launchpad.net/Packaging/PPA/Uploading Uploading a package to a PPA]
+
 
 = Notes =
 * Detection of VTK location is bias on Ubuntu version. See file <tt>debian/rules</tt> to see what I mean.
