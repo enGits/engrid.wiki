@@ -12,11 +12,43 @@ For building the packages, run in enGrid's main folder (hint: builds with 4 core
 <pre>
 dpkg-buildpackage -j4
 </pre>
+'''Note''': If you're planning on uploading this later on to your own PPA, the add the respective options:
+* <code>-sa</code> if it's the first package you're going to build.
+* if updating an already existing package, change <code>-sa</code> to <code>-sd</code>.
 
 Modifications necessary for doing this with:
 * enGrid 1.4 are in the branch [/enGits/engrid/tree/windows-1.4 windows-1.4]
 * enGrid 1.3 are in this remote branch: [/wyldckat/engrid/tree/sandbox-1.3 sandbox-1.3 at wyldckat's fork]
 ** Caution: this branch is very experimental. It also requires that the command above should be executed after you've successfully manually built enGrid, so that the environment is already prepared for building.
+
+== Configuring Debian Files ===
+As for figuring out how to configure files, details aren't available on this page yet. The simplest is to use the following command to see what changes have been made over time:
+<pre>
+gitk debian
+</pre>
+
+== Build Debian Package for PPA ==
+'''Note''': this section is only intended as redundancy instructions, since the ones above should do the trick!
+
+Needs additional packages to be installed:
+<pre>
+sudo apt-get install devscripts
+</pre>
+
+* Building original package:
+<pre>
+debuild -S -sa
+</pre>
+
+* Building diff package (requires the original to be in the parent folder):
+<pre>
+debuild -S -sd
+</pre>
+
+Additional reading material:
+* [https://help.launchpad.net/Packaging/PPA Overview about PPA]
+* [https://help.launchpad.net/Packaging/PPA/BuildingASourcePackage Building a source package]
+* [https://help.launchpad.net/Packaging/PPA/Uploading Uploading a package to a PPA]
 
 = Notes =
 * Detection of VTK location is bias on Ubuntu version. See file <tt>debian/rules</tt> to see what I mean.
