@@ -12,7 +12,7 @@ For building the packages, run in enGrid's main folder (hint: builds with 4 core
 <pre>
 dpkg-buildpackage -j4
 </pre>
-'''Note''': If you're planning on uploading this later on to your own PPA, the add the respective options:
+'''Note''': If you're planning on uploading this later on to your own PPA, then you ''could'' add the respective options:
 * <code>-sa</code> if it's the first package you're going to build.
 * if updating an already existing package, change <code>-sa</code> to <code>-sd</code>.
 * Both of these options require that you have a secret key setup. Check section [[Debian-package-development#wiki-Build_Debian_Package_for_PPA|Build Debian Package for PPA]] for more information.<br>Either way, you'll need the <code>-k</code> option for using it (as described at the end of the page [https://help.launchpad.net/Packaging/PPA/BuildingASourcePackage Building a source package]).
@@ -29,7 +29,7 @@ gitk debian
 </pre>
 
 == Build Debian Package for PPA ==
-This section is a complement to the instructions above. The idea here is to be able to upload packages to [https://launchpad.net].
+This section is more dedicated to the idea of actually uploading packages to [https://launchpad.net] for it to build them.
 
 Needs additional packages to be installed:
 <pre>
@@ -38,7 +38,7 @@ sudo apt-get install devscripts
 
 The instructions below require that you ''jump all of the hoops'' at [https://launchpad.net] before you can proceed.
 
-Now, from inside the main enGrid source code folder:
+Now, from inside the main enGrid source code folder ('''please use a clean clone/checkout'''):
 * Building original package: <pre>debuild -S -sa</pre>
 * Building diff package (requires the original to be in the parent folder): <pre>debuild -S -sd</pre>
 * For more about them, read: [https://help.launchpad.net/Packaging/PPA/BuildingASourcePackage Building a source package]
@@ -67,4 +67,3 @@ Reading material:
 = TODO =
 # Check where to place Blender scripts, depending on version as well.<br> Note: It's hard to define. Going to be somewhat lazy and place them at <tt>/usr/share/blender/scripts/engrid</tt>.
 # Still need to adapt <code>windows-1.4</code> ''debian'' modifications to branches: <code>windows</code>.
-# Check how to use launchpad once again... it seemed very confusing at first :(
