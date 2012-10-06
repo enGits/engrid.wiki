@@ -12,6 +12,10 @@ The following commands are to be executed from <tt>msysgit</tt>. Source code rep
 <pre>git clone git://github.com/enGits/engrid.git</pre>
 or
 <pre>git clone https://github.com/enGits/engrid.git</pre>
+or
+<pre>git clone git://repo.or.cz/engrid-github.git engrid</pre>
+or
+<pre>git clone http://repo.or.cz/r/engrid-github.git engrid</pre>
 
 Using the git protocol (the first one) should be faster.
 
@@ -24,6 +28,7 @@ To retrieve one of them, run for example the following command after git clone:
 
 The git repository can also be browsed at:
 * [https://github.com/enGits/engrid enGits/engrid at GitHub]
+* [http://repo.or.cz/w/engrid-github.git enGrid mirror at repo.or.cz]
 
 <br>
 

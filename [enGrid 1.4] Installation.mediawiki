@@ -2,7 +2,7 @@ __FORCETOC__
 
 == Recommended Method for Linux ==
 
-The recommended installation method is to use the automatic build script which can be found on the git repository for the latest updates to the script: [https://raw.github.com/enGits/engrid/release-1.4/build.bash build.bash from git] (caution: see [/enGits/engrid/issues/29 Issue #29])
+The recommended installation method is to use the automatic build script which can be found on the git repository for the latest updates to the script: [https://raw.github.com/enGits/engrid/release-1.4/build.bash build.bash from git] ('''caution''': see [/enGits/engrid/issues/29 Issue #29])
 
 This script offers easy configuration for the following systems:
 # Fedora
@@ -79,7 +79,7 @@ This explains the general process of building enGrid on a Linux system.
 ## <tt>vtk-devel</tt>
 ## <tt>patch</tt>
 # As normal user (not root), clone git repository and checkout branch <tt>release-1.4</tt>:
-## <tt>git clone git://github.com/enGits/engrid.git</tt><br># or if you are behind a restrictive firewall<br><tt>git clone <nowiki>https://github.com/enGits/engrid.git</nowiki> engrid</tt><br># If neither work for you, check this page for more options: [https://github.com/enGits/engrid/tree/release-1.4 release-1.4 at GitHub]
+## <tt>git clone git://github.com/enGits/engrid.git</tt><br># or if you are behind a restrictive firewall<br><tt>git clone <nowiki>https://github.com/enGits/engrid.git</nowiki> engrid</tt><br><tt>git clone git://repo.or.cz/engrid-github.git engrid</tt><br># or if you are behind a restrictive firewall<br><tt>git clone <nowiki>http://repo.or.cz/r/engrid-github.git</nowiki> engrid</tt><br># If neither work for you, check this page for more options: [https://github.com/enGits/engrid/tree/release-1.4 release-1.4 at GitHub]
 ## <tt>cd engrid</tt>
 ## <tt>git checkout -b release-1.4 remotes/origin/release-1.4</tt>
 # Set-up environment variables:
@@ -111,7 +111,7 @@ This explains the general process of building enGrid on a Linux system.
 ## <tt>yum install vtk-devel</tt>
 ## <tt>yum install patch</tt>
 # '''clone git repository and checkout branch ''release-1.4:'''
-## <tt>git clone git://github.com/enGits/engrid.git</tt><br># or if you are behind a restrictive firewall<br><tt>git clone <nowiki>https://github.com/enGits/engrid.git</nowiki> engrid</tt><br># If neither work for you, check this page for more options: [https://github.com/enGits/engrid/tree/release-1.4 release-1.4 at GitHub]
+## <tt>git clone git://github.com/enGits/engrid.git</tt><br># or if you are behind a restrictive firewall<br><tt>git clone <nowiki>https://github.com/enGits/engrid.git</nowiki> engrid</tt><br><tt>git clone git://repo.or.cz/engrid-github.git engrid</tt><br># or if you are behind a restrictive firewall<br><tt>git clone <nowiki>http://repo.or.cz/r/engrid-github.git</nowiki> engrid</tt><br># If neither work for you, check this page for more options: [https://github.com/enGits/engrid/tree/release-1.4 release-1.4 at GitHub]
 ## <tt>cd engrid</tt>
 ## <tt>git checkout -b release-1.4 remotes/origin/release-1.4</tt>
 # '''setup environment variables:'''
@@ -134,7 +134,7 @@ This explains the general process of building enGrid on a Linux system.
 ## <tt>zypper install vtk-qt</tt>
 ## <tt>zypper install vtk-devel</tt>
 # '''clone git repository and checkout branch ''release-1.4:'''
-## <tt>git clone git://github.com/enGits/engrid.git</tt><br># or if you are behind a restrictive firewall<br><tt>git clone <nowiki>https://github.com/enGits/engrid.git</nowiki> engrid</tt><br># If neither work for you, check this page for more options: [https://github.com/enGits/engrid/tree/release-1.4 release-1.4 at GitHub]
+## <tt>git clone git://github.com/enGits/engrid.git</tt><br># or if you are behind a restrictive firewall<br><tt>git clone <nowiki>https://github.com/enGits/engrid.git</nowiki> engrid</tt><br><tt>git clone git://repo.or.cz/engrid-github.git engrid</tt><br># or if you are behind a restrictive firewall<br><tt>git clone <nowiki>http://repo.or.cz/r/engrid-github.git</nowiki> engrid</tt><br># If neither work for you, check this page for more options: [https://github.com/enGits/engrid/tree/release-1.4 release-1.4 at GitHub]
 ## <tt>cd engrid</tt>
 ## <tt>git checkout -b release-1.4 remotes/origin/release-1.4</tt>
 # '''setup environment variables:'''
@@ -156,7 +156,7 @@ This explains the general process of building enGrid on a Linux system.
 ## <tt>sudo apt-get install libvtk5-qt4-dev</tt>
 ## <tt>sudo apt-get install qt4-dev-tools</tt>
 # '''clone git repository and checkout branch ''release-1.4:'''
-## <tt>git clone git://github.com/enGits/engrid.git</tt><br># or if you are behind a restrictive firewall<br><tt>git clone <nowiki>https://github.com/enGits/engrid.git</nowiki> engrid</tt><br># If neither work for you, check this page for more options: [https://github.com/enGits/engrid/tree/release-1.4 release-1.4 at GitHub]
+## <tt>git clone git://github.com/enGits/engrid.git</tt><br># or if you are behind a restrictive firewall<br><tt>git clone <nowiki>https://github.com/enGits/engrid.git</nowiki> engrid</tt><br><tt>git clone git://repo.or.cz/engrid-github.git engrid</tt><br># or if you are behind a restrictive firewall<br><tt>git clone <nowiki>http://repo.or.cz/r/engrid-github.git</nowiki> engrid</tt><br># If neither work for you, check this page for more options: [https://github.com/enGits/engrid/tree/release-1.4 release-1.4 at GitHub]
 ## <tt>cd engrid</tt>
 ## <tt>git checkout -b release-1.4 remotes/origin/release-1.4</tt>
 # '''setup environment variables:'''
