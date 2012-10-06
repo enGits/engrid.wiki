@@ -21,6 +21,7 @@ This script offers easy configuration for the following systems:
 ## Ubuntu 11.04
 ## Ubuntu 11.10
 ## Ubuntu 12.04
+## Ubuntu 12.10
 
 Put the script into the folder where you want to install enGrid. When you execute the script, it will create a sub-folder named engrid where all sources, binaries, and scripts will be installed. For example: If your web browser automatically puts the script into the folder <tt>/home/jonny/Download</tt>, and you want enGrid to be in the folder <tt>/home/jonny/Software/</tt>, put the script into the folder <tt>/home/jonny/Software</tt> you need to issue the following commands to kick off the installation (provided that the folder <tt>/home/jonny/Software</tt> does not exist yet:
 <pre>
@@ -161,7 +162,7 @@ This explains the general process of building enGrid on a Linux system.
 ## <tt>git checkout -b release-1.4 remotes/origin/release-1.4</tt>
 # '''setup environment variables:'''
 ## <tt>cd src</tt>
-## <tt>source scripts/setup_pathes.bash ubuntu-''version''</tt><br>where ''version'' should be the version number of Ubuntu you have installed, such as: <tt>10.10</tt>, <tt>11.04</tt>, <tt>11.10</tt> or <tt>12.04</tt>
+## <tt>source scripts/setup_pathes.bash ubuntu-''version''</tt><br>where ''version'' should be the version number of Ubuntu you have installed, such as: <tt>10.10</tt>, <tt>11.04</tt>, <tt>11.10</tt>, <tt>12.04</tt> or <tt>12.10</tt>
 # '''build NETGEN library:'''
 ## <tt>scripts/build-nglib.sh</tt>
 # ''' build enGrid library and executable:'''
