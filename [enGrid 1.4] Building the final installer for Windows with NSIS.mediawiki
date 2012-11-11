@@ -14,8 +14,21 @@ In this chapter it will be briefly explained how to update the enGrid script fil
 
 The installation script files are in the folder <code>engrid/src/misc</code>. Currently there are only 5 files that are being maintained:
 * The main script is the file <code>engrid.nsi</code> and it contains the main details for the procedures to install and uninstall enGrid.
+** If enGrid adds new dynamic libraries, add them in <tt>Section "MainSection"</tt>.
+** New shortcuts and links can be added in <tt>Section -AdditionalIcons</tt>.
+** If the previous two are modified, you'll also need to change in <tt>Section Uninstall</tt>.
+** Version numbers are modified in the enGrid Installer project in the MSVC 2008 solution, as shown in [[[enGrid 1.4] Building the final installer for Windows with NSIS#wiki-Figure-1|Figure 1]]
 * <code>install_libraries.nsh</code> and <code>uninstall_libraries.nsh</code> list the instructions for installing and uninstalling library files necessary for enGrid to properly operate.
 * <code>install_files.nsh</code> and <code>uninstall_files.nsh</code> list the instructions for installing and uninstalling additional files that may or may not be necessary for enGrid to properly operate.
+
+<center>
+{| width="600px"
+|| <a id="Figure-1" href="images/engrid_140_msvc2008_solution_configurations.png">
+[[images/engrid_140_msvc2008_solution_configurations.png]]</a> 
+|-
+|| Figure 1: Example of the settings for the project <tt>enGrid Installer</tt>, in the branch <tt>NSIS Script Compiler</tt>.</code>.
+|}
+</center>
 
 
 = Scripting Solutions =
