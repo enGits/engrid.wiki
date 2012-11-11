@@ -13,8 +13,8 @@ __FORCETOC__
 Open the Solution file <code>engrid\src\windows\VisualCppExpress2008\enGrid-VC2008.sln</code> in [[[enGrid 1.4] Building on Windows with MSVC2008#wiki-MSVC2008|MSVC2008]]. There you will find the following projects:
 <center>
 {| width="275px"
-|| <a id="Figure-1" href="images/MSVC2008_SolutionExplorer.png">
-[[images/MSVC2008_SolutionExplorer.png]]</a> 
+|| <a id="Figure-1" href="images/engrid_140_msvc2008.png">
+[[images/engrid_140_msvc2008.png]]</a> 
 |-
 || Figure 1: The Solution Explorer in MSVC2008 showing the projects available for the solution <code>enGrid-VC2008</code>.
 |}
@@ -26,14 +26,8 @@ Open the Solution file <code>engrid\src\windows\VisualCppExpress2008\enGrid-VC20
 : This is the project for the core library of enGrid.
 ; nglib 
 : This is the project that builds the library <code>nglib</code> on which enGrid it is dependent on from NETGEN.
-; enGrid-VC2008-static 
-: This project is useful for debugging purposes. It provides a static build of enGrid, i.e. it does not depend on those three previous projects. This project is ''alone'' in enGrid 1.2.0.
 ; enGrid Installer 
 : This project acts partially as a front end for building the enGrid Installer. It only builds when you specifically ''tell it'' to build. For editing the files therein, it would be best to use one of the dedicated graphical user interfaces from here: [http://nsis.sourceforge.net/Category:Development_Environments Development environments for NSIS]. Recommended: [http://nsis.sourceforge.net/HM_NIS_Edit HM NIS Edit]
-
-Right-clicking on each project, then selecting <tt>Reload project</tt> or <tt>Unload project</tt>, according to the state of the project, you can deactivate some projects so you can focus on the others. This is the reason why the static version is disabled on the image to the right, since it takes as long as the dynamic version of enGrid to build.
-
-When available, the dynamic version is the one to be released, which makes things easier for the user to create plug-ins for enGrid.
 
 '''Note''': Parallel compiling is defined as default on these projects, in order to take full advantage of the machine.
 
@@ -50,28 +44,55 @@ When you wish to only (re)build one of the projects (a must for the <tt>enGrid I
 # Right-click on the desired project;
 # Select from the pop-up menu <tt>Project Only</tt> the type of action you wish to take.
 
+There are two global solution options:
+* You can choose other configurations from the <tt>Solution Configuration</tt> dropdown menu, as shown in [[[enGrid 1.4] Building on Windows with MSVC2008#wiki-Figure-2|Figure 2]].
+* You can choose other platforms from the <tt>Solution Platform</tt> dropdown menu, as shown in [[[enGrid 1.4] Building on Windows with MSVC2008#wiki-Figure-3|Figure 3]].
+
+On the configurations you'll find two major categories:
+* Dynamic libraries: <tt>Release</tt> and <tt>Debug</tt>, which are the default configurations, where <tt>Release</tt> is the one released to the public.
+* Static libraries: <tt>Release (Static)</tt> and <tt>Debug (Static)</tt>, which are made available because they are useful for debugging purposes. It provides a static build of enGrid, i.e. the libraries <tt>libengrid</tt> and <tt>nglib</tt> are built into the main <tt>engrid.exe</tt> binary.
+
+<center>
+{| width="550px"
+|| <a id="Figure-2" href="images/engrid_140_msvc2008_solution_configurations.png">
+[[images/engrid_140_msvc2008_solution_configurations.png]]</a> 
+|-
+|| Figure 2: The <tt>Solution Configuration</tt> dropdown in MSVC2008 showing the available options.</code>.
+|}
+</center>
+
+<center>
+{| width="657px"
+|| <a id="Figure-2" href="images/engrid_140_msvc2008_solution_platforms.png">
+[[images/engrid_140_msvc2008_solution_platforms.png]]</a> 
+|-
+|| Figure 3: The <tt>Solution Platform</tt> dropdown in MSVC2008 showing the available options.</code>.
+|}
+</center>
+
+
 <br>
 == Running and Debugging in MSVC2008 ==
 Setting up the debugging environment was not possible to be done directly on the source code of the project files, so you'll have to define the following settings manually:
 <center>
 {| width="600px"
-|| <a id="Figure-2" href="images/MSVC2008_ProjectProperties_Debugging_01.png">
+|| <a id="Figure-3" href="images/MSVC2008_ProjectProperties_Debugging_01.png">
 [[images/MSVC2008_ProjectProperties_Debugging_01.png|width=600px]]</a> 
 |-
-|| Figure 2: The Properties for the project <tt>engrid-VC2008</tt> in MSVC2008. On this picture is visible the <tt>Debugging</tt> branch on the left tree.
+|| Figure 3: The Properties for the project <tt>engrid-VC2008</tt> in MSVC2008. On this picture is visible the <tt>Debugging</tt> branch on the left tree.
 |}
 </center>
 
 <center>
 {| width="600px"
-|| <a id="Figure-3" href="images/MSVC2008_ProjectProperties_Debugging_02.png">
+|| <a id="Figure-4" href="images/MSVC2008_ProjectProperties_Debugging_02.png">
 [[images/MSVC2008_ProjectProperties_Debugging_02.png|width=600px]]</a> 
 |-
-|| Figure 3: The contents of the <tt>Environment</tt> setting.
+|| Figure 4: The contents of the <tt>Environment</tt> setting.
 |}
 </center>
 
-<ol><li>In the Solution Explorer, right click on the <tt>enGrid-VC2008</tt> (or <tt>enGrid-VC2008-static</tt>) project (not the solution) and select <tt>Properties</tt>.</li>
+<ol><li>In the Solution Explorer, right click on the <tt>enGrid-VC2008</tt> project (not the solution) and select <tt>Properties</tt>.</li>
 <li>Then on the tree branch <tt>Configuration Properties -> Debugging</tt>, modify the entry <tt>Environment</tt> to suit your development environment. On the picture on the right you can see a snapshot as an example of this <tt>Properties</tt> window:
 <ol><li>The arrow is pointing to the button to be clicked for setting the <tt>Environment</tt>.</li>
 <li>The ellipse on the top left indicates where you can switch between <tt>Release</tt> and <tt>Debug</tt> modes or even to apply the settings to all configurations.</li>
