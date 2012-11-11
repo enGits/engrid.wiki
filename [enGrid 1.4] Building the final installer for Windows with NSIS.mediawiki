@@ -10,22 +10,16 @@ Here is a list of important references:
 * [http://nsis.sourceforge.net/Main_Page NSIS Wiki]
 
 = Description =
-In this chapter it will be explained how to update the enGrid script files for NSIS ([http://nsis.sourceforge.net Nullsoft Scriptable Install System]).
+In this chapter it will be briefly explained how to update the enGrid script files for NSIS ([http://nsis.sourceforge.net Nullsoft Scriptable Install System]).
 
-Currently there are only 5 files that are being maintained:
+The installation script files are in the folder <code>engrid/src/misc</code>. Currently there are only 5 files that are being maintained:
 * The main script is the file <code>engrid.nsi</code> and it contains the main details for the procedures to install and uninstall enGrid.
 * <code>install_libraries.nsh</code> and <code>uninstall_libraries.nsh</code> list the instructions for installing and uninstalling library files necessary for enGrid to properly operate.
 * <code>install_files.nsh</code> and <code>uninstall_files.nsh</code> list the instructions for installing and uninstalling additional files that may or may not be necessary for enGrid to properly operate.
 
-The location of these files depend on the git branch you are working on:
-* For the branch <tt>windows-1.2.0</tt>, these files are on the folder <code>engrid/src</code>.
-* For branches <tt>windows</tt> and <tt>windows-1.3</tt>, these files are on the folder <code>engrid/src/misc</code>.
-
-TODO: finish writing this section
-
 
 = Scripting Solutions =
-In this chapter are listed the scripting solutions that were [[[enGrid 1.3] Building the final installer for Windows with NSIS#wiki-Implemented_solutions|implemented]], [[[enGrid 1.3] Building the final installer for Windows with NSIS#wiki-Not_yet_implemented_solutions|not yet implemented]] and [[[enGrid 1.3] Building the final installer for Windows with NSIS#wiki-Solutions_that_didn't_work|those that didn't work]].
+In this chapter are listed the scripting solutions that were [[[enGrid 1.4] Building the final installer for Windows with NSIS#wiki-Implemented_solutions|implemented]], [[[enGrid 1.4] Building the final installer for Windows with NSIS#wiki-Not_yet_implemented_solutions|not yet implemented]] and [[[enGrid 1.4] Building the final installer for Windows with NSIS#wiki-Solutions_that_didn't_work|those that didn't work]].
 
 == Implemented solutions ==
 * UAC handling retrieved from VLC [http://repo.or.cz/w/vlc.git/blob/HEAD:/extras/package/win32/vlc.win32.nsi.in].
@@ -44,4 +38,4 @@ In this chapter are listed the scripting solutions that were [[[enGrid 1.3] Buil
 
 <br>
 ----
-go back to [[[enGrid 1.3] Building on Windows]]
+go back to [[[enGrid 1.4] Building on Windows]]
