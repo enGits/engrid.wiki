@@ -8,7 +8,7 @@ First follow the chapters on this page. The last chapter [[[enGrid 1.4] Building
 = Retrieving code from git =
 You'll first need to install [http://code.google.com/p/msysgit/ msysgit] and/or [http://code.google.com/p/tortoisegit/ Tortoise GIT]. Follow their instructions, since those will not be explained here.
 
-The following commands are to be executed from <tt>msysgit</tt>. Source code repository to get the latest development version (UNSTABLE):
+The following commands are to be executed from <tt>msysgit</tt>. Source code repository to get the latest development version:
 <pre>git clone git://github.com/enGits/engrid.git</pre>
 or
 <pre>git clone https://github.com/enGits/engrid.git</pre>
@@ -20,7 +20,8 @@ or
 Using the git protocol (the first one) should be faster.
 
 <br>
-The available Windows branches are:
+The available Windows branches for 1.4 are:
+* <tt>release-1.4</tt> - this one uses VTK 5.8.0 from ParaView 3.12.0.
 * <tt>windows-1.4</tt> - this one uses VTK 5.8.0 from ParaView 3.12.0.
 
 To retrieve one of them, run for example the following command after git clone:
@@ -205,4 +206,4 @@ Building enGrid in Windows currently comes only in one ''flavour'':
 In each chapter it is described how to set-up and build using each compiler.
 
 ----
-go back to [[Installation]]
+go back to [[[enGrid-1.4]-Installation|[enGrid-1.4]-Installation]]
