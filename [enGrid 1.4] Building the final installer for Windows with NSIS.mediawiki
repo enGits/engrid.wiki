@@ -15,20 +15,54 @@ In this chapter it will be briefly explained how to update the enGrid script fil
 The installation script files are in the folder <code>engrid/src/misc</code>. Currently there are only 5 files that are being maintained:
 * The main script is the file <code>engrid.nsi</code> and it contains the main details for the procedures to install and uninstall enGrid.
 ** If enGrid adds new dynamic libraries, add them in <tt>Section "MainSection"</tt>.
-** New shortcuts and links can be added in <tt>Section -AdditionalIcons</tt>.
+** New shortcuts and links can be added in <tt>Section -AdditionalIcons</tt>. The minus (<tt>-</tt>) symbol means that this section is not shown to the user during installation.
 ** If the previous two are modified, you'll also need to change in <tt>Section Uninstall</tt>.
 ** Version numbers are modified in the enGrid Installer project in the MSVC 2008 solution, as shown in [[[enGrid 1.4] Building the final installer for Windows with NSIS#wiki-Figure-1|Figure 1]]
 * <code>install_libraries.nsh</code> and <code>uninstall_libraries.nsh</code> list the instructions for installing and uninstalling library files necessary for enGrid to properly operate.
+** It's here that should be added third-party libraries on which enGrid relies to work.
+** Notice that there installing files works as if the commands were being executed manually in a command line, where <tt>SetOutPath</tt> works as if it was <tt>cd</tt> for changing the current folder.
 * <code>install_files.nsh</code> and <code>uninstall_files.nsh</code> list the instructions for installing and uninstalling additional files that may or may not be necessary for enGrid to properly operate.
+** These files are meant for managing the installation of the tutorials and scripts for Blender.
 
 <center>
-{| width="600px"
-|| <a id="Figure-1" href="images/engrid_140_msvc2008_solution_configurations.png">
-[[images/engrid_140_msvc2008_solution_configurations.png]]</a> 
+{| width="400px"
+|| <a id="Figure-1" href="images/enGrid_140_MSVC2008_NSIS_Settings.png">
+[[images/enGrid_140_MSVC2008_NSIS_Settings.png]]</a> 
 |-
-|| Figure 1: Example of the settings for the project <tt>enGrid Installer</tt>, in the branch <tt>NSIS Script Compiler</tt>.</code>.
+|| Figure 1: Example of the settings for the project <tt>enGrid Installer</tt>, in the branch <tt>NSIS Script Compiler</tt>.
 |}
 </center>
+
+== Configuring the rules in MSVC 2008 ==
+The settings shown in [[[enGrid 1.4] Building the final installer for Windows with NSIS#wiki-Figure-1|Figure 1]] are actually structurally defined in the respective rules file. To configure it, follow Figures 2 to 4:
+
+<center>
+{| width="330px"
+|| <a id="Figure-2" href="images/enGrid_140_MSVC2008_NSIS_rules_01.png">
+[[images/enGrid_140_MSVC2008_NSIS_rules_01.png]]</a> 
+|-
+|| Figure 2: Right-click in the <tt>enGrid Installer</tt> project and select <tt>Custom Build Rules...</tt>.
+|}
+</center>
+
+<center>
+{| width="550px"
+|| <a id="Figure-3" href="images/enGrid_140_MSVC2008_NSIS_rules_02.png">
+[[images/enGrid_140_MSVC2008_NSIS_rules_02.png]]</a> 
+|-
+|| Figure 3: Scroll down in the list, select <tt>NSIS Custom builds</tt> and press the button <tt>Modify Rule File...</tt><br>In the next window (not shown) modify the first rule that is listed.
+|}
+</center>
+
+<center>
+{| width="500px"
+|| <a id="Figure-4" href="images/enGrid_140_MSVC2008_NSIS_rules_03.png">
+[[images/enGrid_140_MSVC2008_NSIS_rules_03.png]]</a> 
+|-
+|| Figure 4: And it's in this screen that the ''magic is made''.
+|}
+</center>
+
 
 
 = Scripting Solutions =
