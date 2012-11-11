@@ -1,8 +1,8 @@
 __FORCETOC__
 
-== Recommended Method for Linux ==
+== Recommended Method for Linux Distributions ==
 
-The recommended installation method is to use the automatic build script which can be found on the git repository for the latest updates to the script: [https://raw.github.com/enGits/engrid/release-1.4/build.bash build.bash from git] ('''caution''': see [/enGits/engrid/issues/29 Issue #29])
+The recommended installation method is to use the automatic build script which can be found on the git repository for the latest updates to the script: [https://raw.github.com/enGits/engrid/release-1.4/build.bash build.bash from git]
 
 This script offers easy configuration for the following systems:
 # Fedora
@@ -54,6 +54,16 @@ engrid/setup_generic.bash
 
 Please note that this script is the same for all Linux distributions. The dedicated scripts (e.g. <tt>setup_opensuse.bash</tt>) are intended for binary packages.
 
+=== Other Compatible Linux Distributions ===
+The <tt>build.bash</tt> scripts can also be used for the following Linux Distributions:
+# '''Debian 6''' - Simply use the <tt>ubuntu</tt> option: <pre>source build.bash ubuntu</pre>
+# '''CentOS 6''' - You can use the <tt>fedora</tt> option, but you first must install the [http://fedoraproject.org/wiki/EPEL EPEL repository]:
+## Check [http://download.fedoraproject.org/pub/epel/6/i386/repoview/epel-release.html the newest version of 'epel-release' for EL6].
+## Use the package name given and use it the next command line for replacing ''PACKAGENAME'': <pre>sudo rpm -ivh http://download.fedoraproject.org/pub/epel/6/i386/PACKAGENAME</pre>
+##* Example for <tt>epel-release-6-7.noarch.rpm</tt>: <pre>sudo rpm -ivh http://download.fedoraproject.org/pub/epel/6/i386/epel-release-6-7.noarch.rpm</pre>
+## Update the package manager: <pre>sudo yum -y update</pre>
+## Run the installation script as usual for Fedora: <pre>source build.bash fedora</pre>
+
 == Recommended Method for Windows ==
 Download and install the desired architecture version:
 * ''enGrid 1.4.0 setup for Windows 32bit'' (stable release not available yet)
@@ -69,37 +79,50 @@ Building enGrid is somewhat easy, but it's useful that the user already has some
 Since information about building enGrid can extend considerably, this subject will be divided into various topics.
 
 === Building enGrid on a Generic Linux System ===
-This explains the general process of building enGrid on a Linux system.
-# Install various packages as root. Keep in mind that names change depending on distribution and some you might have to build manually:
-## <tt>git</tt>
-## <tt>subversion</tt>
-## <tt>wget</tt>
-## <tt>gcc-c++</tt>
-## <tt>vtk-qt</tt>
-## <tt>qt-devel</tt>
-## <tt>vtk-devel</tt>
-## <tt>patch</tt>
-# As normal user (not root), clone git repository and checkout branch <tt>release-1.4</tt>:
-## <tt>git clone git://github.com/enGits/engrid.git</tt><br># or if you are behind a restrictive firewall<br><tt>git clone <nowiki>https://github.com/enGits/engrid.git</nowiki> engrid</tt><br><tt>git clone git://repo.or.cz/engrid-github.git engrid</tt><br># or if you are behind a restrictive firewall<br><tt>git clone <nowiki>http://repo.or.cz/r/engrid-github.git</nowiki> engrid</tt><br># If neither work for you, check this page for more options: [https://github.com/enGits/engrid/tree/release-1.4 release-1.4 at GitHub]
-## <tt>cd engrid</tt>
-## <tt>git checkout -b release-1.4 remotes/origin/release-1.4</tt>
-# Set-up environment variables:
-## <tt>cd src</tt>
-## Adjust the following two commands accordingly to your VTK installation:
-### <tt>export VTKINCDIR=/usr/local/include/vtk</tt>
-### <tt>export VTKLIBDIR=/usr/local/lib</tt>
-# Build the NETGEN library:
-## <tt>scripts/build-nglib.sh</tt>
-# Build enGrid library and executable:
-## <tt>qmake</tt>
-## <tt>make -j 4</tt> <br>(4 is the number of cores your machine has)
-# For running enGrid:
-## <tt>./start_engrid.bash</tt>
-# Optional - to install an applications icon for the programs menu:
-#* Either run from within the folder <tt>engrid</tt> this command as root:
-#** <tt>./setup_generic.bash</tt>
-#* Or create a shortcut yourself on the desired menu, pointing to the <tt>run.bash</tt> script. An icon is provided at <tt>engrid/src/libengrid/resources/icons/G.png</tt>.
-
+This explains the general process of building enGrid on a Linux system:
+<ol>
+<li>Install various packages as root. Keep in mind that names change depending on distribution and some you might have to build manually:
+<pre>git
+subversion
+wget
+gcc-c++
+vtk-qt
+qt-devel
+vtk-devel
+patch</pre></li>
+<li>As normal user (not root), clone git repository and checkout branch <tt>release-1.4</tt>:
+<ol><li>You can use any single one of the following options:
+<pre>git clone git://github.com/enGits/engrid.git engrid
+git clone https://github.com/enGits/engrid.git engrid
+git clone git://repo.or.cz/engrid-github.git engrid
+git clone http://repo.or.cz/r/engrid-github.git engrid</pre></li>
+<li>Go into enGrid's folder:
+<pre>cd engrid</pre></li>
+<li>Checkout the <tt>release-1.4</tt> branch:
+<pre>git checkout -b release-1.4 remotes/origin/release-1.4</pre></li>
+</ol>
+Note: If <tt>git</tt> isn't working for you, then you can download a snapshot of the release-1.4 branch: [/enGits/engrid/archive/release-1.4.zip ZIP] or [/enGits/engrid/archive/release-1.4.tar.gz TAR.GZ]
+</li>
+<li>Go into the source code folder:
+<pre>cd src</pre></li>
+<li>Set-up environment variables, for which you need to adjust and execute the following two commands accordingly to your VTK installation:
+<pre>export VTKINCDIR=/usr/local/include/vtk
+export VTKLIBDIR=/usr/local/lib</pre>
+</li>
+<li>Build the NETGEN library:
+<pre>scripts/build-nglib.sh</pre></li>
+<li>Build enGrid library and executable:
+<pre>qmake
+# Replace 4 with the number of cores your machine has
+make -j 4</pre></li>
+<li>For running enGrid:
+<pre>./start_engrid.bash</pre></li>
+<li> Optional - to install an applications icon for the programs menu:
+<ul><li>Either run from within the folder <tt>engrid</tt> this command as root:
+<pre>./setup_generic.bash</pre></li>
+<li>Or create a shortcut yourself on the desired menu, pointing to the <tt>run.bash</tt> script. An icon is provided at <tt>engrid/src/libengrid/resources/icons/G.png</tt>.</li></ul>
+</li>
+</ol>
 
 === Building enGrid on a Fedora System ===
 # '''install various packages (as root):'''
