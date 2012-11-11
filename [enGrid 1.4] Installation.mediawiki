@@ -105,7 +105,7 @@ Note: If <tt>git</tt> isn't working for you, then you can download a snapshot of
 </li>
 <li>Go into the source code folder:
 <pre>cd src</pre></li>
-<li>Set-up environment variables, for which you need to adjust and execute the following two commands accordingly to your VTK installation:
+<li>Set-up the environment variables, for which you need to adjust and execute the following two commands accordingly to your VTK installation:
 <pre>export VTKINCDIR=/usr/local/include/vtk
 export VTKLIBDIR=/usr/local/lib</pre>
 </li>
@@ -125,72 +125,124 @@ make -j 4</pre></li>
 </ol>
 
 === Building enGrid on a Fedora System ===
-# '''install various packages (as root):'''
-## <tt>yum install git</tt>
-## <tt>yum install subversion</tt>
-## <tt>yum install wget</tt>
-## <tt>yum install gcc-c++</tt>
-## <tt>yum install vtk-qt</tt>
-## <tt>yum install qt-devel</tt>
-## <tt>yum install vtk-devel</tt>
-## <tt>yum install patch</tt>
-# '''clone git repository and checkout branch ''release-1.4:'''
-## <tt>git clone git://github.com/enGits/engrid.git</tt><br># or if you are behind a restrictive firewall<br><tt>git clone <nowiki>https://github.com/enGits/engrid.git</nowiki> engrid</tt><br><tt>git clone git://repo.or.cz/engrid-github.git engrid</tt><br># or if you are behind a restrictive firewall<br><tt>git clone <nowiki>http://repo.or.cz/r/engrid-github.git</nowiki> engrid</tt><br># If neither work for you, check this page for more options: [https://github.com/enGits/engrid/tree/release-1.4 release-1.4 at GitHub]
-## <tt>cd engrid</tt>
-## <tt>git checkout -b release-1.4 remotes/origin/release-1.4</tt>
-# '''setup environment variables:'''
-## <tt>cd src</tt>
-## <tt>source scripts/setup_pathes.bash fedora64</tt><br/>(or <tt>fedora32</tt>)
-# '''build NETGEN library:'''
-## <tt>scripts/build-nglib.sh</tt>
-# ''' build enGrid library and executable:'''
-## <tt>qmake</tt>
-## <tt>make -j 4</tt> <br>(4 is the number of cores your machine has)
+<ol>
+<li>Install the various necessary packages, by running the following commands as root:
+<pre>yum install git
+yum install subversion
+yum install wget
+yum install gcc-c++
+yum install vtk-qt
+yum install qt-devel
+yum install vtk-devel
+yum install patch
+</pre></li>
+<li>As normal user (not root), clone git repository and checkout branch <tt>release-1.4</tt>:
+<ol><li>You can use any single one of the following options:
+<pre>git clone git://github.com/enGits/engrid.git engrid
+git clone https://github.com/enGits/engrid.git engrid
+git clone git://repo.or.cz/engrid-github.git engrid
+git clone http://repo.or.cz/r/engrid-github.git engrid</pre></li>
+<li>Go into enGrid's folder:
+<pre>cd engrid</pre></li>
+<li>Checkout the <tt>release-1.4</tt> branch:
+<pre>git checkout -b release-1.4 remotes/origin/release-1.4</pre></li>
+</ol>
+Note: If <tt>git</tt> isn't working for you, then you can download a snapshot of the release-1.4 branch: [/enGits/engrid/archive/release-1.4.zip ZIP] or [/enGits/engrid/archive/release-1.4.tar.gz TAR.GZ]
+</li>
+<li>Go into the source code folder:
+<pre>cd src</pre></li>
+<li>Set-up the environment variables, simply by running:
+<pre>source scripts/setup_pathes.bash</pre></li>
+<li>Build the NETGEN library:
+<pre>scripts/build-nglib.sh</pre></li>
+<li>Build enGrid library and executable:
+<pre>qmake
+# Replace 4 with the number of cores your machine has
+make -j 4</pre></li>
+<li>For running enGrid:
+<pre>./start_engrid.bash</pre></li>
+<li> Optional - to install an applications icon for the programs menu:
+<ul><li>Either run from within the folder <tt>engrid</tt> this command as root:
+<pre>./setup_generic.bash</pre></li>
+<li>Or create a shortcut yourself on the desired menu, pointing to the <tt>run.bash</tt> script. An icon is provided at <tt>engrid/src/libengrid/resources/icons/G.png</tt>.</li></ul>
+</li>
+</ol>
 
 === Building enGrid on an openSUSE 11.x or 12.x system ===
-# '''add science repository and install various packages (as root):'''
-## <tt>zypper addrepo <nowiki>http://download.opensuse.org/repositories/science/openSUSE_11.4/</nowiki> science</tt><br/>Make sure to set the correct version number for the repository (i.e. 11.2, 11.3, 11.4, 12.1 or 12.2)
-## <tt>zypper install git-core</tt>
-## <tt>zypper install patch</tt>
-## <tt>zypper install subversion</tt>
-## <tt>zypper install libqt4-devel</tt>
-## <tt>zypper install make</tt>
-## <tt>zypper install vtk-qt</tt>
-## <tt>zypper install vtk-devel</tt>
-# '''clone git repository and checkout branch ''release-1.4:'''
-## <tt>git clone git://github.com/enGits/engrid.git</tt><br># or if you are behind a restrictive firewall<br><tt>git clone <nowiki>https://github.com/enGits/engrid.git</nowiki> engrid</tt><br><tt>git clone git://repo.or.cz/engrid-github.git engrid</tt><br># or if you are behind a restrictive firewall<br><tt>git clone <nowiki>http://repo.or.cz/r/engrid-github.git</nowiki> engrid</tt><br># If neither work for you, check this page for more options: [https://github.com/enGits/engrid/tree/release-1.4 release-1.4 at GitHub]
-## <tt>cd engrid</tt>
-## <tt>git checkout -b release-1.4 remotes/origin/release-1.4</tt>
-# '''setup environment variables:'''
-## <tt>cd src</tt>
-## <tt>source scripts/setup_pathes.bash opensuse64</tt><br/>or <tt>source scripts/setup_pathes.bash opensuse32</tt> for a 32 bit system<br>Although for 12.x, use <tt>source scripts/setup_pathes.bash opensuse64-12</tt><br/>or <tt>source scripts/setup_pathes.bash opensuse32-12</tt> for a 32 bit system
-# '''build NETGEN library:'''
-## <tt>scripts/build-nglib.sh</tt>
-# ''' build enGrid library and executable:'''
-## <tt>qmake</tt>
-## <tt>make -j 4</tt> <br>(4 is the number of cores your machine has)
+<ol>
+<li>Install the various necessary packages, by running the following commands as root:
+<pre># Make sure to set the correct version number for the repository (i.e. 11.2, 11.3, 11.4, 12.1 or 12.2)
+zypper addrepo http://download.opensuse.org/repositories/science/openSUSE_11.4/ science
+zypper install git-core patch subversion libqt4-devel make vtk-qt vtk-devel
+</pre></li>
+<li>As normal user (not root), clone git repository and checkout branch <tt>release-1.4</tt>:
+<ol><li>You can use any single one of the following options:
+<pre>git clone git://github.com/enGits/engrid.git engrid
+git clone https://github.com/enGits/engrid.git engrid
+git clone git://repo.or.cz/engrid-github.git engrid
+git clone http://repo.or.cz/r/engrid-github.git engrid</pre></li>
+<li>Go into enGrid's folder:
+<pre>cd engrid</pre></li>
+<li>Checkout the <tt>release-1.4</tt> branch:
+<pre>git checkout -b release-1.4 remotes/origin/release-1.4</pre></li>
+</ol>
+Note: If <tt>git</tt> isn't working for you, then you can download a snapshot of the release-1.4 branch: [/enGits/engrid/archive/release-1.4.zip ZIP] or [/enGits/engrid/archive/release-1.4.tar.gz TAR.GZ]
+</li>
+<li>Go into the source code folder:
+<pre>cd src</pre></li>
+<li>Set-up the environment variables, simply by running:
+<pre>source scripts/setup_pathes.bash</pre></li>
+<li>Build the NETGEN library:
+<pre>scripts/build-nglib.sh</pre></li>
+<li>Build enGrid library and executable:
+<pre>qmake
+# Replace 4 with the number of cores your machine has
+make -j 4</pre></li>
+<li>For running enGrid:
+<pre>./start_engrid.bash</pre></li>
+<li> Optional - to install an applications icon for the programs menu:
+<ul><li>Either run from within the folder <tt>engrid</tt> this command as root:
+<pre>./setup_generic.bash</pre></li>
+<li>Or create a shortcut yourself on the desired menu, pointing to the <tt>run.bash</tt> script. An icon is provided at <tt>engrid/src/libengrid/resources/icons/G.png</tt>.</li></ul>
+</li>
+</ol>
 
 === Building enGrid on an Ubuntu system ===
-# '''make sure that the ''universe'' repository is enabled:'''<br/>See [https://help.ubuntu.com/community/Repositories/Ubuntu https://help.ubuntu.com/community/Repositories/Ubuntu].
-# '''install various packages:'''
-## <tt>sudo apt-get install git</tt>
-## <tt>sudo apt-get install patch</tt>
-## <tt>sudo apt-get install subversion</tt>
-## <tt>sudo apt-get install g++</tt>
-## <tt>sudo apt-get install libvtk5-qt4-dev</tt>
-## <tt>sudo apt-get install qt4-dev-tools</tt>
-# '''clone git repository and checkout branch ''release-1.4:'''
-## <tt>git clone git://github.com/enGits/engrid.git</tt><br># or if you are behind a restrictive firewall<br><tt>git clone <nowiki>https://github.com/enGits/engrid.git</nowiki> engrid</tt><br><tt>git clone git://repo.or.cz/engrid-github.git engrid</tt><br># or if you are behind a restrictive firewall<br><tt>git clone <nowiki>http://repo.or.cz/r/engrid-github.git</nowiki> engrid</tt><br># If neither work for you, check this page for more options: [https://github.com/enGits/engrid/tree/release-1.4 release-1.4 at GitHub]
-## <tt>cd engrid</tt>
-## <tt>git checkout -b release-1.4 remotes/origin/release-1.4</tt>
-# '''setup environment variables:'''
-## <tt>cd src</tt>
-## <tt>source scripts/setup_pathes.bash ubuntu-''version''</tt><br>where ''version'' should be the version number of Ubuntu you have installed, such as: <tt>10.10</tt>, <tt>11.04</tt>, <tt>11.10</tt>, <tt>12.04</tt> or <tt>12.10</tt>
-# '''build NETGEN library:'''
-## <tt>scripts/build-nglib.sh</tt>
-# ''' build enGrid library and executable:'''
-## <tt>qmake</tt>
-## <tt>make -j 4</tt> <br>(4 is the number of cores your machine has)
+<ol>
+<li>Make sure that the ''Universe'' repository is enabled: [https://help.ubuntu.com/community/Repositories/Ubuntu https://help.ubuntu.com/community/Repositories/Ubuntu]
+<li>Install the various necessary packages, by running the following commands as root:
+<pre>sudo apt-get install git patch subversion g++ libvtk5-qt4-dev qt4-dev-tools</pre></li>
+<li>As normal user (not root), clone git repository and checkout branch <tt>release-1.4</tt>:
+<ol><li>You can use any single one of the following options:
+<pre>git clone git://github.com/enGits/engrid.git engrid
+git clone https://github.com/enGits/engrid.git engrid
+git clone git://repo.or.cz/engrid-github.git engrid
+git clone http://repo.or.cz/r/engrid-github.git engrid</pre></li>
+<li>Go into enGrid's folder:
+<pre>cd engrid</pre></li>
+<li>Checkout the <tt>release-1.4</tt> branch:
+<pre>git checkout -b release-1.4 remotes/origin/release-1.4</pre></li>
+</ol>
+Note: If <tt>git</tt> isn't working for you, then you can download a snapshot of the release-1.4 branch: [/enGits/engrid/archive/release-1.4.zip ZIP] or [/enGits/engrid/archive/release-1.4.tar.gz TAR.GZ]
+</li>
+<li>Go into the source code folder:
+<pre>cd src</pre></li>
+<li>Set-up the environment variables, simply by running:
+<pre>source scripts/setup_pathes.bash</pre></li>
+<li>Build the NETGEN library:
+<pre>scripts/build-nglib.sh</pre></li>
+<li>Build enGrid library and executable:
+<pre>qmake
+# Replace 4 with the number of cores your machine has
+make -j 4</pre></li>
+<li>For running enGrid:
+<pre>./start_engrid.bash</pre></li>
+<li> Optional - to install an applications icon for the programs menu:
+<ul><li>Either run from within the folder <tt>engrid</tt> this command as root:
+<pre>./setup_generic.bash</pre></li>
+<li>Or create a shortcut yourself on the desired menu, pointing to the <tt>run.bash</tt> script. An icon is provided at <tt>engrid/src/libengrid/resources/icons/G.png</tt>.</li></ul>
+</li>
+</ol>
 
 === Building enGrid on a Windows System ===
 This topic is very extensive, therefore the detailed description on how to compile enGrid on a Windows system is provided [[[enGrid 1.4] Building on Windows|here]].
