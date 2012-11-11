@@ -44,7 +44,6 @@ When you wish to only (re)build one of the projects (a must for the <tt>enGrid I
 # Right-click on the desired project;
 # Select from the pop-up menu <tt>Project Only</tt> the type of action you wish to take.
 
-<br>
 === Build options ===
 There are two ''global'' solution options:
 # You can choose other configurations from the <tt>Solution Configuration</tt> dropdown menu, as shown in [[[enGrid 1.4] Building on Windows with MSVC2008#wiki-Figure-2|Figure 2]].
