@@ -44,9 +44,11 @@ When you wish to only (re)build one of the projects (a must for the <tt>enGrid I
 # Right-click on the desired project;
 # Select from the pop-up menu <tt>Project Only</tt> the type of action you wish to take.
 
-There are two global solution options:
-* You can choose other configurations from the <tt>Solution Configuration</tt> dropdown menu, as shown in [[[enGrid 1.4] Building on Windows with MSVC2008#wiki-Figure-2|Figure 2]].
-* You can choose other platforms from the <tt>Solution Platform</tt> dropdown menu, as shown in [[[enGrid 1.4] Building on Windows with MSVC2008#wiki-Figure-3|Figure 3]].
+<br>
+=== Build options ===
+There are two ''global'' solution options:
+# You can choose other configurations from the <tt>Solution Configuration</tt> dropdown menu, as shown in [[[enGrid 1.4] Building on Windows with MSVC2008#wiki-Figure-2|Figure 2]].
+# You can choose other platforms from the <tt>Solution Platform</tt> dropdown menu, as shown in [[[enGrid 1.4] Building on Windows with MSVC2008#wiki-Figure-3|Figure 3]].
 
 On the configurations you'll find two major categories:
 * Dynamic libraries: <tt>Release</tt> and <tt>Debug</tt>, which are the default configurations, where <tt>Release</tt> is the one released to the public.
