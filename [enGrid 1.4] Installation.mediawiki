@@ -66,10 +66,10 @@ The <tt>build.bash</tt> scripts can also be used for the following Linux Distrib
 
 == Recommended Method for Windows ==
 Download and install the desired architecture version:
-* ''enGrid 1.4.0 setup for Windows 32bit'' (stable release not available yet)
-* ''enGrid 1.4.0 setup for Windows 64bit'' (stable release not available yet)
+* [/downloads/enGits/engrid/enGrid_1.4.0_setup_win32_MSVC2008.exe enGrid 1.4.0 setup for Windows 32bit]
+* [/downloads/enGits/engrid/enGrid_1.4.0_setup_win64_MSVC2008.exe enGrid 1.4.0 setup for Windows 64bit]
 
-Alpha and Beta versions can be found [/wyldckat/engrid/downloads here].
+'''Alpha''' and '''Beta''' versions can be found '''[/wyldckat/engrid/downloads here]'''.
 
 Other custom builds are described [[Custom Builds#wiki-Custom_Builds_Windows|here]].
 
