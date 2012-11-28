@@ -41,6 +41,7 @@ This manual is very much a work in progress and does not claim to be finished, c
 
 # Release Notes
 * [[Release Notes 1.3]]
+* [[Release Notes 1.4]]
 
 # Development Notes
 * [[Development]] - main page for the various development notes.
