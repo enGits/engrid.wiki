@@ -1,6 +1,5 @@
-
 With the ongoing development of enGrid, the installation instructions change with each new release:
-* [[[enGrid 1.4] Installation]] - this is the latest beta release
-* [[[enGrid 1.3] Installation]] - this is the latest stable release
+* [[[enGrid 1.4] Installation]] - this is the latest stable release
+* [[[enGrid 1.3] Installation]] - this is the previous stable release
 
 (Note: more instructions will soon come!)
