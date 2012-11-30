@@ -12,5 +12,67 @@ This tutorial should be considered as a starting point and as an invitation to t
 <center><table>
 <tr><td><a href="images/Tutorial_HeatExchanger/Blender_01.png">[[images/Tutorial_HeatExchanger/Blender_01.png|width=400px]]
 </a></tr></td>
-<tr><td>Figure 1: Geometry inside Blender</tr></td>
+<tr><td>Geometry inside Blender</tr></td>
 </table></center>
+
+<center><table>
+<tr><td><a href="images/Tutorial_HeatExchanger/engrid_01.png">[[images/Tutorial_HeatExchanger/engrid_01.png|width=400px]]
+</a></tr></td>
+<tr><td>Geometry inside Blender</tr></td>
+</table></center>
+
+<center><table>
+<tr><td><a href="images/Tutorial_HeatExchanger/engrid_02.png">[[images/Tutorial_HeatExchanger/engrid_02.png|width=400px]]
+</a></tr></td>
+<tr><td>Geometry inside Blender</tr></td>
+</table></center>
+
+<center><table>
+<tr><td><a href="images/Tutorial_HeatExchanger/engrid_03.png">[[images/Tutorial_HeatExchanger/engrid_03.png|width=400px]]
+</a></tr></td>
+<tr><td>Geometry inside Blender</tr></td>
+</table></center>
+
+<center><table>
+<tr><td><a href="images/Tutorial_HeatExchanger/engrid_04.png">[[images/Tutorial_HeatExchanger/engrid_04.png|width=400px]]
+</a></tr></td>
+<tr><td>Geometry inside Blender</tr></td>
+</table></center>
+
+<center><table>
+<tr><td><a href="images/Tutorial_HeatExchanger/engrid_05.png">[[images/Tutorial_HeatExchanger/engrid_05.png|width=400px]]
+</a></tr></td>
+<tr><td>Geometry inside Blender</tr></td>
+</table></center>
+
+<center><table>
+<tr><td><a href="images/Tutorial_HeatExchanger/engrid_06.png">[[images/Tutorial_HeatExchanger/engrid_06.png|width=400px]]
+</a></tr></td>
+<tr><td>Geometry inside Blender</tr></td>
+</table></center>
+
+<center><table>
+<tr><td><a href="images/Tutorial_HeatExchanger/engrid_07.png">[[images/Tutorial_HeatExchanger/engrid_07.png|width=400px]]
+</a></tr></td>
+<tr><td>Geometry inside Blender</tr></td>
+</table></center>
+
+<center><table>
+<tr><td><a href="images/Tutorial_HeatExchanger/engrid_08.png">[[images/Tutorial_HeatExchanger/engrid_08.png|width=400px]]
+</a></tr></td>
+<tr><td>Geometry inside Blender</tr></td>
+</table></center>
+
+<center><table>
+<tr><td><a href="images/Tutorial_HeatExchanger/engrid_09.png">[[images/Tutorial_HeatExchanger/engrid_09.png|width=400px]]
+</a></tr></td>
+<tr><td>Geometry inside Blender</tr></td>
+</table></center>
+
+<center><table>
+<tr><td><a href="images/Tutorial_HeatExchanger/engrid_10.png">[[images/Tutorial_HeatExchanger/engrid_10.png|width=400px]]
+</a></tr></td>
+<tr><td>Geometry inside Blender</tr></td>
+</table></center>
+
+
