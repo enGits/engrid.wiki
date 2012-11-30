@@ -7,6 +7,12 @@ This tutorial should be considered as a starting point and as an invitation to t
 </b>
 </font>
 
+The complete case with all meshing steps and the OPENFOAM® case set-up can be found here:
+
+<a href="https://github.com/enGits/enGrid_SteadyChtExample">
+https://github.com/enGits/enGrid_SteadyChtExample
+</a>
+
 ## Geometry modelling with Blender
 
 <center><table>
@@ -74,4 +80,3 @@ This tutorial should be considered as a starting point and as an invitation to t
 </a></tr></td>
 <tr><td>Volume definition for extruded patches</tr></td>
 </table></center>
-
