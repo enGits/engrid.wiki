@@ -3,3 +3,8 @@ This tutorial describes how to use enGrid in order to create a mesh with regions
 
 ## Geometry modelling with Blender
 
+<center><table>
+<tr><td>[[images/Tutorial_HeatExchanger/Blender_01.png|width=400px]]</tr></td>
+<tr><td>Figure 1: Geometry inside Blender</tr></td>
+</table></center>
+
