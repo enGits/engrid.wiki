@@ -69,6 +69,10 @@ In order to make things a bit simpler, enGrid is now available via [https://laun
 <pre>sudo add-apt-repository ppa:cae-team/ppa
 sudo apt-get update
 sudo apt-get install engrid</pre>
+Supported Ubuntu versions:
+* 11.10 Oneiric Ocelot
+* 12.04 Precise Pangolin
+* 12.10 Quantal Quetzal
 
 You can also install the tutorials:
 <pre>sudo apt-get install engrid-doc</pre>
