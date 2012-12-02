@@ -55,6 +55,7 @@ Now, from inside the main enGrid source code folder ('''please use a clean clone
 == Known enGrid PPAs ==
 This is a list of the currently know PPAs that provide enGrid:
 * [https://launchpad.net/~wyldckat/+archive/engrid-ppa]
+* [https://launchpad.net/~cae-team]
 
 = Notes =
 * Detection of VTK location is bias on Ubuntu version. See file <tt>debian/rules</tt> to see what I mean.
