@@ -64,6 +64,20 @@ The <tt>build.bash</tt> scripts can also be used for the following Linux Distrib
 ## Update the package manager: <pre>sudo yum -y update</pre>
 ## Run the installation script as usual for Fedora: <pre>source build.bash fedora</pre>
 
+=== Ubuntu via CAE Team's PPA ===
+In order to make things a bit simpler, enGrid is now available via [https://launchpad.net/~cae-team CAE Team's PPA] at Launchpad. To install enGrid, you can simply run (one command at a time):
+<pre>sudo add-apt-repository ppa:cae-team/ppa
+sudo apt-get update
+sudo apt-get install engrid</pre>
+
+You can also install the tutorials:
+<pre>sudo apt-get install engrid-doc</pre>
+The tutorials will then be available in the folder <tt>/usr/share/doc/engrid-doc/tutorials</tt>.
+
+And you can also install the scripts for Blender (caution: it will also install Blender):
+<pre>sudo apt-get install engrid-blenderscripts</pre>
+The scripts will then be available at <tt>/usr/share/blender/scripts/engrid/</tt>. You will need to check the script installation instructions for the installed Blender version. For example, on Blender 2.6 you can install the scripts as add-ons, as described here: [http://wiki.blender.org/index.php/Doc:2.6/Manual/Extensions/Python/Add-Ons Installing Add-Ons in Blender]
+
 == Recommended Method for Windows ==
 Download and install the desired architecture version:
 * [/downloads/enGits/engrid/enGrid_1.4.0_setup_win32_MSVC2008.exe enGrid 1.4.0 setup for Windows 32bit] ('''md5sum''': <tt>7d0ce218fbea80ad67c339fc3ac71922</tt>)
