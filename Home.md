@@ -32,6 +32,7 @@ This manual is very much a work in progress and does not claim to be finished, c
 * [[Installation]]
 * [[Tutorials]]
 * [[Element Types]]
+* [[Tips & Tricks]]
 * [Getting Help and Support](http://engits.eu/en/support)
 
 # How to Help
