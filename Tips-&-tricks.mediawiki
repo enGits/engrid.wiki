@@ -1,0 +1,6 @@
+On this page we would like to collect various tips and tricks about enGrid. Contributions from users are explicitly encouraged! If you have solved an annoying problem, it would be great if you could take a few minutes and write it down here.
+
+__FORCE_TOC__
+
+= Reset Configuration Settings =
+A new version of enGrid often requires different settings than the previous version. The default behaviour is that 
