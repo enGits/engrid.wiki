@@ -1,9 +1,9 @@
 __FORCETOC__
 
-= Introduction =
+== Introduction ==
 On this page we would like to collect various tips and tricks about enGrid. Contributions from users are explicitly encouraged! If you have solved an annoying problem, it would be great if you could take a few minutes and write it down here.
 
-= Reset Configuration Settings =
+== Reset Configuration Settings ==
 A new version of enGrid often requires different settings than the previous version. The default behaviour is that the existing settings are kept if a new version is installed. Not only might this lead to unexpected results, it also clutters your settings window with obsolete configuration options.
 
 On a Linux system the settings are stored in the following file ".config/enGits/enGrid.conf" relative to the user's home directory. If this file is deleted or moved, enGrid will create a new file with the default values of the installed version.
