@@ -13,8 +13,8 @@ A new version of enGrid often requires different settings than the previous vers
 
 On a Linux system the settings are stored in the following file ".config/enGits/enGrid.conf" relative to the user's home directory. If this file is deleted or moved, enGrid will create a new file with the default values of the installed version.
 
+<i>It would be great, if someone could shed some light on how to achieve the same thing on Windows or MacOS.</i>
+
 == Workarounds for Bugs and Other Misbehaviour ==
 === Illegal state observed in swapimprove ... ===
 Sometimes a window might pop-up which reports an error inside the Netgen library. The reason for this happening is not entirely clear; it could be a bug in Netgen or a somewhat defect surface mesh. In many cases, however, it helps to let the surface mesher run for a few more iterations and then try again to create the volume grid.
-
-<i>It would be great, if someone could shed some light on how to achieve the same thing on Windows or MacOS.</i>
