@@ -25,6 +25,8 @@ Currently enGrid has interfaces to [Blender](http://www.blender.org), Gmsh, and 
 
 Since the 1.2 release, enGrid provides native export to [OpenFOAM®](http://www.openfoam.com); this includes export capabilities for complete OpenFOAM cases (including boundary conditions), as well as experimental support for polyhedral cells.
 
+Since the 1.4 release, enGrid provides native export to SU2(http://su2.stanford.edu).
+
 enGrid is released under the GPL and we hope that it is a useful addition to the open-source CFD community.
 This manual is very much a work in progress and does not claim to be finished, comprehensive, complete, or anything else. We hope that, even in this early stage, it offers some help while using enGrid!
 
