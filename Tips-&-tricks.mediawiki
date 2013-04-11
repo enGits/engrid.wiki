@@ -2,7 +2,9 @@ __FORCETOC__
 
 == Introduction ==
 
-On this page we would like to collect various tips and tricks about enGrid. Contributions from users are explicitly encouraged! If you have solved an annoying problem, it would be great if you could take a few minutes and write it down here.
+On this page we would like to collect various tips and tricks about enGrid.
+
+<b>Contributions from users are explicitly encouraged! If you have solved an annoying problem, it would be great if you could take a few minutes and write it down here.</b>
 
 == Installation Related ==
 === Reset Configuration Settings ===
