@@ -20,5 +20,5 @@ On a Linux system the settings are stored in the following file ".config/enGits/
 Sometimes a window might pop-up which reports an error inside the Netgen library. The reason for this happening is not entirely clear; it could be a bug in Netgen or a somewhat defect surface mesh. In many cases, however, it helps to let the surface mesher run for a few more iterations and then try again to create the volume grid.
 
 === Bug in guidivideboundarylayer.cpp:125 ===
-<<image here>>
-If you get this window while trying to divide the boundary layer, you might have to create create/improve volume mesh before.
+If you get the following message while trying to divide the boundary layer, you might have to call create/improve volume mesh before.
+[[images/guidivideboundarylayer_bug01.png]]
