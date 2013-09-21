@@ -1,5 +1,3 @@
 List of tutorials for enGrid 1.4: 
 
-''none so far...''
-
 * [[Simple Heat Exchanger]]
