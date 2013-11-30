@@ -67,6 +67,7 @@ This is a list of the currently know PPAs that provide enGrid:
 * Reference link: [http://www.debian.org/doc/manuals/maint-guide/build.en.html Debian Manual - Chapter 6. Building the package]
 * PPA 101: [https://help.launchpad.net/PPA101/20070913 PPA101/20070913]
 ** Has notes about the steps necessary for creating said PPA.
+* It's possible to depend on other PPAs for packages. Check: https://help.launchpad.net/Packaging/PPA/BuildingASourcePackage#Depending_on_other_PPAs
 
 = TODO =
 # Check where to place Blender scripts, depending on version as well.<br> Note: It's hard to define. Going to be somewhat lazy and place them at <tt>/usr/share/blender/scripts/engrid</tt>.
