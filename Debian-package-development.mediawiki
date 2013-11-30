@@ -4,7 +4,7 @@ __FORCETOC__
 = Dependencies =
 Needs certain packages to be installed:
 <pre>
-sudo apt-get install debhelper cdbs libqt4-dev libqt4-opengl-dev libvtk5-dev libvtk5-qt4-dev libnglib-dev
+sudo apt-get install debhelper cdbs libqt4-dev libqt4-opengl-dev libvtk5-dev libvtk5-qt4-dev libnglib-dev libnetcdf-dev libcgns-dev
 </pre>
 
 = Build Debian Package =
@@ -22,7 +22,7 @@ Modifications necessary for doing this with:
 * enGrid 1.3 are in this remote branch: [/wyldckat/engrid/tree/sandbox-1.3 sandbox-1.3 at wyldckat's fork]
 ** Caution: this branch is very experimental. It also requires that the command above should be executed after you've successfully manually built enGrid, so that the environment is already prepared for building.
 
-== Configuring Debian Files ===
+== Configuring Debian Files ==
 As for figuring out how to configure files, details aren't available on this page yet. The simplest is to use the following command to see what changes have been made over time:
 <pre>
 gitk debian
@@ -69,4 +69,3 @@ This is a list of the currently know PPAs that provide enGrid:
 
 = TODO =
 # Check where to place Blender scripts, depending on version as well.<br> Note: It's hard to define. Going to be somewhat lazy and place them at <tt>/usr/share/blender/scripts/engrid</tt>.
-# Still need to adapt <code>windows-1.4</code> ''debian'' modifications to branches: <code>windows</code>.
