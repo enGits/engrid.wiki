@@ -1,8 +1,5 @@
 <br />
 
-= Debian packages =
-Documentation is being kept here: [[Debian package development]]
-
 = Upgrading compatibility for OpenFOAM 1.7 and above =
 This is related to the [/enGits/engrid/issues/18 issue #18], so when this is solved, report it there.
 
