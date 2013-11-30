@@ -57,6 +57,7 @@ This manual is very much a work in progress and does not claim to be finished, c
 
 # Development Notes
 * [[Development]] - main page for the various development notes.
+* [[Debian package development]] - documentation on how to generate Debian packages.
 
 # Disclaimers 
 * OpenFOAM® is a registered trade mark of the [OpenFOAM Foundation](http://www.openfoam.org).
