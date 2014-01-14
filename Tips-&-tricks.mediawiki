@@ -22,3 +22,12 @@ Sometimes a window might pop-up which reports an error inside the Netgen library
 === Bug in guidivideboundarylayer.cpp:125 ===
 If you get the following message while trying to divide the boundary layer, you might have to call create/improve volume mesh before.
 [[images/guidivideboundarylayer_bug01.png]]
+
+=== Not possible to project point, when creating prismatic boundary layer ===
+'''Diagnostic''':
+# The error message box stating that a bug exists in <tt>surfaceprojection.cpp</tt>, line 242.
+# The error message <tt>No projection found for point, id_node= 12345 , xp= nan nan nan</tt> (12345 is just an example) is shown on the console/command line with the error output.
+
+'''Reason''': This can occur when a patch with prismatic layer is co-planar or oblique to another patch that does not have the prismatic layer. The result is that the points between the two patches will attempt to project onto the patch that does not have a prismatic layer, leading to a failed projection, since it's ''beyond sight''.
+
+'''Solution''': Assign a prismatic layer to the other patch as well.
