@@ -65,4 +65,4 @@ This manual is very much a work in progress and does not claim to be finished, c
 * Gmsh has been created by Christophe Geuzaine and Jean-François Remacle
 
 # Old wiki
-The old wiki is still accessible [here](http://engits.eu/wiki/index.php/Main_Page). Backups of that wiki are available at the [[Old Wiki backups]] page. The main reason for the transition is the increasing number of abuse attempts on the original wiki page; lately (July 2012) we have about 5-10 spam user registrations per day.
+Backups of the old wiki are available at the [[Old Wiki backups]] page. The main reason for the transition is the increasing number of abuse attempts on the original wiki page; lately (July 2012) we have about 5-10 spam user registrations per day.
