@@ -24,10 +24,10 @@ Therefore, only the inquisitive minds will try and figure out how this can work 
 ### Visit the key <code>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\VCExpress</code> and also export the file to <code>backup_msvc2008exp.reg</code>, this time to keep a backup.
 ### Edit the files <code>sdk_data_clsid.reg</code> and <code>sdk_data_vc.reg</code>, to replace all occurrences of <code>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Visual Studio</code> to <code>HKEY_CURRENT_USER\Software\Microsoft\VCExpress</code>. Save the files.
 ## On Windows 64bit:
-### Visit the key <code>HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\Visual Studio\9.0\CLSID</code> and export it to <code>sdk_data_clsid.reg</code>.
-### Visit the key <code>HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\Visual Studio\9.0\VC</code> and export it to <code>sdk_data_vc.reg</code>.
+### Visit the key <code>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Visual Studio\9.0\CLSID</code> and export it to <code>sdk_data_clsid.reg</code>.
+### Visit the key <code>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Visual Studio\9.0\VC</code> and export it to <code>sdk_data_vc.reg</code>.
 ### Visit the key <code>HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\VCExpress</code> and also export the file <code>backup_msvc2008exp.reg</code>, this time to keep a backup.
-### Edit the files <code>sdk_data_clsid.reg</code> and <code>sdk_data_vc.reg</code>, to replace all occurrences of <code>HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\Visual Studio</code> to <code>HKEY_CURRENT_USER\SOFTWARE\Wow6432Node\Microsoft\VCExpress</code>. Save the files.
+### Edit the files <code>sdk_data_clsid.reg</code> and <code>sdk_data_vc.reg</code>, to replace all occurrences of <code>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Visual Studio</code> to <code>HKEY_CURRENT_USER\SOFTWARE\Wow6432Node\Microsoft\VCExpress</code>. Save the files.
 # Import the files <code>sdk_data_clsid.reg</code> and <code>sdk_data_vc.reg</code>, either from <tt>Regedit</tt> or by double-clicking on the modified files.
 # Fix the broken <tt>config</tt> files:
 ## On Windows 32bit:
