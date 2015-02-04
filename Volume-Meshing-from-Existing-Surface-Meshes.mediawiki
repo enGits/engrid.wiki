@@ -53,7 +53,7 @@ Due to the upcoming support for multiple volumes, you also need to define a volu
 To do this, select:
 :<tt>Simulation » Edit boundary conditions</tt>
 # Add a new volume by entering a name like <tt>vol</tt> in the <tt>new volume</tt> field and clicking on <tt>add</tt>.
-# In the new column <tt>vol</tt>, set all cells to <tt>green</tt> by double-clicking on them and selecting <tt>green</tt> from the drop-down box.
+# In the new column <tt>vol</tt>, set all cells to <tt>green</tt> by double-clicking on them and selecting <tt>green</tt> from the drop-down box. In newer versions, <tt>green</tt> may be replaced by <tt>A &lt;&lt;</tt>
 
 <br>
 = Create Volume Mesh =
