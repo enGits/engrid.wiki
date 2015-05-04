@@ -45,7 +45,7 @@ After installation enGrid can be started by:
 
 In Windows, installers have been prepared and can be downloaded from here: [http://sourceforge.net/projects/engrid/files/engrid/1.2/ enGrid 1.2 folder at sourceforge.net]
 
-To establish an interface between Blender and enGrid an [http://engrid.git.sourceforge.net/git/gitweb.cgi?p=engrid/engrid;a=blob_plain;f=src/blender_scripts/engrid_export.py;hb=23cd6c2e2c6ab8641332fd48b94af492c97ae63e export script] is provided by enGits. In Linux, copy it into your <code>~/.blender/scripts</code> directory. In Windows, the tilde <tt>~</tt> is interpreted to be Blender's folder.
+To establish an interface between Blender and enGrid an [http://engrid.git.sourceforge.net/git/gitweb.cgi?p=engrid/engrid;a=blob_plain;f=src/blender_scripts/engrid_export.py;hb=23cd6c2e2c6ab8641332fd48b94af492c97ae63e export script] is provided by enGits. In Linux, copy it into your <code>~/.blender/scripts</code> directory. In Windows, the tilde <tt>~</tt> is interpreted to be Blender's folder. On Mac OS X, put the import and export script inside the <code>~/Contents/Resources/2.74/scripts/addons</code> folder. After that go to <tt>File/User Preferences</tt> in blender, search for the scripta and activate them.
 
 <br>
 
