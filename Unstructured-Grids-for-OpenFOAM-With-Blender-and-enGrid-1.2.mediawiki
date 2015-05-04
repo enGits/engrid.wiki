@@ -20,7 +20,7 @@ This guide gives an introduction to a new open-source grid generation toolchain 
 
 <br>
 = Unstructured Meshing with Blender and enGrid =
-For the generation of unstructered meshes two open source software tools are suggested. The first of these two, [http://www.blender.org Blender], is actually a tool for movie animation but contains a powerful mesh manipulation engine. We use it for modelling the geometry of our mesh. The version used for this tutorial is <tt>2.49b</tt>, also known as <tt>249.2</tt>.
+For the generation of unstructered meshes two open source software tools are suggested. The first of these two, [http://www.blender.org Blender], is actually a tool for movie animation but contains a powerful mesh manipulation engine. We use it for modelling the geometry of our mesh. The version used for this tutorial is <tt>2.49b</tt>, also known as <tt>249.2</tt>. It is also tested with <<tt>2.74</tt>.
 
 The model is then imported into [http://www.engits.eu enGrid] which is used for refining the surface mesh of the model, extruding a prism layer around it to ensure an adequate resolution and minimum skew of the boundary layer cells and for volume meshing with tetrahedral cells. Blender can be obtained in the following ways:
 <ul><li>In Ubuntu/Debian can be installed with the following terminal command:
