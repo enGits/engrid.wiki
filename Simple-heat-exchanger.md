@@ -22,61 +22,61 @@ https://github.com/enGits/enGrid_SteadyChtExample
 </table></center>
 
 <center><table>
-<tr><td><a href="images/Tutorial_HeatExchanger/engrid_01.png">[[images/Tutorial_HeatExchanger/engrid_01.png|width=400px]]
+<tr><td><a href="images/Tutorial_HeatExchanger/enGrid_01.png">[[images/Tutorial_HeatExchanger/enGrid_01.png|width=400px]]
 </a></tr></td>
 <tr><td>Geometry after import of *.begc file</tr></td>
 </table></center>
 
 <center><table>
-<tr><td><a href="images/Tutorial_HeatExchanger/engrid_02.png">[[images/Tutorial_HeatExchanger/engrid_02.png|width=400px]]
+<tr><td><a href="images/Tutorial_HeatExchanger/enGrid_02.png">[[images/Tutorial_HeatExchanger/enGrid_02.png|width=400px]]
 </a></tr></td>
 <tr><td>Output of mesh consistency check</tr></td>
 </table></center>
 
 <center><table>
-<tr><td><a href="images/Tutorial_HeatExchanger/engrid_03.png">[[images/Tutorial_HeatExchanger/engrid_03.png|width=400px]]
+<tr><td><a href="images/Tutorial_HeatExchanger/enGrid_03.png">[[images/Tutorial_HeatExchanger/enGrid_03.png|width=400px]]
 </a></tr></td>
 <tr><td>Definition of volumes</tr></td>
 </table></center>
 
 <center><table>
-<tr><td><a href="images/Tutorial_HeatExchanger/engrid_04.png">[[images/Tutorial_HeatExchanger/engrid_04.png|width=400px]]
+<tr><td><a href="images/Tutorial_HeatExchanger/enGrid_04.png">[[images/Tutorial_HeatExchanger/enGrid_04.png|width=400px]]
 </a></tr></td>
 <tr><td>Mesh size specifications</tr></td>
 </table></center>
 
 <center><table>
-<tr><td><a href="images/Tutorial_HeatExchanger/engrid_05.png">[[images/Tutorial_HeatExchanger/engrid_05.png|width=400px]]
+<tr><td><a href="images/Tutorial_HeatExchanger/enGrid_05.png">[[images/Tutorial_HeatExchanger/enGrid_05.png|width=400px]]
 </a></tr></td>
 <tr><td>Completed surface mesh for all surfaces</tr></td>
 </table></center>
 
 <center><table>
-<tr><td><a href="images/Tutorial_HeatExchanger/engrid_06.png">[[images/Tutorial_HeatExchanger/engrid_06.png|width=400px]]
+<tr><td><a href="images/Tutorial_HeatExchanger/enGrid_06.png">[[images/Tutorial_HeatExchanger/enGrid_06.png|width=400px]]
 </a></tr></td>
 <tr><td>Volume mesh of solid region</tr></td>
 </table></center>
 
 <center><table>
-<tr><td><a href="images/Tutorial_HeatExchanger/engrid_07.png">[[images/Tutorial_HeatExchanger/engrid_07.png|width=400px]]
+<tr><td><a href="images/Tutorial_HeatExchanger/enGrid_07.png">[[images/Tutorial_HeatExchanger/enGrid_07.png|width=400px]]
 </a></tr></td>
 <tr><td>Volume mesh of cold water region</tr></td>
 </table></center>
 
 <center><table>
-<tr><td><a href="images/Tutorial_HeatExchanger/engrid_08.png">[[images/Tutorial_HeatExchanger/engrid_08.png|width=400px]]
+<tr><td><a href="images/Tutorial_HeatExchanger/enGrid_08.png">[[images/Tutorial_HeatExchanger/enGrid_08.png|width=400px]]
 </a></tr></td>
 <tr><td>Volume mesh of hot water region</tr></td>
 </table></center>
 
 <center><table>
-<tr><td><a href="images/Tutorial_HeatExchanger/engrid_09.png">[[images/Tutorial_HeatExchanger/engrid_09.png|width=400px]]
+<tr><td><a href="images/Tutorial_HeatExchanger/enGrid_09.png">[[images/Tutorial_HeatExchanger/enGrid_09.png|width=400px]]
 </a></tr></td>
 <tr><td>Inlet and outlet extrusion</tr></td>
 </table></center>
 
 <center><table>
-<tr><td><a href="images/Tutorial_HeatExchanger/engrid_10.png">[[images/Tutorial_HeatExchanger/engrid_10.png|width=400px]]
+<tr><td><a href="images/Tutorial_HeatExchanger/enGrid_10.png">[[images/Tutorial_HeatExchanger/enGrid_10.png|width=400px]]
 </a></tr></td>
 <tr><td>Volume definition for extruded patches</tr></td>
 </table></center>
