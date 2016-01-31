@@ -326,14 +326,91 @@ Note: The left side has been extruded using an increasing cell height (''increas
 </center>
 
 = Export To OpenFOAM =
+
+Before exporting to OpenFOAM, the boundary conditions of the new extrusion sections (id ''12'' and ''13'') have to be set. Afterwards, the boundary condition types of all elements have to be specified too.
+
+First, Repeat steps in [[Defining Boundary Conditions]] and split the front face of the left extrusion to id ''14'' and the face of the right extrusion to id ''15''.
+
+Go to: <tt>Simulation » Edit boundary conditions</tt> and edit the boundary conditions as shown in [[Complete Mesh for a damper in a duct (starting from an STL geometry)#wiki-Figure-18|Figure 18]] and [[Complete Mesh for a damper in a duct (starting from an STL geometry)#wiki-Figure-19|Figure 19]]: 
+
+* Rename BC12 to BC14 and introduce the BC-types
+
+<center>
+{|
+|| <a id="Figure-18" href="images/Damper_bc_types.png">
+[[images/Damper_bc_types.png|width=500px]]</a> 
+|-
+|| Figure 18: Introducing BC-types
+|}
+</center>
+
+* Map the 'BC-type' names introduced in the 'Boundary condition' tab to the patch type names of OpenFOAM by using the drop down menu in the 'Boundary types' tab. In this case, the same names were used. (symmetry -> symmetry, wall -> wall, ...) 
+
+<center>
+{|
+|| <a id="Figure-19" href="images/Damper_map_bc_types.png">
+[[images/Damper_map_bc_types.png|width=500px]]</a> 
+|-
+|| Figure 19: Map BC-types to OpenFOAM patch types
+|}
+</center>
+
+'''Note''': Solver options could now be introduced using the Solver tab.
+
 Finally, after finishing the mesh, enGrid allows to export it to OpenFOAM. This can be done by selecting
 :<tt>Export » OpenFOAM » OpenFOAM (grid only).</tt>
 if you want to export the grid or
 :<tt>Export » OpenFOAM » OpenFOAM (grid+solver parameters)</tt>
 if the solver parameters should be exported, too.
 
-...
+== ParaFoam ==
 
-...
+ParaFoam can be used to post process OpenFOAM results and to explore the generated mesh. Using a terminal, place yourself in the folder where the grid and solver were exported. The tree structure should look like this:
 
-...
+ $ tree .
+ .
+ ├── 0
+ │   ├── epsilon
+ │   ├── k
+ │   ├── omega
+ │   ├── p
+ │   └── U
+ ├── constant
+ │   ├── polyMesh
+ │   │   ├── boundary
+ │   │   ├── faces
+ │   │   ├── neighbour
+ │   │   ├── owner
+ │   │   └── points
+ │   ├── RASProperties
+ │   └── transportProperties
+ └── system
+     ├── controlDict
+     ├── fvSchemes
+     └── fvSolution
+
+Then run ParaFOAM:
+
+ $ paraFoam
+
+'''Note''': If you get the following error:
+
+ --> FOAM FATAL ERROR: 
+ Symmetry plane 'symmetry_plane' is not planar.
+
+Please rename the symmetryPlane type to symmetry in all the files. The following command will do the job:
+
+ $ find . -type f -exec sed -i 's/symmetryPlane/symmetry/g' {} +
+
+You can check by using:
+
+ $ find . -type f -exec cat {} \; | grep symmetryPlane
+
+<center>
+{|
+|| <a id="Figure-20" href="images/Damper_explore_mesh_parafoam.png">
+[[images/Damper_explore_mesh_parafoam.png|width=500px]]</a> 
+|-
+|| Figure 20: Explore mesh with ParaFOAM
+|}
+</center>
