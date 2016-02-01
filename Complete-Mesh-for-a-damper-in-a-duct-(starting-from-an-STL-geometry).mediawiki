@@ -19,7 +19,7 @@ the view. This mouse interaction is the default mouse interaction provided by VT
 <center>
 {|
 || <a id="Figure-1" href="images/tutorial_01_01.png">
-[[images/tutorial_01_01.png|width=500px]]</a> 
+[[images/tutorial_01_01.png|width=500px]]</a>
 |-
 || Figure 1: After importing the surface mesh
 |}
@@ -45,7 +45,7 @@ Unfortunately all faces belong to the same boundary condition and thus it is not
 <center>
 {|
 || <a id="Figure-2" href="images/tutorial_01_02.png">
-[[images/tutorial_01_02.png|width=500px]]</a> 
+[[images/tutorial_01_02.png|width=500px]]</a>
 |-
 || Figure 2: Picking a boundary face
 |}
@@ -59,7 +59,7 @@ A dialogue will pop up offering to select a ''feature angle'', a new ''boundary 
 <center>
 {|
 || <a id="Figure-3" href="images/tutorial_01_03.png">
-[[images/tutorial_01_03.png|width=500px]]</a> 
+[[images/tutorial_01_03.png|width=500px]]</a>
 |-
 || Figure 3: Hiding the front
 |}
@@ -88,7 +88,7 @@ A window opens allowing to rename the boundary conditions. Replace the default n
 <center>
 {|
 || <a id="Figure-4" href="images/tutorial_01_04.png">
-[[images/tutorial_01_04.png|width=500px]]</a> 
+[[images/tutorial_01_04.png|width=500px]]</a>
 |-
 || Figure 4: Renaming the boundary conditions
 |}
@@ -108,7 +108,7 @@ select to mesh all surfaces on the boundary codes tab and set the other values a
 <center>
 {|
 || <a id="Figure-5" href="images/tutorial_01_06.png">
-[[images/tutorial_01_06.png|width=500px]]</a> 
+[[images/tutorial_01_06.png|width=500px]]</a>
 |-
 || Figure 5: Create Surface Mesh - You can copy from the code below:
 <pre>
@@ -130,7 +130,7 @@ and adjust the options as given in [[Complete Mesh for a damper in a duct (start
 <center>
 {|
 || <a id="Figure-6" href="images/tutorial_01_07.png">
-[[images/tutorial_01_07.png]]</a> 
+[[images/tutorial_01_07.png]]</a>
 |-
 || Figure 6: Surface Mesher
 |}
@@ -143,7 +143,7 @@ Start the surface meshing process several times (<tt>Mesh » create/improve surf
 <center>
 {|
 || <a id="Figure-7" href="images/tutorial_01_08.png">
-[[images/tutorial_01_08.png|width=500px]]</a> 
+[[images/tutorial_01_08.png|width=500px]]</a>
 |-
 || Figure 7: Improved Surface Mesh
 |}
@@ -168,7 +168,7 @@ damper_bottom <AND> damper_back = 0.01;
 <center>
 {|
 || <a id="Figure-8" href="images/tutorial_01_09.png.PNG">
-[[images/tutorial_01_09.png.PNG|width=500px]]</a> 
+[[images/tutorial_01_09.png.PNG|width=500px]]</a>
 |-
 || Figure 8: Settings To Improve Damper Edges
 |}
@@ -190,7 +190,7 @@ Deselect displaying the duct's walls by pressing the ''V''-key and the duct's bo
 <center>
 {|
 || <a id="Figure-9" href="images/tutorial_01_10.png">
-[[images/tutorial_01_10.png|width=500px]]</a> 
+[[images/tutorial_01_10.png|width=500px]]</a>
 |-
 || Figure 9: Improved Meshing of the Damper Edges
 |}
@@ -204,7 +204,7 @@ switch to the ''sources'' tab and select ''add cone''. Then click on the ''edit'
 <center>
 {|
 || <a id="Figure-10" href="images/tutorial_01_11.png">
-[[images/tutorial_01_11.png]]</a> 
+[[images/tutorial_01_11.png]]</a>
 |-
 || Figure 10: Adding a Cone
 |}
@@ -217,7 +217,7 @@ to start the meshing process. You need to start the meshing process a second tim
 <center>
 {|
 || <a id="Figure-11" href="images/Damper_improved_damper_duct_mesh.PNG">
-[[images/Damper_improved_damper_duct_mesh.PNG|width=500px]]</a> 
+[[images/Damper_improved_damper_duct_mesh.PNG|width=500px]]</a>
 |-
 || Figure 11: Improved Mesh in the border zone of the damper/duct
 |}
@@ -244,7 +244,7 @@ You need to select all physical walls. To do so, select all boundary conditions 
 <center>
 {|
 || <a id="Figure-12" href="images/tutorial_01_05.png">
-[[images/tutorial_01_05.png]]</a> 
+[[images/tutorial_01_05.png]]</a>
 |-
 || Figure 12: Create prismatic boundary later
 |}
@@ -262,14 +262,14 @@ The resulting volume mesh should look like [[Complete Mesh for a damper in a duc
 <center>
 {|
 || <a id="Figure-13" href="images/damper_volume_mesh.PNG">
-[[images/damper_volume_mesh.PNG|width=500px]]</a> 
+[[images/damper_volume_mesh.PNG|width=500px]]</a>
 |-
 || Figure 13: Volume mesh
 |}
 </center>
 
 == Improve Volume Mesh Within The Boundary Layer ==
-The volume mesh within the boundary layer needs to be refined to allow good simulation results. This can be done by dividing the prism layer into several layers. Choose 
+The volume mesh within the boundary layer needs to be refined to allow good simulation results. This can be done by dividing the prism layer into several layers. Choose
 :<tt>Mesh » divide prismatic boundary layer</tt>
 from the menu and select the ''vol'' as volume. Keep the default values for the other options and click ''OK''.
 
@@ -281,7 +281,7 @@ See [[Complete Mesh for a damper in a duct (starting from an STL geometry)#wiki-
 <center>
 {|
 || <a id="Figure-14" href="images/damper_improved_volume_mesh.PNG">
-[[images/damper_improved_volume_mesh.PNG|width=500px]]</a> 
+[[images/damper_improved_volume_mesh.PNG|width=500px]]</a>
 |-
 || Figure 14: Improved boundary volume mesh
 |}
@@ -297,7 +297,7 @@ Use the settings as given in [[Complete Mesh for a damper in a duct (starting fr
 <center>
 {|
 || <a id="Figure-15" href="images/Damper_settings_extruded_volume_mesh_left.png">
-[[images/Damper_settings_extruded_volume_mesh_left.png|width=500px]]</a> 
+[[images/Damper_settings_extruded_volume_mesh_left.png|width=500px]]</a>
 |-
 || Figure 15: Settings for Extrusion of the volume mesh (left)
 |}
@@ -306,7 +306,7 @@ Use the settings as given in [[Complete Mesh for a damper in a duct (starting fr
 <center>
 {|
 || <a id="Figure-16" href="images/Damper_settings_extruded_volume_mesh_right.png">
-[[images/Damper_settings_extruded_volume_mesh_right.png|width=500px]]</a> 
+[[images/Damper_settings_extruded_volume_mesh_right.png|width=500px]]</a>
 |-
 || Figure 16: Settings for Extrusion of the volume mesh (right)
 |}
@@ -319,7 +319,7 @@ Note: The left side has been extruded using an increasing cell height (''increas
 <center>
 {|
 || <a id="Figure-17" href="images/Damper_extruded_volume_mesh.png">
-[[images/Damper_extruded_volume_mesh.png|width=500px]]</a> 
+[[images/Damper_extruded_volume_mesh.png|width=500px]]</a>
 |-
 || Figure 17: Extruded volume mesh
 |}
@@ -331,25 +331,25 @@ Before exporting to OpenFOAM, the boundary conditions of the new extrusion secti
 
 First, Repeat steps in [[Defining Boundary Conditions]] and split the front face of the left extrusion to id ''14'' and the face of the right extrusion to id ''15''.
 
-Go to: <tt>Simulation » Edit boundary conditions</tt> and edit the boundary conditions as shown in [[Complete Mesh for a damper in a duct (starting from an STL geometry)#wiki-Figure-18|Figure 18]] and [[Complete Mesh for a damper in a duct (starting from an STL geometry)#wiki-Figure-19|Figure 19]]: 
+Go to: <tt>Simulation » Edit boundary conditions</tt> and edit the boundary conditions as shown in [[Complete Mesh for a damper in a duct (starting from an STL geometry)#wiki-Figure-18|Figure 18]] and [[Complete Mesh for a damper in a duct (starting from an STL geometry)#wiki-Figure-19|Figure 19]]:
 
 * Rename BC12 to BC14 and introduce the BC-types
 
 <center>
 {|
 || <a id="Figure-18" href="images/Damper_bc_types.png">
-[[images/Damper_bc_types.png|width=500px]]</a> 
+[[images/Damper_bc_types.png|width=500px]]</a>
 |-
 || Figure 18: Introducing BC-types
 |}
 </center>
 
-* Map the 'BC-type' names introduced in the 'Boundary condition' tab to the patch type names of OpenFOAM by using the drop down menu in the 'Boundary types' tab. In this case, the same names were used. (symmetry -> symmetry, wall -> wall, ...) 
+* Map the 'BC-type' names introduced in the 'Boundary condition' tab to the patch type names of OpenFOAM by using the drop down menu in the 'Boundary types' tab. In this case, the same names were used. (symmetry -> symmetry, wall -> wall, ...)
 
 <center>
 {|
 || <a id="Figure-19" href="images/Damper_map_bc_types.png">
-[[images/Damper_map_bc_types.png|width=500px]]</a> 
+[[images/Damper_map_bc_types.png|width=500px]]</a>
 |-
 || Figure 19: Map BC-types to OpenFOAM patch types
 |}
@@ -395,7 +395,7 @@ Then run ParaFOAM:
 
 '''Note''': If you get the following error:
 
- --> FOAM FATAL ERROR: 
+ --> FOAM FATAL ERROR:
  Symmetry plane 'symmetry_plane' is not planar.
 
 Please rename the symmetryPlane type to symmetry in all the files. The following command will do the job:
@@ -409,7 +409,7 @@ You can check by using:
 <center>
 {|
 || <a id="Figure-20" href="images/Damper_explore_mesh_parafoam.png">
-[[images/Damper_explore_mesh_parafoam.png|width=500px]]</a> 
+[[images/Damper_explore_mesh_parafoam.png|width=500px]]</a>
 |-
 || Figure 20: Explore mesh with ParaFOAM
 |}
