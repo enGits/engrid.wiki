@@ -87,7 +87,7 @@ Download and install the desired architecture version:
 * [/downloads/enGits/engrid/enGrid_1.4.0_setup_win32_MSVC2008.exe enGrid 1.4.0 setup for Windows 32bit] ('''md5sum''': <tt>7d0ce218fbea80ad67c339fc3ac71922</tt>)
 * [/downloads/enGits/engrid/enGrid_1.4.0_setup_win64_MSVC2008.exe enGrid 1.4.0 setup for Windows 64bit] ('''md5sum''': <tt>801c70f070dbe482916eecacd06fbeba</tt>)
 
-'''Alpha''' and '''Beta''' versions can be found '''[http://sourceforge.net/projects/wyldckat.u/files/enGrid/ here]'''.
+'''Alpha''' and '''Beta''' versions can be found '''[https://sourceforge.net/projects/bluecfd-sc/files/enGrid-devbuilds/]'''.
 
 Other custom builds are described [[Custom Builds#wiki-Custom_Builds_Windows|here]].
 
