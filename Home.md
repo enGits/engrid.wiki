@@ -60,7 +60,7 @@ This manual is very much a work in progress and does not claim to be finished, c
 * [[Debian package development]] - documentation on how to generate Debian packages.
 
 # Disclaimers 
-* OpenFOAM® is a registered trade mark of the [OpenFOAM Foundation](http://www.openfoam.org).
+* OpenFOAM® is a registered trade mark of the [ESI-OpenCFD](http://www.openfoam.com).
 * VTK is a registered trade mark of Kitware
 * Gmsh has been created by Christophe Geuzaine and Jean-François Remacle
 
