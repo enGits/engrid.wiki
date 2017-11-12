@@ -1,5 +1,4 @@
 With the ongoing development of enGrid, the installation instructions change with each new release:
+* [https://github.com/enGits/engrid/blob/master/README.md README.md] - How the install the latest version in development
 * [[[enGrid 1.4] Installation]] - this is the latest stable release
 * [[[enGrid 1.3] Installation]] - this is the previous stable release
-
-(Note: more instructions will soon come!)
